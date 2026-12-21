@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: 'API de gestion de la catéchèse'
-  description: 'API REST pour la gestion paroissiale de la catéchèse : authentification, comptes, sites, niveaux, années, classes, affectations, catéchumènes et inscriptions.'
+  description: 'API REST pour la gestion paroissiale de la catéchèse : authentification, comptes, sites, niveaux, années, classes, affectations, catéchumènes, inscriptions, séances, messes, présences, évaluations, notes, notifications et synchronisation hors-ligne.'
   version: 1.0.0
 servers:
   -
@@ -34,6 +34,27 @@ tags:
   -
     name: Inscriptions
     description: "\nInscription d'un catéchumène dans une classe et transfert vers une autre classe."
+  -
+    name: Séances
+    description: "\nPlanification et suivi des séances de catéchèse par classe, année, date, thème et statut."
+  -
+    name: Messes
+    description: "\nPlanification des messes dont la présence est suivie, par paroisse ou station."
+  -
+    name: Présences
+    description: "\nSaisie des présences aux séances et aux messes, consultation, indicateurs d'assiduité et alertes d'absentéisme."
+  -
+    name: Évaluations
+    description: "\nPlanification des devoirs par année, niveau ou classe. La création notifie les catéchistes et responsables concernés."
+  -
+    name: Notes
+    description: "\nSaisie et correction des notes. Une absence à l'évaluation est enregistrée avec le statut `absent`."
+  -
+    name: Notifications
+    description: "\nNotifications in-app persistées : liste filtrable, compteur de non-lus, marquage comme lu."
+  -
+    name: Synchronisation
+    description: "\nRejeu idempotent des saisies hors-ligne. En cas de conflit, la saisie la plus récente (`client_updated_at`) gagne et les deux versions sont conservées."
   -
     name: "Journal d'audit"
     description: "\nConsultation des actions sensibles (connexions, comptes, structure, inscriptions)."
@@ -4055,6 +4076,1833 @@ paths:
         required: true
         schema:
           type: integer
+  /api/sessions:
+    get:
+      summary: 'Lister les séances'
+      operationId: listerLesSances
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+        -
+          in: query
+          name: status
+          description: 'Filtrer par statut.'
+          example: planned
+          required: false
+          schema:
+            type: string
+            description: 'Filtrer par statut.'
+            example: planned
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 1
+                      catechesis_class_id: 1
+                      held_on: '2026-10-04'
+                      theme: 'Le Credo'
+                      status: planned
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        catechesis_class_id: 1
+                        held_on: '2026-10-04'
+                        theme: 'Le Credo'
+                        status: planned
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        catechesis_class_id:
+                          type: integer
+                          example: 1
+                        held_on:
+                          type: string
+                          example: '2026-10-04'
+                        theme:
+                          type: string
+                          example: 'Le Credo'
+                        status:
+                          type: string
+                          example: planned
+      tags:
+        - Séances
+    post:
+      summary: 'Créer une séance'
+      operationId: crerUneSance
+      description: 'Un `client_uuid` déjà connu est rejoué sans créer de doublon.'
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    catechesis_class_id: 1
+                    held_on: '2026-10-04'
+                    theme: 'Le Credo'
+                    status: planned
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      catechesis_class_id:
+                        type: integer
+                        example: 1
+                      held_on:
+                        type: string
+                        example: '2026-10-04'
+                      theme:
+                        type: string
+                        example: 'Le Credo'
+                      status:
+                        type: string
+                        example: planned
+      tags:
+        - Séances
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_class_id:
+                  type: integer
+                  description: 'Identifiant de la classe. Must match an existing stored value.'
+                  example: 1
+                held_on:
+                  type: string
+                  description: 'Date de la séance. validation.date.'
+                  example: '2026-10-04'
+                theme:
+                  type: string
+                  description: 'Thème de la séance. validation.max.'
+                  example: 'Le Credo'
+                  nullable: true
+                status:
+                  type: string
+                  description: 'Statut de la séance.'
+                  example: planned
+                  enum:
+                    - planned
+                    - held
+                    - cancelled
+                  nullable: true
+                client_uuid:
+                  type: string
+                  description: "Identifiant unique généré côté client pour l'idempotence. validation.uuid."
+                  example: 550e8400-e29b-41d4-a716-446655440000
+                  nullable: true
+                client_updated_at:
+                  type: string
+                  description: 'Horodatage de la saisie côté client. validation.date.'
+                  example: '2026-10-04T08:00:00Z'
+                  nullable: true
+                reason:
+                  type: string
+                  description: "Motif de l'action. validation.max."
+                  example: 'Planification de la séance.'
+                  nullable: true
+              required:
+                - catechesis_class_id
+                - held_on
+  '/api/sessions/{catechesis_session_id}':
+    get:
+      summary: 'Afficher une séance'
+      operationId: afficherUneSance
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Séances
+    put:
+      summary: 'Mettre à jour une séance'
+      operationId: mettreJourUneSance
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Séances
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                held_on:
+                  type: string
+                  description: 'Date de la séance. validation.date.'
+                  example: '2026-10-04'
+                theme:
+                  type: string
+                  description: 'Thème de la séance. validation.max.'
+                  example: 'Les sacrements'
+                  nullable: true
+                status:
+                  type: string
+                  description: 'Statut de la séance.'
+                  example: held
+                  enum:
+                    - planned
+                    - held
+                    - cancelled
+                client_updated_at:
+                  type: string
+                  description: validation.date.
+                  example: '2026-12-21T11:18:26'
+                  nullable: true
+                reason:
+                  type: string
+                  description: 'Motif de la modification. validation.max.'
+                  example: 'Report de la séance.'
+                  nullable: true
+    delete:
+      summary: 'Supprimer une séance'
+      operationId: supprimerUneSance
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Séance supprimée.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Séance supprimée.'
+      tags:
+        - Séances
+    parameters:
+      -
+        in: path
+        name: catechesis_session_id
+        description: 'The ID of the catechesis session.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+      -
+        in: path
+        name: catechesis_session
+        description: 'Identifiant de la séance.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/masses:
+    get:
+      summary: 'Lister les messes'
+      operationId: listerLesMesses
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Messes
+    post:
+      summary: 'Créer une messe'
+      operationId: crerUneMesse
+      description: ''
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    site_id: 1
+                    held_on: '2026-10-05'
+                    label: 'Messe du dimanche'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      site_id:
+                        type: integer
+                        example: 1
+                      held_on:
+                        type: string
+                        example: '2026-10-05'
+                      label:
+                        type: string
+                        example: 'Messe du dimanche'
+      tags:
+        - Messes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                site_id:
+                  type: integer
+                  description: 'Identifiant de la paroisse ou de la station. Must match an existing stored value.'
+                  example: 1
+                catechesis_year_id:
+                  type: integer
+                  description: "Identifiant de l'année. Must match an existing stored value."
+                  example: 1
+                held_on:
+                  type: string
+                  description: 'Date de la messe. validation.date.'
+                  example: '2026-10-05'
+                label:
+                  type: string
+                  description: 'Libellé de la célébration. validation.max.'
+                  example: 'Messe du dimanche'
+                client_uuid:
+                  type: string
+                  description: 'Identifiant unique généré côté client. validation.uuid.'
+                  example: 550e8400-e29b-41d4-a716-446655440000
+                  nullable: true
+                client_updated_at:
+                  type: string
+                  description: validation.date.
+                  example: '2026-12-21T11:18:26'
+                  nullable: true
+                reason:
+                  type: string
+                  description: validation.max.
+                  example: b
+                  nullable: true
+              required:
+                - site_id
+                - catechesis_year_id
+                - held_on
+                - label
+  '/api/masses/{id}':
+    get:
+      summary: 'Afficher une messe'
+      operationId: afficherUneMesse
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Messes
+    put:
+      summary: 'Mettre à jour une messe'
+      operationId: mettreJourUneMesse
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Messes
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                held_on:
+                  type: string
+                  description: 'Date de la messe. validation.date.'
+                  example: '2026-10-05'
+                label:
+                  type: string
+                  description: 'Libellé de la célébration. validation.max.'
+                  example: 'Solennité de la Toussaint'
+                client_updated_at:
+                  type: string
+                  description: validation.date.
+                  example: '2026-12-21T11:18:26'
+                  nullable: true
+                reason:
+                  type: string
+                  description: 'Motif de la modification. validation.max.'
+                  example: 'Correction du libellé.'
+                  nullable: true
+    delete:
+      summary: 'Supprimer une messe'
+      operationId: supprimerUneMesse
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Messe supprimée.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Messe supprimée.'
+      tags:
+        - Messes
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the mass.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: mass
+        description: 'Identifiant de la messe.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/attendances/indicators:
+    get:
+      summary: "Indicateurs d'assiduité"
+      operationId: indicateursDassiduit
+      description: 'Le taux exclut les absences justifiées, en attendant la validation paroissiale du § 10.'
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+        -
+          in: query
+          name: enrollment_id
+          description: 'Filtrer par inscription.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par inscription.'
+            example: 1
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Présences
+  /api/attendances/alerts:
+    get:
+      summary: "Alertes d'absentéisme"
+      operationId: alertesDabsentisme
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Présences
+  /api/attendances/bulk:
+    post:
+      summary: "Enregistrer les présences d'une séance ou d'une messe"
+      operationId: enregistrerLesPrsencesDuneSanceOuDuneMesse
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 1
+                      enrollment_id: 1
+                      status: present
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        enrollment_id: 1
+                        status: present
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        enrollment_id:
+                          type: integer
+                          example: 1
+                        status:
+                          type: string
+                          example: present
+      tags:
+        - Présences
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_session_id:
+                  type: integer
+                  description: 'Séance concernée. This field is required when <code>mass_id</code> is not present. Must match an existing stored value.'
+                  example: 1
+                  nullable: true
+                mass_id:
+                  type: integer
+                  description: 'Messe concernée. This field is required when <code>catechesis_session_id</code> is not present. Must match an existing stored value.'
+                  example: 1
+                  nullable: true
+                records:
+                  type: array
+                  description: 'Présences à enregistrer. validation.min.'
+                  example:
+                    - []
+                  items:
+                    type: object
+                    properties:
+                      enrollment_id:
+                        type: integer
+                        description: 'Inscription. Must match an existing stored value.'
+                        example: 1
+                      status:
+                        type: string
+                        description: Statut.
+                        example: present
+                        enum:
+                          - present
+                          - absent
+                          - excused
+                      justification_reason:
+                        type: string
+                        description: validation.max.
+                        example: b
+                        nullable: true
+                      client_uuid:
+                        type: string
+                        description: validation.uuid.
+                        example: a4855dc5-0acb-33c3-b921-f4291f719ca0
+                        nullable: true
+                      client_updated_at:
+                        type: string
+                        description: validation.date.
+                        example: '2026-12-21T11:18:26'
+                        nullable: true
+                      reason:
+                        type: string
+                        description: validation.max.
+                        example: z
+                        nullable: true
+                    required:
+                      - enrollment_id
+                      - status
+              required:
+                - records
+  /api/attendances:
+    get:
+      summary: 'Lister les présences'
+      operationId: listerLesPrsences
+      description: ''
+      parameters:
+        -
+          in: query
+          name: enrollment_id
+          description: 'Filtrer par inscription.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par inscription.'
+            example: 1
+        -
+          in: query
+          name: catechesis_session_id
+          description: 'Filtrer par séance.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par séance.'
+            example: 1
+        -
+          in: query
+          name: mass_id
+          description: 'Filtrer par messe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par messe.'
+            example: 1
+        -
+          in: query
+          name: status
+          description: 'Filtrer par statut.'
+          example: absent
+          required: false
+          schema:
+            type: string
+            description: 'Filtrer par statut.'
+            example: absent
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Présences
+    post:
+      summary: 'Enregistrer une présence'
+      operationId: enregistrerUnePrsence
+      description: ''
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    enrollment_id: 1
+                    status: present
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      enrollment_id:
+                        type: integer
+                        example: 1
+                      status:
+                        type: string
+                        example: present
+      tags:
+        - Présences
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                enrollment_id:
+                  type: integer
+                  description: "Identifiant de l'inscription. Must match an existing stored value."
+                  example: 1
+                catechesis_session_id:
+                  type: integer
+                  description: 'Identifiant de la séance. This field is required when <code>mass_id</code> is not present. Must match an existing stored value.'
+                  example: 1
+                  nullable: true
+                mass_id:
+                  type: integer
+                  description: 'Identifiant de la messe. This field is required when <code>catechesis_session_id</code> is not present. Must match an existing stored value.'
+                  example: 1
+                  nullable: true
+                status:
+                  type: string
+                  description: 'Présent, absent ou absent justifié.'
+                  example: present
+                  enum:
+                    - present
+                    - absent
+                    - excused
+                justification_reason:
+                  type: string
+                  description: 'Motif si absence justifiée. This field is required when <code>status</code> is <code>excused</code>. validation.max.'
+                  example: Maladie
+                  nullable: true
+                client_uuid:
+                  type: string
+                  description: 'Identifiant unique généré côté client. validation.uuid.'
+                  example: 550e8400-e29b-41d4-a716-446655440000
+                  nullable: true
+                client_updated_at:
+                  type: string
+                  description: validation.date.
+                  example: '2026-12-21T11:18:26'
+                  nullable: true
+                reason:
+                  type: string
+                  description: 'Motif obligatoire en cas de modification après saisie initiale. validation.max.'
+                  example: 'Erreur de saisie'
+                  nullable: true
+              required:
+                - enrollment_id
+                - status
+  '/api/attendances/{attendance_id}':
+    get:
+      summary: 'Afficher une présence'
+      operationId: afficherUnePrsence
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Présences
+    put:
+      summary: 'Corriger une présence'
+      operationId: corrigerUnePrsence
+      description: "Le motif est obligatoire (RG-04). Aucune modification n'est possible sur une année clôturée (RG-03)."
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Présences
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  description: 'Nouveau statut.'
+                  example: excused
+                  enum:
+                    - present
+                    - absent
+                    - excused
+                justification_reason:
+                  type: string
+                  description: "Motif de l'absence justifiée. This field is required when <code>status</code> is <code>excused</code>. validation.max."
+                  example: 'Certificat médical'
+                  nullable: true
+                reason:
+                  type: string
+                  description: 'Motif de la correction (RG-04). validation.max.'
+                  example: 'Erreur de saisie initiale'
+                client_updated_at:
+                  type: string
+                  description: validation.date.
+                  example: '2026-12-21T11:18:26'
+                  nullable: true
+              required:
+                - status
+                - reason
+    parameters:
+      -
+        in: path
+        name: attendance_id
+        description: 'The ID of the attendance.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: attendance
+        description: 'Identifiant de la présence.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/evaluations:
+    get:
+      summary: 'Lister les évaluations'
+      operationId: listerLesvaluations
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: status
+          description: 'Filtrer par statut.'
+          example: planned
+          required: false
+          schema:
+            type: string
+            description: 'Filtrer par statut.'
+            example: planned
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Évaluations
+    post:
+      summary: 'Planifier une évaluation'
+      operationId: planifierUnevaluation
+      description: ''
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    title: 'Devoir n°1'
+                    held_on: '2026-11-15'
+                    max_score: 20
+                    coefficient: 1
+                    status: planned
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      title:
+                        type: string
+                        example: 'Devoir n°1'
+                      held_on:
+                        type: string
+                        example: '2026-11-15'
+                      max_score:
+                        type: integer
+                        example: 20
+                      coefficient:
+                        type: integer
+                        example: 1
+                      status:
+                        type: string
+                        example: planned
+      tags:
+        - Évaluations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Année de catéchèse. Must match an existing stored value.'
+                  example: 1
+                title:
+                  type: string
+                  description: 'Intitulé du devoir. validation.max.'
+                  example: 'Devoir n°1'
+                held_on:
+                  type: string
+                  description: "Date de l'évaluation. validation.date."
+                  example: '2026-11-15'
+                max_score:
+                  type: number
+                  description: 'Barème, 20 par défaut. validation.min validation.max.'
+                  example: 20.0
+                  nullable: true
+                coefficient:
+                  type: number
+                  description: 'Coefficient. validation.min validation.max.'
+                  example: 1.0
+                  nullable: true
+                level_ids:
+                  type: array
+                  description: 'Must match an existing stored value.'
+                  example:
+                    - 16
+                  items:
+                    type: integer
+                catechesis_class_ids:
+                  type: array
+                  description: 'Must match an existing stored value.'
+                  example:
+                    - 16
+                  items:
+                    type: integer
+                reason:
+                  type: string
+                  description: 'Motif de planification. validation.max.'
+                  example: 'Calendrier du premier trimestre'
+                  nullable: true
+              required:
+                - catechesis_year_id
+                - title
+                - held_on
+  '/api/evaluations/{id}':
+    get:
+      summary: 'Afficher une évaluation'
+      operationId: afficherUnevaluation
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Évaluations
+    put:
+      summary: 'Modifier une évaluation'
+      operationId: modifierUnevaluation
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Évaluations
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: 'Intitulé du devoir. validation.max.'
+                  example: 'Devoir n°1 bis'
+                held_on:
+                  type: string
+                  description: "Date de l'évaluation. validation.date."
+                  example: '2026-11-16'
+                max_score:
+                  type: number
+                  description: 'validation.min validation.max.'
+                  example: 1
+                coefficient:
+                  type: number
+                  description: 'Coefficient. validation.min validation.max.'
+                  example: 2.0
+                level_ids:
+                  type: array
+                  description: 'Must match an existing stored value.'
+                  example:
+                    - 16
+                  items:
+                    type: integer
+                catechesis_class_ids:
+                  type: array
+                  description: 'Must match an existing stored value.'
+                  example:
+                    - 16
+                  items:
+                    type: integer
+                reason:
+                  type: string
+                  description: 'Motif de modification. validation.max.'
+                  example: 'Report décidé en comité'
+                  nullable: true
+    delete:
+      summary: 'Annuler une évaluation'
+      operationId: annulerUnevaluation
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Évaluations
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the evaluation.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: evaluation
+        description: "Identifiant de l'évaluation."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/grades:
+    get:
+      summary: 'Lister les notes'
+      operationId: listerLesNotes
+      description: ''
+      parameters:
+        -
+          in: query
+          name: evaluation_id
+          description: 'Filtrer par évaluation.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par évaluation.'
+            example: 1
+        -
+          in: query
+          name: enrollment_id
+          description: 'Filtrer par inscription.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par inscription.'
+            example: 1
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Notes
+    post:
+      summary: 'Saisir une note'
+      operationId: saisirUneNote
+      description: ''
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    evaluation_id: 1
+                    enrollment_id: 1
+                    score: 14.5
+                    status: graded
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      evaluation_id:
+                        type: integer
+                        example: 1
+                      enrollment_id:
+                        type: integer
+                        example: 1
+                      score:
+                        type: number
+                        example: 14.5
+                      status:
+                        type: string
+                        example: graded
+      tags:
+        - Notes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                evaluation_id:
+                  type: integer
+                  description: "Identifiant de l'évaluation. Must match an existing stored value."
+                  example: 1
+                enrollment_id:
+                  type: integer
+                  description: "Identifiant de l'inscription. Must match an existing stored value."
+                  example: 1
+                status:
+                  type: string
+                  description: 'graded ou absent.'
+                  example: graded
+                  enum:
+                    - graded
+                    - absent
+                  nullable: true
+                score:
+                  type: number
+                  description: 'Note obtenue. This field is required unless <code>status</code> is in <code>absent</code>. validation.min.'
+                  example: 14.5
+                  nullable: true
+                client_uuid:
+                  type: string
+                  description: 'Identifiant unique généré côté client. validation.uuid.'
+                  example: 550e8400-e29b-41d4-a716-446655440000
+                  nullable: true
+                client_updated_at:
+                  type: string
+                  description: validation.date.
+                  example: '2026-12-21T11:18:26'
+                  nullable: true
+                reason:
+                  type: string
+                  description: 'Motif obligatoire en cas de modification après saisie initiale. validation.max.'
+                  example: 'Erreur de saisie'
+                  nullable: true
+              required:
+                - evaluation_id
+                - enrollment_id
+  '/api/grades/{id}':
+    get:
+      summary: 'Afficher une note'
+      operationId: afficherUneNote
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Notes
+    put:
+      summary: 'Corriger une note'
+      operationId: corrigerUneNote
+      description: 'Le motif est obligatoire (RG-04).'
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Notes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  description: 'graded ou absent.'
+                  example: graded
+                  enum:
+                    - graded
+                    - absent
+                  nullable: true
+                score:
+                  type: number
+                  description: 'Nouvelle note. validation.min.'
+                  example: 15.0
+                  nullable: true
+                reason:
+                  type: string
+                  description: 'Motif de la correction (RG-04). validation.max.'
+                  example: 'Erreur de saisie'
+                client_updated_at:
+                  type: string
+                  description: validation.date.
+                  example: '2026-12-21T11:18:26'
+                  nullable: true
+              required:
+                - reason
+    delete:
+      summary: 'Suppression non autorisée'
+      operationId: suppressionNonAutorise
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+        405:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: "La suppression d'une note n'est pas autorisée."
+                properties:
+                  message:
+                    type: string
+                    example: "La suppression d'une note n'est pas autorisée."
+      tags:
+        - Notes
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the grade.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: grade
+        description: 'Identifiant de la note.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/notifications/unread-count:
+    get:
+      summary: 'Compter les notifications non lues'
+      operationId: compterLesNotificationsNonLues
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  unread_count: 2
+                properties:
+                  unread_count:
+                    type: integer
+                    example: 2
+      tags:
+        - Notifications
+  /api/notifications/read-all:
+    post:
+      summary: 'Tout marquer comme lu'
+      operationId: toutMarquerCommeLu
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Toutes les notifications ont été marquées comme lues.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Toutes les notifications ont été marquées comme lues.'
+      tags:
+        - Notifications
+  /api/notifications/read-status:
+    get:
+      summary: "État de lecture des notifications d'évaluation"
+      operationId: tatDeLectureDesNotificationsDvaluation
+      description: "Réservé au Directeur paroissial, au Curé et à l'administrateur."
+      parameters:
+        -
+          in: query
+          name: evaluation_id
+          description: 'Filtrer par évaluation.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par évaluation.'
+            example: 1
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Notifications
+  /api/notifications/push-subscriptions:
+    get:
+      summary: 'Lister les abonnements push'
+      operationId: listerLesAbonnementsPush
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Notifications
+    post:
+      summary: 'Enregistrer un abonnement push'
+      operationId: enregistrerUnAbonnementPush
+      description: ''
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    endpoint: 'https://fcm.googleapis.com/fcm/send/abc'
+                    content_encoding: aes128gcm
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      endpoint:
+                        type: string
+                        example: 'https://fcm.googleapis.com/fcm/send/abc'
+                      content_encoding:
+                        type: string
+                        example: aes128gcm
+      tags:
+        - Notifications
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                endpoint:
+                  type: string
+                  description: "URL d'abonnement Web Push. Must be a valid URL. validation.max."
+                  example: 'https://fcm.googleapis.com/fcm/send/abc'
+                public_key:
+                  type: string
+                  description: 'Clé p256dh. validation.max.'
+                  example: exemple-cle-publique-p256dh
+                auth_token:
+                  type: string
+                  description: 'Secret auth. validation.max.'
+                  example: exemple-jeton-auth
+                content_encoding:
+                  type: string
+                  description: 'Encodage, aes128gcm par défaut. validation.max.'
+                  example: aes128gcm
+                  nullable: true
+              required:
+                - endpoint
+                - public_key
+                - auth_token
+    delete:
+      summary: 'Supprimer un abonnement push'
+      operationId: supprimerUnAbonnementPush
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Abonnement push supprimé.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Abonnement push supprimé.'
+      tags:
+        - Notifications
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                endpoint:
+                  type: string
+                  description: ''
+                  example: architecto
+              required:
+                - endpoint
+  /api/notifications:
+    get:
+      summary: 'Lister les notifications'
+      operationId: listerLesNotifications
+      description: ''
+      parameters:
+        -
+          in: query
+          name: unread
+          description: 'Ne retourner que les notifications non lues.'
+          example: true
+          required: false
+          schema:
+            type: boolean
+            description: 'Ne retourner que les notifications non lues.'
+            example: true
+        -
+          in: query
+          name: type
+          description: 'Filtrer par type de notification.'
+          example: App\Notifications\EvaluationScheduled
+          required: false
+          schema:
+            type: string
+            description: 'Filtrer par type de notification.'
+            example: App\Notifications\EvaluationScheduled
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Notifications
+  '/api/notifications/{notification}/read':
+    post:
+      summary: 'Marquer une notification comme lue'
+      operationId: marquerUneNotificationCommeLue
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Notifications
+    parameters:
+      -
+        in: path
+        name: notification
+        description: 'Identifiant UUID de la notification.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/sync:
+    post:
+      summary: 'Synchroniser un lot de saisies hors-ligne'
+      operationId: synchroniserUnLotDeSaisiesHorsLigne
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  results:
+                    -
+                      client_uuid: 550e8400-e29b-41d4-a716-446655440000
+                      resource: attendance
+                      status: applied
+                      created: true
+                      conflict: false
+                properties:
+                  results:
+                    type: array
+                    example:
+                      -
+                        client_uuid: 550e8400-e29b-41d4-a716-446655440000
+                        resource: attendance
+                        status: applied
+                        created: true
+                        conflict: false
+                    items:
+                      type: object
+                      properties:
+                        client_uuid:
+                          type: string
+                          example: 550e8400-e29b-41d4-a716-446655440000
+                        resource:
+                          type: string
+                          example: attendance
+                        status:
+                          type: string
+                          example: applied
+                        created:
+                          type: boolean
+                          example: true
+                        conflict:
+                          type: boolean
+                          example: false
+      tags:
+        - Synchronisation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                operations:
+                  type: array
+                  description: 'Saisies hors-ligne à rejouer. validation.min validation.max.'
+                  example:
+                    - []
+                  items:
+                    type: object
+                    properties:
+                      resource:
+                        type: string
+                        description: 'session, mass, attendance ou grade.'
+                        example: attendance
+                        enum:
+                          - session
+                          - mass
+                          - attendance
+                          - grade
+                      client_uuid:
+                        type: string
+                        description: 'Identifiant unique client. validation.uuid.'
+                        example: 550e8400-e29b-41d4-a716-446655440000
+                      client_updated_at:
+                        type: string
+                        description: 'Horodatage client. validation.date.'
+                        example: '2026-10-04T08:15:00Z'
+                      reason:
+                        type: string
+                        description: 'Motif si la saisie modifie une donnée déjà enregistrée. validation.max.'
+                        example: 'Correction hors-ligne'
+                        nullable: true
+                      payload:
+                        type: object
+                        description: 'Données de la saisie.'
+                        example: []
+                        properties: {}
+                    required:
+                      - resource
+                      - client_uuid
+                      - client_updated_at
+                      - payload
+              required:
+                - operations
+  /api/sync/conflicts:
+    get:
+      summary: 'Lister les conflits de synchronisation'
+      operationId: listerLesConflitsDeSynchronisation
+      description: ''
+      parameters:
+        -
+          in: query
+          name: resource_type
+          description: 'Filtrer par type de ressource.'
+          example: attendance
+          required: false
+          schema:
+            type: string
+            description: 'Filtrer par type de ressource.'
+            example: attendance
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Synchronisation
   /api/audit-logs:
     get:
       summary: "Lister le journal d'audit"

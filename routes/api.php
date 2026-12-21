@@ -1,14 +1,22 @@
 <?php
 
 use App\Http\Controllers\Api\AssignmentController;
+use App\Http\Controllers\Api\AttendanceController;
 use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CatechesisClassController;
+use App\Http\Controllers\Api\CatechesisSessionController;
 use App\Http\Controllers\Api\CatechesisYearController;
 use App\Http\Controllers\Api\CatechumenController;
 use App\Http\Controllers\Api\EnrollmentController;
+use App\Http\Controllers\Api\EvaluationController;
+use App\Http\Controllers\Api\GradeController;
 use App\Http\Controllers\Api\LevelController;
+use App\Http\Controllers\Api\MassController;
+use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\PushSubscriptionController;
 use App\Http\Controllers\Api\SiteController;
+use App\Http\Controllers\Api\SyncController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -50,6 +58,33 @@ Route::middleware(['auth:sanctum', 'active', 'password.changed'])->group(functio
 
     Route::post('/enrollments/{enrollment}/transfer', [EnrollmentController::class, 'transfer']);
     Route::apiResource('enrollments', EnrollmentController::class)->only(['index', 'store', 'show']);
+
+    Route::apiResource('sessions', CatechesisSessionController::class)
+        ->parameters(['sessions' => 'catechesis_session']);
+    Route::apiResource('masses', MassController::class);
+
+    Route::get('/attendances/indicators', [AttendanceController::class, 'indicators']);
+    Route::get('/attendances/alerts', [AttendanceController::class, 'alerts']);
+    Route::post('/attendances/bulk', [AttendanceController::class, 'storeBulk']);
+    Route::get('/attendances', [AttendanceController::class, 'index']);
+    Route::post('/attendances', [AttendanceController::class, 'store']);
+    Route::get('/attendances/{attendance}', [AttendanceController::class, 'show']);
+    Route::match(['put', 'patch'], '/attendances/{attendance}', [AttendanceController::class, 'update']);
+
+    Route::apiResource('evaluations', EvaluationController::class);
+    Route::apiResource('grades', GradeController::class);
+
+    Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount']);
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead']);
+    Route::get('/notifications/read-status', [NotificationController::class, 'readStatus']);
+    Route::get('/notifications/push-subscriptions', [PushSubscriptionController::class, 'index']);
+    Route::post('/notifications/push-subscriptions', [PushSubscriptionController::class, 'store']);
+    Route::delete('/notifications/push-subscriptions', [PushSubscriptionController::class, 'destroy']);
+    Route::get('/notifications', [NotificationController::class, 'index']);
+    Route::post('/notifications/{notification}/read', [NotificationController::class, 'markAsRead']);
+
+    Route::post('/sync', [SyncController::class, 'store']);
+    Route::get('/sync/conflicts', [SyncController::class, 'conflicts']);
 
     Route::get('/audit-logs', [AuditLogController::class, 'index']);
 });

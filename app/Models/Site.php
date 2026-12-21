@@ -35,4 +35,9 @@ class Site extends Model
     {
         return $this->hasMany(Assignment::class);
     }
+
+    public function masses(): HasMany
+    {
+        return $this->hasMany(Mass::class);
+    }
 }
