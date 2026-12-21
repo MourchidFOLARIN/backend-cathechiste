@@ -26,6 +26,7 @@ class CatechumenResource extends JsonResource
             'baptism_date' => $this->baptism_date?->toDateString(),
             'baptism_parish' => $this->baptism_parish,
             'photo_url' => $this->photo_path ? Storage::disk('public')->url($this->photo_path) : null,
+            'archived_at' => $this->archived_at,
             'user' => new UserResource($this->whenLoaded('user')),
             'enrollments' => EnrollmentResource::collection($this->whenLoaded('enrollments')),
         ];

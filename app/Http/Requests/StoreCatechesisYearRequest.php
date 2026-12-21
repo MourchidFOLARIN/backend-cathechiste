@@ -29,6 +29,8 @@ class StoreCatechesisYearRequest extends FormRequest
             'settings.*.session_weight' => ['required_with:settings', 'numeric', 'min:0', 'max:100'],
             'settings.*.mass_weight' => ['required_with:settings', 'numeric', 'min:0', 'max:100'],
             'settings.*.default_coefficient' => ['required_with:settings', 'numeric', 'min:0.1', 'max:20'],
+            'excused_absence_rule' => ['nullable', 'in:excluded,present,absent'],
+            'evaluation_absence_rule' => ['nullable', 'in:excluded,zero'],
             'reason' => ['required', 'string', 'max:1000'],
         ];
     }

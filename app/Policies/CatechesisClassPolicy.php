@@ -27,11 +27,15 @@ class CatechesisClassPolicy
 
     public function update(User $user, CatechesisClass $catechesisClass): bool
     {
-        return $user->isCurePrincipal();
+        $catechesisClass->loadMissing('year');
+
+        return $user->isCurePrincipal() && ! $catechesisClass->year->isClosed();
     }
 
     public function delete(User $user, CatechesisClass $catechesisClass): bool
     {
-        return $user->isCurePrincipal();
+        $catechesisClass->loadMissing('year');
+
+        return $user->isCurePrincipal() && ! $catechesisClass->year->isClosed();
     }
 }

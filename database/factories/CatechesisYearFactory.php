@@ -23,6 +23,8 @@ class CatechesisYearFactory extends Factory
             'starts_on' => $startYear.'-09-01',
             'ends_on' => ($startYear + 1).'-06-30',
             'status' => CatechesisYearStatus::Preparee,
+            'excused_absence_rule' => 'excluded',
+            'evaluation_absence_rule' => 'excluded',
         ];
     }
 
@@ -32,6 +34,16 @@ class CatechesisYearFactory extends Factory
             'status' => CatechesisYearStatus::Ouverte,
             'settings_frozen_at' => now(),
             'opened_at' => now(),
+        ]);
+    }
+
+    public function enDeliberation(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => CatechesisYearStatus::EnDeliberation,
+            'settings_frozen_at' => now(),
+            'opened_at' => now(),
+            'deliberation_opened_at' => now(),
         ]);
     }
 

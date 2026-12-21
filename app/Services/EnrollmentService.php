@@ -124,12 +124,16 @@ class EnrollmentService
             ]);
         }
 
+        $class->loadMissing('year');
+
         return [
             'frozen_min_average' => $setting->min_average,
             'frozen_min_attendance_rate' => $setting->min_attendance_rate,
             'frozen_session_weight' => $setting->session_weight,
             'frozen_mass_weight' => $setting->mass_weight,
             'frozen_default_coefficient' => $setting->default_coefficient,
+            'frozen_excused_absence_rule' => $class->year->excused_absence_rule?->value ?? config('catechesis.defaults.excused_absence_rule'),
+            'frozen_evaluation_absence_rule' => $class->year->evaluation_absence_rule?->value ?? config('catechesis.defaults.evaluation_absence_rule'),
         ];
     }
 

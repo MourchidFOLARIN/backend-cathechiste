@@ -29,6 +29,8 @@ class EnrollmentFactory extends Factory
             'frozen_session_weight' => 50,
             'frozen_mass_weight' => 50,
             'frozen_default_coefficient' => 1,
+            'frozen_excused_absence_rule' => 'excluded',
+            'frozen_evaluation_absence_rule' => 'excluded',
             'enrolled_at' => now(),
         ];
     }

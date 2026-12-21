@@ -25,6 +25,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
     'baptism_date',
     'baptism_parish',
     'photo_path',
+    'archived_at',
+    'archived_from_enrollment_id',
 ])]
 class Catechumen extends Model
 {
@@ -41,6 +43,7 @@ class Catechumen extends Model
             'sex' => Sex::class,
             'is_baptized' => 'boolean',
             'baptism_date' => 'date',
+            'archived_at' => 'datetime',
         ];
     }
 
@@ -57,5 +60,15 @@ class Catechumen extends Model
     public function activeEnrollment(): HasOne
     {
         return $this->hasOne(Enrollment::class)->where('status', 'active')->latestOfMany();
+    }
+
+    public function attestations(): HasMany
+    {
+        return $this->hasMany(Attestation::class);
+    }
+
+    public function isArchived(): bool
+    {
+        return $this->archived_at !== null;
     }
 }

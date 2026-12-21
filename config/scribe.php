@@ -24,7 +24,7 @@ $appUrl = env('APP_URL') ?: 'https://catechese-api.onrender.com';
 return [
     'title' => 'API de gestion de la catéchèse',
 
-    'description' => 'API REST pour la gestion paroissiale de la catéchèse : authentification, comptes, sites, niveaux, années, classes, affectations, catéchumènes, inscriptions, séances, messes, présences, évaluations, notes, notifications et synchronisation hors-ligne.',
+    'description' => 'API REST pour la gestion paroissiale de la catéchèse : authentification, comptes, sites, niveaux, années, classes, affectations, catéchumènes, inscriptions, séances, messes, présences, évaluations, notes, notifications, synchronisation hors-ligne, résultats, délibérations, clôture et attestations.',
 
     'intro_text' => <<<'INTRO'
 Cette documentation décrit l'API REST utilisée par l'application de gestion de la catéchèse.
@@ -135,6 +135,10 @@ INTRO,
             'Notes',
             'Notifications',
             'Synchronisation',
+            'Résultats',
+            'Délibérations',
+            'Clôture',
+            'Attestations',
             'Journal d\'audit',
         ],
     ],

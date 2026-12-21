@@ -79,7 +79,7 @@ class CatechesisYearController extends Controller
     {
         $year = $yearLifecycleService->create(
             $request->user(),
-            $request->safe()->only(['name', 'starts_on', 'ends_on']),
+            $request->safe()->only(['name', 'starts_on', 'ends_on', 'excused_absence_rule', 'evaluation_absence_rule']),
             $request->validated('settings'),
             $request->validated('reason'),
         );

@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: 'API de gestion de la catéchèse'
-  description: 'API REST pour la gestion paroissiale de la catéchèse : authentification, comptes, sites, niveaux, années, classes, affectations, catéchumènes, inscriptions, séances, messes, présences, évaluations, notes, notifications et synchronisation hors-ligne.'
+  description: 'API REST pour la gestion paroissiale de la catéchèse : authentification, comptes, sites, niveaux, années, classes, affectations, catéchumènes, inscriptions, séances, messes, présences, évaluations, notes, notifications, synchronisation hors-ligne, résultats, délibérations, clôture et attestations.'
   version: 1.0.0
 servers:
   -
@@ -55,6 +55,18 @@ tags:
   -
     name: Synchronisation
     description: "\nRejeu idempotent des saisies hors-ligne. En cas de conflit, la saisie la plus récente (`client_updated_at`) gagne et les deux versions sont conservées."
+  -
+    name: Résultats
+    description: "\nCalcul de la moyenne pondérée, du taux d'assiduité et de la décision automatique selon les seuils figés de l'année."
+  -
+    name: Délibérations
+    description: "\nOuverture de la délibération, décisions du comité, recalage du curé et validation hiérarchique."
+  -
+    name: Clôture
+    description: "\nContrôle de complétude et clôture définitive de l'année par le curé."
+  -
+    name: Attestations
+    description: "\nAttestations PDF de niveau 5, conservées et re-téléchargeables après clôture (F-CONS-4)."
   -
     name: "Journal d'audit"
     description: "\nConsultation des actions sensibles (connexions, comptes, structure, inscriptions)."
@@ -828,7 +840,7 @@ paths:
         in: path
         name: user_id
         description: 'The ID of the user.'
-        example: 16
+        example: 1
         required: true
         schema:
           type: integer
@@ -932,7 +944,7 @@ paths:
         in: path
         name: user_id
         description: 'The ID of the user.'
-        example: 16
+        example: 1
         required: true
         schema:
           type: integer
@@ -1028,7 +1040,7 @@ paths:
         in: path
         name: user_id
         description: 'The ID of the user.'
-        example: 16
+        example: 1
         required: true
         schema:
           type: integer
@@ -1123,7 +1135,7 @@ paths:
         in: path
         name: user_id
         description: 'The ID of the user.'
-        example: 16
+        example: 1
         required: true
         schema:
           type: integer
@@ -1403,7 +1415,7 @@ paths:
         in: path
         name: id
         description: 'The ID of the site.'
-        example: 16
+        example: 1
         required: true
         schema:
           type: integer
@@ -1631,7 +1643,7 @@ paths:
         in: path
         name: id
         description: 'The ID of the level.'
-        example: 16
+        example: 1
         required: true
         schema:
           type: integer
@@ -1704,7 +1716,7 @@ paths:
         in: path
         name: year_id
         description: 'The ID of the year.'
-        example: 16
+        example: 1
         required: true
         schema:
           type: integer
@@ -1874,7 +1886,7 @@ paths:
         in: path
         name: year_id
         description: 'The ID of the year.'
-        example: 16
+        example: 1
         required: true
         schema:
           type: integer
@@ -1960,7 +1972,7 @@ paths:
         in: path
         name: year_id
         description: 'The ID of the year.'
-        example: 16
+        example: 1
         required: true
         schema:
           type: integer
@@ -2224,6 +2236,23 @@ paths:
                         type: number
                         description: 'Coefficient par défaut. This field is required when <code>settings</code> is present. validation.min validation.max.'
                         example: 1.0
+                excused_absence_rule:
+                  type: string
+                  description: ''
+                  example: excluded
+                  enum:
+                    - excluded
+                    - present
+                    - absent
+                  nullable: true
+                evaluation_absence_rule:
+                  type: string
+                  description: ''
+                  example: excluded
+                  enum:
+                    - excluded
+                    - zero
+                  nullable: true
                 reason:
                   type: string
                   description: 'Motif de création. validation.max.'
@@ -2414,7 +2443,7 @@ paths:
         in: path
         name: id
         description: 'The ID of the year.'
-        example: 16
+        example: 1
         required: true
         schema:
           type: integer
@@ -4312,7 +4341,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:18:26'
+                  example: '2026-12-21T11:37:54'
                   nullable: true
                 reason:
                   type: string
@@ -4464,7 +4493,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:18:26'
+                  example: '2026-12-21T11:37:54'
                   nullable: true
                 reason:
                   type: string
@@ -4535,7 +4564,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:18:26'
+                  example: '2026-12-21T11:37:54'
                   nullable: true
                 reason:
                   type: string
@@ -4762,7 +4791,7 @@ paths:
                       client_updated_at:
                         type: string
                         description: validation.date.
-                        example: '2026-12-21T11:18:26'
+                        example: '2026-12-21T11:37:54'
                         nullable: true
                       reason:
                         type: string
@@ -4909,7 +4938,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:18:26'
+                  example: '2026-12-21T11:37:54'
                   nullable: true
                 reason:
                   type: string
@@ -4987,7 +5016,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:18:26'
+                  example: '2026-12-21T11:37:54'
                   nullable: true
               required:
                 - status
@@ -5383,7 +5412,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:18:26'
+                  example: '2026-12-21T11:37:54'
                   nullable: true
                 reason:
                   type: string
@@ -5461,7 +5490,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:18:26'
+                  example: '2026-12-21T11:37:54'
                   nullable: true
               required:
                 - reason
@@ -5903,6 +5932,1062 @@ paths:
                     example: Unauthenticated.
       tags:
         - Synchronisation
+  /api/results:
+    get:
+      summary: 'Lister les résultats'
+      operationId: listerLesRsultats
+      description: "Consultation par année, classe, site, niveau ou inscription. Pendant l'année, le calcul est une simulation ; le résultat officiel est celui produit à l'ouverture de la délibération."
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+        -
+          in: query
+          name: level_id
+          description: 'Filtrer par niveau.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par niveau.'
+            example: 1
+        -
+          in: query
+          name: enrollment_id
+          description: 'Filtrer par inscription.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par inscription.'
+            example: 1
+        -
+          in: query
+          name: simulation
+          description: 'Forcer un recalcul de simulation.'
+          example: false
+          required: false
+          schema:
+            type: boolean
+            description: 'Forcer un recalcul de simulation.'
+            example: false
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      enrollment_id: 1
+                      weighted_average: 14.67
+                      attendance_rate: 77.5
+                      decision_automatique: admis
+                      is_official: false
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        enrollment_id: 1
+                        weighted_average: 14.67
+                        attendance_rate: 77.5
+                        decision_automatique: admis
+                        is_official: false
+                    items:
+                      type: object
+                      properties:
+                        enrollment_id:
+                          type: integer
+                          example: 1
+                        weighted_average:
+                          type: number
+                          example: 14.67
+                        attendance_rate:
+                          type: number
+                          example: 77.5
+                        decision_automatique:
+                          type: string
+                          example: admis
+                        is_official:
+                          type: boolean
+                          example: false
+      tags:
+        - Résultats
+  /api/results/recalculate:
+    post:
+      summary: 'Recalculer les résultats'
+      operationId: recalculerLesRsultats
+      description: 'Recalcule la moyenne, le taux de présence et la décision automatique. Impossible après clôture (RG-03).'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      enrollment_id: 1
+                      weighted_average: 12.5
+                      attendance_rate: 80
+                      decision_automatique: admis
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        enrollment_id: 1
+                        weighted_average: 12.5
+                        attendance_rate: 80
+                        decision_automatique: admis
+                    items:
+                      type: object
+                      properties:
+                        enrollment_id:
+                          type: integer
+                          example: 1
+                        weighted_average:
+                          type: number
+                          example: 12.5
+                        attendance_rate:
+                          type: integer
+                          example: 80
+                        decision_automatique:
+                          type: string
+                          example: admis
+      tags:
+        - Résultats
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Année à recalculer. Must match an existing stored value.'
+                  example: 1
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: 'Classe éventuellement ciblée. Must match an existing stored value.'
+                  example: 1
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                enrollment_id:
+                  type: integer
+                  description: 'Inscription éventuellement ciblée. Must match an existing stored value.'
+                  example: 1
+                  nullable: true
+                official:
+                  type: boolean
+                  description: 'Enregistrer le résultat comme officiel.'
+                  example: false
+                  nullable: true
+                reason:
+                  type: string
+                  description: 'Motif du recalcul. validation.max.'
+                  example: 'Simulation avant délibération.'
+                  nullable: true
+  '/api/results/{enrollment_id}':
+    get:
+      summary: "Afficher le résultat d'une inscription"
+      operationId: afficherLeRsultatDuneInscription
+      description: ''
+      parameters:
+        -
+          in: query
+          name: simulation
+          description: 'Forcer un recalcul de simulation.'
+          example: true
+          required: false
+          schema:
+            type: boolean
+            description: 'Forcer un recalcul de simulation.'
+            example: true
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Résultats
+    parameters:
+      -
+        in: path
+        name: enrollment_id
+        description: 'The ID of the enrollment.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: enrollment
+        description: "Identifiant de l'inscription."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/deliberations:
+    get:
+      summary: 'Lister les délibérations'
+      operationId: listerLesDlibrations
+      description: 'Vue par niveau, station ou paroisse : moyenne, taux de présence, décision automatique, décision du comité et décision finale.'
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+        -
+          in: query
+          name: level_id
+          description: 'Filtrer par niveau.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par niveau.'
+            example: 1
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Délibérations
+  /api/deliberations/open:
+    post:
+      summary: 'Ouvrir la délibération'
+      operationId: ouvrirLaDlibration
+      description: "Le Directeur ouvre la délibération d'une classe, d'un niveau ou de l'année. Les résultats officiels sont alors calculés."
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Délibérations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Année concernée. Must match an existing stored value.'
+                  example: 1
+                catechesis_class_id:
+                  type: integer
+                  description: 'Classe éventuellement ciblée. Must match an existing stored value.'
+                  example: 1
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Niveau éventuellement ciblé. Must match an existing stored value.'
+                  example: 1
+                  nullable: true
+                reason:
+                  type: string
+                  description: "Motif d'ouverture. validation.max."
+                  example: 'Ouverture de la délibération annuelle.'
+              required:
+                - catechesis_year_id
+                - reason
+  /api/deliberations/validate-class:
+    post:
+      summary: 'Valider une classe'
+      operationId: validerUneClasse
+      description: "Première étape de validation hiérarchique par le curé. La décision finale devient celle du curé s'il a recalé, sinon celle du comité (RG-05)."
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Délibérations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_class_id:
+                  type: integer
+                  description: 'Classe à valider. Must match an existing stored value.'
+                  example: 1
+                reason:
+                  type: string
+                  description: 'Motif de validation. validation.max.'
+                  example: 'Validation de la classe après délibération.'
+                  nullable: true
+              required:
+                - catechesis_class_id
+  /api/deliberations/validate-site:
+    post:
+      summary: 'Valider un site'
+      operationId: validerUnSite
+      description: 'Deuxième étape : toutes les classes du site doivent déjà être validées.'
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Délibérations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Année concernée. Must match an existing stored value.'
+                  example: 1
+                site_id:
+                  type: integer
+                  description: 'Site ou station à valider. Must match an existing stored value.'
+                  example: 1
+                reason:
+                  type: string
+                  description: 'Motif de validation. validation.max.'
+                  example: 'Validation de la station.'
+                  nullable: true
+              required:
+                - catechesis_year_id
+                - site_id
+  /api/deliberations/validate-parish:
+    post:
+      summary: 'Valider la paroisse'
+      operationId: validerLaParoisse
+      description: 'Dernière étape de validation hiérarchique, après tous les sites.'
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Délibérations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Année concernée. Must match an existing stored value.'
+                  example: 1
+                reason:
+                  type: string
+                  description: 'Motif de validation paroissiale. validation.max.'
+                  example: 'Validation de toute la paroisse.'
+                  nullable: true
+              required:
+                - catechesis_year_id
+  '/api/deliberations/{enrollment_id}':
+    put:
+      summary: 'Saisir la décision du comité'
+      operationId: saisirLaDcisionDuComit
+      description: 'Le comité confirme ou modifie la décision automatique. Le motif est obligatoire en cas de modification. La date de réunion est obligatoire.'
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Délibérations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                decision:
+                  type: string
+                  description: 'admis ou refuse.'
+                  example: admis
+                  enum:
+                    - admis
+                    - refuse
+                committee_meeting_on:
+                  type: string
+                  description: 'Date de la réunion du comité. validation.date.'
+                  example: '2027-06-15'
+                reason:
+                  type: string
+                  description: 'Motif obligatoire si la décision diffère de la proposition automatique. validation.max.'
+                  example: 'Progression constatée en comité.'
+                  nullable: true
+              required:
+                - decision
+                - committee_meeting_on
+    parameters:
+      -
+        in: path
+        name: enrollment_id
+        description: 'The ID of the enrollment.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: enrollment
+        description: "Identifiant de l'inscription."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/deliberations/{enrollment_id}/cure':
+    post:
+      summary: 'Recaler la décision par le curé'
+      operationId: recalerLaDcisionParLeCur
+      description: 'Le curé peut changer Admis en Refusé ou Refusé en Admis. Le motif est obligatoire (F-DELIB-3, RG-04).'
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Délibérations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                decision:
+                  type: string
+                  description: 'admis ou refuse.'
+                  example: refuse
+                  enum:
+                    - admis
+                    - refuse
+                reason:
+                  type: string
+                  description: 'Motif obligatoire du recalage. validation.max.'
+                  example: 'Absences répétées non prises en compte.'
+              required:
+                - decision
+                - reason
+    parameters:
+      -
+        in: path
+        name: enrollment_id
+        description: 'The ID of the enrollment.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: enrollment
+        description: "Identifiant de l'inscription."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/closure/{year_id}/check':
+    get:
+      summary: 'Contrôler la complétude'
+      operationId: contrlerLaCompltude
+      description: "Retourne la liste structurée des anomalies avec un lien de correction. La clôture reste bloquée tant que la liste n'est pas vide."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  complete: false
+                  anomalies:
+                    -
+                      type: missing_grade
+                      message: "Une évaluation planifiée n'a pas toutes ses notes."
+                      evaluation_id: 1
+                      enrollment_id: 1
+                      correction:
+                        method: POST
+                        path: /api/grades
+                properties:
+                  complete:
+                    type: boolean
+                    example: false
+                  anomalies:
+                    type: array
+                    example:
+                      -
+                        type: missing_grade
+                        message: "Une évaluation planifiée n'a pas toutes ses notes."
+                        evaluation_id: 1
+                        enrollment_id: 1
+                        correction:
+                          method: POST
+                          path: /api/grades
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                          example: missing_grade
+                        message:
+                          type: string
+                          example: "Une évaluation planifiée n'a pas toutes ses notes."
+                        evaluation_id:
+                          type: integer
+                          example: 1
+                        enrollment_id:
+                          type: integer
+                          example: 1
+                        correction:
+                          type: object
+                          properties:
+                            method:
+                              type: string
+                              example: POST
+                            path:
+                              type: string
+                              example: /api/grades
+      tags:
+        - Clôture
+    parameters:
+      -
+        in: path
+        name: year_id
+        description: 'The ID of the year.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: year
+        description: "Identifiant de l'année."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/closure/{year_id}':
+    post:
+      summary: "Clôturer l'année"
+      operationId: clturerLanne
+      description: "Verrouille l'année, fige les snapshots, promeut les admis des niveaux 1 à 4, maintient les refusés, archive et délivre l'attestation des admis de niveau 5."
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'La clôture est bloquée tant que des anomalies subsistent.'
+                  complete: false
+                  anomalies: []
+                properties:
+                  message:
+                    type: string
+                    example: 'La clôture est bloquée tant que des anomalies subsistent.'
+                  complete:
+                    type: boolean
+                    example: false
+                  anomalies:
+                    type: array
+                    example: []
+      tags:
+        - Clôture
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: 'Motif de clôture. validation.max.'
+                  example: 'Clôture annuelle après validation paroissiale.'
+                  nullable: true
+    parameters:
+      -
+        in: path
+        name: year_id
+        description: 'The ID of the year.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: year
+        description: "Identifiant de l'année."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/years/{year_id}/closure/check':
+    get:
+      summary: 'Contrôler la complétude'
+      operationId: contrlerLaCompltude
+      description: "Retourne la liste structurée des anomalies avec un lien de correction. La clôture reste bloquée tant que la liste n'est pas vide."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  complete: false
+                  anomalies:
+                    -
+                      type: missing_grade
+                      message: "Une évaluation planifiée n'a pas toutes ses notes."
+                      evaluation_id: 1
+                      enrollment_id: 1
+                      correction:
+                        method: POST
+                        path: /api/grades
+                properties:
+                  complete:
+                    type: boolean
+                    example: false
+                  anomalies:
+                    type: array
+                    example:
+                      -
+                        type: missing_grade
+                        message: "Une évaluation planifiée n'a pas toutes ses notes."
+                        evaluation_id: 1
+                        enrollment_id: 1
+                        correction:
+                          method: POST
+                          path: /api/grades
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                          example: missing_grade
+                        message:
+                          type: string
+                          example: "Une évaluation planifiée n'a pas toutes ses notes."
+                        evaluation_id:
+                          type: integer
+                          example: 1
+                        enrollment_id:
+                          type: integer
+                          example: 1
+                        correction:
+                          type: object
+                          properties:
+                            method:
+                              type: string
+                              example: POST
+                            path:
+                              type: string
+                              example: /api/grades
+      tags:
+        - Clôture
+    parameters:
+      -
+        in: path
+        name: year_id
+        description: 'The ID of the year.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: year
+        description: "Identifiant de l'année."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/years/{year_id}/closure':
+    post:
+      summary: "Clôturer l'année"
+      operationId: clturerLanne
+      description: "Verrouille l'année, fige les snapshots, promeut les admis des niveaux 1 à 4, maintient les refusés, archive et délivre l'attestation des admis de niveau 5."
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'La clôture est bloquée tant que des anomalies subsistent.'
+                  complete: false
+                  anomalies: []
+                properties:
+                  message:
+                    type: string
+                    example: 'La clôture est bloquée tant que des anomalies subsistent.'
+                  complete:
+                    type: boolean
+                    example: false
+                  anomalies:
+                    type: array
+                    example: []
+      tags:
+        - Clôture
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: 'Motif de clôture. validation.max.'
+                  example: 'Clôture annuelle après validation paroissiale.'
+                  nullable: true
+    parameters:
+      -
+        in: path
+        name: year_id
+        description: 'The ID of the year.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: year
+        description: "Identifiant de l'année."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/attestations:
+    get:
+      summary: 'Lister les attestations'
+      operationId: listerLesAttestations
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechumen_id
+          description: 'Filtrer par catéchumène.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par catéchumène.'
+            example: 1
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Attestations
+  '/api/attestations/{attestation_id}/download':
+    get:
+      summary: 'Télécharger le PDF'
+      operationId: tlchargerLePDF
+      description: "Restitue l'attestation au format PDF. Le fichier est régénéré à partir du snapshot figé s'il n'est plus disponible."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+      tags:
+        - Attestations
+    parameters:
+      -
+        in: path
+        name: attestation_id
+        description: 'The ID of the attestation.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: attestation
+        description: "Identifiant de l'attestation."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/attestations/{attestation_id}':
+    get:
+      summary: 'Afficher une attestation'
+      operationId: afficherUneAttestation
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Attestations
+    parameters:
+      -
+        in: path
+        name: attestation_id
+        description: 'The ID of the attestation.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: attestation
+        description: "Identifiant de l'attestation."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/catechumens/{catechumen_id}/attestation':
+    get:
+      summary: "Attestation d'un catéchumène"
+      operationId: attestationDunCatchumne
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Attestations
+    parameters:
+      -
+        in: path
+        name: catechumen_id
+        description: 'The ID of the catechumen.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: catechumen
+        description: 'Identifiant du catéchumène.'
+        example: 1
+        required: true
+        schema:
+          type: integer
   /api/audit-logs:
     get:
       summary: "Lister le journal d'audit"
