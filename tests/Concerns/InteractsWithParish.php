@@ -7,6 +7,8 @@ use App\Enums\CatechesisYearStatus;
 use App\Models\Assignment;
 use App\Models\CatechesisClass;
 use App\Models\CatechesisYear;
+use App\Models\Catechumen;
+use App\Models\Enrollment;
 use App\Models\Level;
 use App\Models\Site;
 use App\Models\User;
@@ -93,6 +95,17 @@ trait InteractsWithParish
             'site_id' => $site->id,
             'is_active' => true,
             'started_at' => now(),
+        ]);
+    }
+
+    protected function enroll(CatechesisClass $class, ?Catechumen $catechumen = null): Enrollment
+    {
+        $catechumen ??= Catechumen::factory()->create();
+
+        return Enrollment::factory()->create([
+            'catechumen_id' => $catechumen->id,
+            'catechesis_class_id' => $class->id,
+            'catechesis_year_id' => $class->catechesis_year_id,
         ]);
     }
 }
