@@ -28,4 +28,16 @@ return [
 
     'parish_name' => env('PARISH_NAME', 'Paroisse'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Mot de passe initial des comptes pilotes
+    |--------------------------------------------------------------------------
+    |
+    | Utilisé uniquement à la création des comptes admin, cure et directeur.
+    | Un mot de passe déjà modifié n'est jamais écrasé si le seeder est relancé.
+    |
+    */
+
+    'pilot_default_password' => env('PILOT_DEFAULT_PASSWORD', 'password'),
+
 ];

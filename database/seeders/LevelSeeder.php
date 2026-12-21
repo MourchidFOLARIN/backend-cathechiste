@@ -10,7 +10,7 @@ class LevelSeeder extends Seeder
     public function run(): void
     {
         foreach (range(1, 5) as $number) {
-            Level::query()->updateOrCreate(
+            Level::query()->firstOrCreate(
                 ['number' => $number],
                 ['name' => 'Niveau '.$number],
             );

@@ -31,16 +31,25 @@ class DemoUserSeeder extends Seeder
             ],
         ];
 
+        $defaultPassword = (string) config('catechesis.pilot_default_password');
+
+        if ($defaultPassword === '') {
+            $defaultPassword = 'password';
+        }
+
         foreach ($accounts as $account) {
-            User::query()->updateOrCreate(
-                ['username' => $account['username']],
-                [
-                    ...$account,
-                    'password' => 'password',
-                    'is_active' => true,
-                    'must_change_password' => false,
-                ],
-            );
+            $existing = User::query()->where('username', $account['username'])->first();
+
+            if ($existing !== null) {
+                continue;
+            }
+
+            User::query()->create([
+                ...$account,
+                'password' => $defaultPassword,
+                'is_active' => true,
+                'must_change_password' => false,
+            ]);
         }
     }
 }
