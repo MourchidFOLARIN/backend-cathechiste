@@ -40,6 +40,21 @@ class CatechesisYearPolicy
         return $user->isCurePrincipal();
     }
 
+    public function openDeliberation(User $user, CatechesisYear $catechesisYear): bool
+    {
+        return $user->isDirecteurParoissial() && ! $catechesisYear->isClosed();
+    }
+
+    public function checkClosure(User $user, CatechesisYear $catechesisYear): bool
+    {
+        return $user->isCurePrincipal() || $user->isDirecteurParoissial();
+    }
+
+    public function close(User $user, CatechesisYear $catechesisYear): bool
+    {
+        return $user->isCurePrincipal() && ! $catechesisYear->isClosed();
+    }
+
     public function delete(User $user, CatechesisYear $catechesisYear): bool
     {
         return false;

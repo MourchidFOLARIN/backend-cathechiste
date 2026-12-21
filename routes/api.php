@@ -2,12 +2,15 @@
 
 use App\Http\Controllers\Api\AssignmentController;
 use App\Http\Controllers\Api\AttendanceController;
+use App\Http\Controllers\Api\AttestationController;
 use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CatechesisClassController;
 use App\Http\Controllers\Api\CatechesisSessionController;
 use App\Http\Controllers\Api\CatechesisYearController;
 use App\Http\Controllers\Api\CatechumenController;
+use App\Http\Controllers\Api\ClosureController;
+use App\Http\Controllers\Api\DeliberationController;
 use App\Http\Controllers\Api\EnrollmentController;
 use App\Http\Controllers\Api\EvaluationController;
 use App\Http\Controllers\Api\GradeController;
@@ -15,6 +18,7 @@ use App\Http\Controllers\Api\LevelController;
 use App\Http\Controllers\Api\MassController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\PushSubscriptionController;
+use App\Http\Controllers\Api\ResultController;
 use App\Http\Controllers\Api\SiteController;
 use App\Http\Controllers\Api\SyncController;
 use App\Http\Controllers\Api\UserController;
@@ -85,6 +89,28 @@ Route::middleware(['auth:sanctum', 'active', 'password.changed'])->group(functio
 
     Route::post('/sync', [SyncController::class, 'store']);
     Route::get('/sync/conflicts', [SyncController::class, 'conflicts']);
+
+    Route::get('/results', [ResultController::class, 'index']);
+    Route::post('/results/recalculate', [ResultController::class, 'recalculate']);
+    Route::get('/results/{enrollment}', [ResultController::class, 'show']);
+
+    Route::get('/deliberations', [DeliberationController::class, 'index']);
+    Route::post('/deliberations/open', [DeliberationController::class, 'open']);
+    Route::post('/deliberations/validate-class', [DeliberationController::class, 'validateClass']);
+    Route::post('/deliberations/validate-site', [DeliberationController::class, 'validateSite']);
+    Route::post('/deliberations/validate-parish', [DeliberationController::class, 'validateParish']);
+    Route::put('/deliberations/{enrollment}', [DeliberationController::class, 'update']);
+    Route::post('/deliberations/{enrollment}/cure', [DeliberationController::class, 'cure']);
+
+    Route::get('/closure/{year}/check', [ClosureController::class, 'check']);
+    Route::post('/closure/{year}', [ClosureController::class, 'close']);
+    Route::get('/years/{year}/closure/check', [ClosureController::class, 'check']);
+    Route::post('/years/{year}/closure', [ClosureController::class, 'close']);
+
+    Route::get('/attestations', [AttestationController::class, 'index']);
+    Route::get('/attestations/{attestation}/download', [AttestationController::class, 'download']);
+    Route::get('/attestations/{attestation}', [AttestationController::class, 'show']);
+    Route::get('/catechumens/{catechumen}/attestation', [AttestationController::class, 'forCatechumen']);
 
     Route::get('/audit-logs', [AuditLogController::class, 'index']);
 });

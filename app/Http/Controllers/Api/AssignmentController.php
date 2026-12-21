@@ -8,7 +8,9 @@ use App\Http\Requests\StoreAssignmentRequest;
 use App\Http\Resources\AssignmentResource;
 use App\Models\Assignment;
 use App\Models\CatechesisClass;
+use App\Models\CatechesisYear;
 use App\Services\AuditLogger;
+use App\Services\YearWriteGuard;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -95,8 +97,12 @@ class AssignmentController extends Controller
      *   }
      * }
      */
-    public function store(StoreAssignmentRequest $request, AuditLogger $auditLogger): JsonResponse
+    public function store(StoreAssignmentRequest $request, AuditLogger $auditLogger, YearWriteGuard $yearWriteGuard): JsonResponse
     {
+        $yearWriteGuard->assertNotClosed(
+            CatechesisYear::query()->findOrFail($request->integer('catechesis_year_id')),
+        );
+
         $assignment = DB::transaction(function () use ($request) {
             $type = $request->enum('type', AssignmentType::class);
 
@@ -209,9 +215,11 @@ class AssignmentController extends Controller
      *   }
      * }
      */
-    public function destroy(Request $request, Assignment $assignment, AuditLogger $auditLogger): AssignmentResource
+    public function destroy(Request $request, Assignment $assignment, AuditLogger $auditLogger, YearWriteGuard $yearWriteGuard): AssignmentResource
     {
         $this->authorize('delete', $assignment);
+        $assignment->loadMissing('year');
+        $yearWriteGuard->assertNotClosed($assignment->year);
 
         $assignment->forceFill([
             'is_active' => false,
