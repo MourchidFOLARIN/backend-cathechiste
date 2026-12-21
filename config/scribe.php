@@ -3,11 +3,21 @@
 use Knuckles\Scribe\Config\AuthIn;
 use Knuckles\Scribe\Config\Defaults;
 use Knuckles\Scribe\Extracting\Strategies;
+use Knuckles\Scribe\ScribeServiceProvider;
 
 use function Knuckles\Scribe\Config\configureStrategy;
 
 // Documentation Scribe de l'API REST de gestion de la catéchèse.
 // Voir https://scribe.knuckles.wtf/laravel/reference/config pour toutes les options.
+//
+// Scribe est une dépendance de développement. En production, `composer install --no-dev`
+// retire le paquet, mais Laravel charge quand même tous les fichiers de `config/`
+// (`package:discover`, `config:cache`, `route:cache`). La documentation HTML/OpenAPI/Postman
+// reste servie depuis `public/docs`.
+
+if (! class_exists(ScribeServiceProvider::class)) {
+    return [];
+}
 
 $appUrl = env('APP_URL') ?: 'https://catechese-api.onrender.com';
 
