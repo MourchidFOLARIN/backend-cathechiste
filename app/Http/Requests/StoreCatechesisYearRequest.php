@@ -45,4 +45,56 @@ class StoreCatechesisYearRequest extends FormRequest
             'reason.required' => 'Le motif est obligatoire pour le compte partagé du Directeur.',
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'name' => [
+                'description' => 'Nom de l\'année.',
+                'example' => '2026-2027',
+            ],
+            'starts_on' => [
+                'description' => 'Date de début.',
+                'example' => '2026-09-01',
+            ],
+            'ends_on' => [
+                'description' => 'Date de fin, postérieure à la date de début.',
+                'example' => '2027-07-31',
+            ],
+            'settings' => [
+                'description' => 'Paramètres pédagogiques par niveau.',
+            ],
+            'settings.*.level_id' => [
+                'description' => 'Identifiant du niveau.',
+                'example' => 1,
+            ],
+            'settings.*.min_average' => [
+                'description' => 'Moyenne minimale sur 20.',
+                'example' => 10,
+            ],
+            'settings.*.min_attendance_rate' => [
+                'description' => 'Taux de présence minimal en pourcentage.',
+                'example' => 70,
+            ],
+            'settings.*.session_weight' => [
+                'description' => 'Poids des séances.',
+                'example' => 60,
+            ],
+            'settings.*.mass_weight' => [
+                'description' => 'Poids de la messe.',
+                'example' => 40,
+            ],
+            'settings.*.default_coefficient' => [
+                'description' => 'Coefficient par défaut.',
+                'example' => 1,
+            ],
+            'reason' => [
+                'description' => 'Motif de création.',
+                'example' => 'Préparation de la nouvelle année.',
+            ],
+        ];
+    }
 }

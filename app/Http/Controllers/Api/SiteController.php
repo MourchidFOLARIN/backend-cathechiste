@@ -13,8 +13,25 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
+/**
+ * @group Sites
+ *
+ * Paroisse et stations de catéchèse. La liste est filtrée selon le périmètre de l'utilisateur.
+ *
+ * @authenticated
+ */
 class SiteController extends Controller
 {
+    /**
+     * Lister les sites
+     *
+     * @response 200 {
+     *   "data": [
+     *     {"id": 1, "name": "Paroisse", "type": "paroisse", "address": null, "is_active": true},
+     *     {"id": 2, "name": "Station Saint-Joseph", "type": "station", "address": null, "is_active": true}
+     *   ]
+     * }
+     */
     public function index(Request $request, AccessScope $accessScope): AnonymousResourceCollection
     {
         $this->authorize('viewAny', Site::class);
@@ -27,6 +44,13 @@ class SiteController extends Controller
         return SiteResource::collection($sites);
     }
 
+    /**
+     * Créer un site
+     *
+     * @response 201 {
+     *   "data": {"id": 5, "name": "Station Sainte Rita", "type": "station", "address": "Quartier Zogbo, Cotonou", "is_active": true}
+     * }
+     */
     public function store(StoreSiteRequest $request, AuditLogger $auditLogger): JsonResponse
     {
         $site = Site::query()->create($request->validated());
@@ -38,6 +62,15 @@ class SiteController extends Controller
             ->setStatusCode(201);
     }
 
+    /**
+     * Afficher un site
+     *
+     * @urlParam site int required Identifiant du site. Example: 1
+     *
+     * @response 200 {
+     *   "data": {"id": 1, "name": "Paroisse", "type": "paroisse", "address": null, "is_active": true}
+     * }
+     */
     public function show(Site $site): SiteResource
     {
         $this->authorize('view', $site);
@@ -45,6 +78,15 @@ class SiteController extends Controller
         return new SiteResource($site);
     }
 
+    /**
+     * Mettre à jour un site
+     *
+     * @urlParam site int required Identifiant du site. Example: 1
+     *
+     * @response 200 {
+     *   "data": {"id": 2, "name": "Station Saint-Joseph", "type": "station", "address": "Cotonou", "is_active": true}
+     * }
+     */
     public function update(UpdateSiteRequest $request, Site $site, AuditLogger $auditLogger): SiteResource
     {
         $site->update($request->validated());
@@ -54,6 +96,15 @@ class SiteController extends Controller
         return new SiteResource($site->fresh());
     }
 
+    /**
+     * Supprimer un site
+     *
+     * @urlParam site int required Identifiant du site. Example: 1
+     *
+     * @response 200 {
+     *   "message": "Site supprimé."
+     * }
+     */
     public function destroy(Request $request, Site $site, AuditLogger $auditLogger): JsonResponse
     {
         $this->authorize('delete', $site);
