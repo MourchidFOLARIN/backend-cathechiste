@@ -10,13 +10,13 @@ class SiteSeeder extends Seeder
 {
     public function run(): void
     {
-        Site::query()->updateOrCreate(
+        Site::query()->firstOrCreate(
             ['name' => 'Paroisse'],
             ['type' => SiteType::Paroisse, 'address' => null, 'is_active' => true],
         );
 
         foreach (['Station Saint-Joseph', 'Station Sainte-Marie', 'Station Saint-Pierre'] as $name) {
-            Site::query()->updateOrCreate(
+            Site::query()->firstOrCreate(
                 ['name' => $name],
                 ['type' => SiteType::Station, 'address' => null, 'is_active' => true],
             );

@@ -12,7 +12,7 @@ class CatechesisYearSeeder extends Seeder
 {
     public function run(): void
     {
-        $year = CatechesisYear::query()->updateOrCreate(
+        $year = CatechesisYear::query()->firstOrCreate(
             ['name' => '2026-2027'],
             [
                 'starts_on' => '2026-09-01',
@@ -22,7 +22,7 @@ class CatechesisYearSeeder extends Seeder
         );
 
         foreach (Level::query()->orderBy('number')->get() as $level) {
-            YearLevelSetting::query()->updateOrCreate(
+            YearLevelSetting::query()->firstOrCreate(
                 [
                     'catechesis_year_id' => $year->id,
                     'level_id' => $level->id,
