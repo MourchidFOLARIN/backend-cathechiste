@@ -35,4 +35,25 @@ class ChangePasswordRequest extends FormRequest
             'password.confirmed' => 'La confirmation du mot de passe ne correspond pas.',
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'current_password' => [
+                'description' => 'Mot de passe actuel ou temporaire.',
+                'example' => 'password',
+            ],
+            'password' => [
+                'description' => 'Nouveau mot de passe (8 caractères minimum).',
+                'example' => 'NouveauPass1',
+            ],
+            'password_confirmation' => [
+                'description' => 'Confirmation du nouveau mot de passe.',
+                'example' => 'NouveauPass1',
+            ],
+        ];
+    }
 }

@@ -25,4 +25,17 @@ class ResetPasswordRequest extends FormRequest
             'reason' => ['nullable', 'string', 'max:1000'],
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'reason' => [
+                'description' => 'Motif de la réinitialisation.',
+                'example' => 'Mot de passe oublié.',
+            ],
+        ];
+    }
 }

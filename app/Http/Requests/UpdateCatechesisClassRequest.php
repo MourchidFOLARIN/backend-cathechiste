@@ -46,4 +46,29 @@ class UpdateCatechesisClassRequest extends FormRequest
             ],
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'catechesis_year_id' => [
+                'description' => 'Identifiant de l\'année de catéchèse.',
+                'example' => 1,
+            ],
+            'site_id' => [
+                'description' => 'Identifiant du site.',
+                'example' => 1,
+            ],
+            'level_id' => [
+                'description' => 'Identifiant du niveau.',
+                'example' => 1,
+            ],
+            'name' => [
+                'description' => 'Nom de la classe.',
+                'example' => '1ère année A',
+            ],
+        ];
+    }
 }

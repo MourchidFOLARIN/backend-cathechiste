@@ -1,0 +1,4173 @@
+openapi: 3.0.3
+info:
+  title: 'API de gestion de la catéchèse'
+  description: 'API REST pour la gestion paroissiale de la catéchèse : authentification, comptes, sites, niveaux, années, classes, affectations, catéchumènes et inscriptions.'
+  version: 1.0.0
+servers:
+  -
+    url: 'https://catechese-api.onrender.com'
+tags:
+  -
+    name: Authentification
+    description: "\nConnexion, profil courant, déconnexion et changement de mot de passe."
+  -
+    name: Utilisateurs
+    description: "\nGestion des comptes (création, consultation, mise à jour, activation). La suppression définitive n'est pas autorisée."
+  -
+    name: Sites
+    description: "\nParoisse et stations de catéchèse. La liste est filtrée selon le périmètre de l'utilisateur."
+  -
+    name: Niveaux
+    description: "\nNiveaux de catéchèse (1 à 5). Les niveaux existants ne peuvent pas être supprimés."
+  -
+    name: 'Années de catéchèse'
+    description: "\nCycle de vie d'une année : préparation, paramétrage par niveau, lancement. Une année ne peut pas être supprimée."
+  -
+    name: Classes
+    description: "\nClasses de catéchèse rattachées à une année, un site et un niveau."
+  -
+    name: Affectations
+    description: "\nNominations des catéchistes sur une classe et des responsables locaux sur un site. Une nomination se clôture, elle ne se modifie pas."
+  -
+    name: Catéchumènes
+    description: "\nFiches des catéchumènes, détection de doublons et inscription initiale. Un catéchumène n'est pas supprimé."
+  -
+    name: Inscriptions
+    description: "\nInscription d'un catéchumène dans une classe et transfert vers une autre classe."
+  -
+    name: "Journal d'audit"
+    description: "\nConsultation des actions sensibles (connexions, comptes, structure, inscriptions)."
+components:
+  securitySchemes:
+    default:
+      type: http
+      scheme: bearer
+      description: "L'API utilise Laravel Sanctum avec un jeton Bearer.\n\n1. Appelez `POST /api/auth/login` avec un identifiant (`identifier`, `username` ou `email`) et un mot de passe.\n2. Récupérez la valeur `token` dans la réponse JSON.\n3. Envoyez-la ensuite dans chaque requête protégée : `Authorization: Bearer {token}`.\n\nLe jeton est révoqué à la déconnexion (`POST /api/auth/logout`), lors d'une réinitialisation de mot de passe ou lors de la désactivation du compte."
+security:
+  -
+    default: []
+paths:
+  /api/auth/login:
+    post:
+      summary: Connexion
+      operationId: connexion
+      description: "Authentifie un utilisateur avec son nom d'utilisateur ou son e-mail et renvoie un jeton Sanctum.\nUtilisez ensuite ce jeton dans l'en-tête `Authorization: Bearer {token}`."
+      parameters: []
+      responses:
+        200:
+          description: 'Connexion réussie'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  token: 1|abcdefghijklmnopqrstuvwxyz
+                  token_type: Bearer
+                  must_change_password: false
+                  user:
+                    id: 1
+                    name: 'Curé principal'
+                    username: cure
+                    email: cure@paroisse.test
+                    role: cure_principal
+                    role_label: 'Curé principal'
+                    is_active: true
+                    must_change_password: false
+                    last_login_at: '2026-09-01T08:00:00.000000Z'
+                    deactivated_at: null
+                    created_at: '2026-01-15T10:00:00.000000Z'
+                properties:
+                  token:
+                    type: string
+                    example: 1|abcdefghijklmnopqrstuvwxyz
+                  token_type:
+                    type: string
+                    example: Bearer
+                  must_change_password:
+                    type: boolean
+                    example: false
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 'Curé principal'
+                      username:
+                        type: string
+                        example: cure
+                      email:
+                        type: string
+                        example: cure@paroisse.test
+                      role:
+                        type: string
+                        example: cure_principal
+                      role_label:
+                        type: string
+                        example: 'Curé principal'
+                      is_active:
+                        type: boolean
+                        example: true
+                      must_change_password:
+                        type: boolean
+                        example: false
+                      last_login_at:
+                        type: string
+                        example: '2026-09-01T08:00:00.000000Z'
+                      deactivated_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      created_at:
+                        type: string
+                        example: '2026-01-15T10:00:00.000000Z'
+        422:
+          description: 'Identifiants invalides'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: "L'identifiant (nom d'utilisateur ou e-mail) est obligatoire."
+                  errors:
+                    identifier:
+                      - "L'identifiant (nom d'utilisateur ou e-mail) est obligatoire."
+                properties:
+                  message:
+                    type: string
+                    example: "L'identifiant (nom d'utilisateur ou e-mail) est obligatoire."
+                  errors:
+                    type: object
+                    properties:
+                      identifier:
+                        type: array
+                        example:
+                          - "L'identifiant (nom d'utilisateur ou e-mail) est obligatoire."
+                        items:
+                          type: string
+      tags:
+        - Authentification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                identifier:
+                  type: string
+                  description: "Nom d'utilisateur ou e-mail. Obligatoire si `username` et `email` sont absents. This field is required when none of <code>username</code> and <code>email</code> are present. validation.max."
+                  example: cure
+                  nullable: true
+                username:
+                  type: string
+                  description: "Nom d'utilisateur, alternative à `identifier`. validation.max."
+                  example: null
+                  nullable: true
+                email:
+                  type: string
+                  description: 'Adresse e-mail, alternative à `identifier`. validation.max.'
+                  example: null
+                  nullable: true
+                password:
+                  type: string
+                  description: 'Mot de passe du compte.'
+                  example: password
+              required:
+                - password
+      security: []
+  /api/auth/logout:
+    post:
+      summary: Déconnexion
+      operationId: dconnexion
+      description: 'Révoque le jeton Sanctum courant.'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Déconnexion réussie.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Déconnexion réussie.'
+      tags:
+        - Authentification
+  /api/auth/me:
+    get:
+      summary: 'Profil courant'
+      operationId: profilCourant
+      description: "Retourne l'utilisateur authentifié et indique s'il doit encore changer son mot de passe."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  user:
+                    id: 1
+                    name: 'Curé principal'
+                    username: cure
+                    email: cure@paroisse.test
+                    role: cure_principal
+                    role_label: 'Curé principal'
+                    is_active: true
+                    must_change_password: false
+                    last_login_at: '2026-09-01T08:00:00.000000Z'
+                    deactivated_at: null
+                    created_at: '2026-01-15T10:00:00.000000Z'
+                  must_change_password: false
+                properties:
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 'Curé principal'
+                      username:
+                        type: string
+                        example: cure
+                      email:
+                        type: string
+                        example: cure@paroisse.test
+                      role:
+                        type: string
+                        example: cure_principal
+                      role_label:
+                        type: string
+                        example: 'Curé principal'
+                      is_active:
+                        type: boolean
+                        example: true
+                      must_change_password:
+                        type: boolean
+                        example: false
+                      last_login_at:
+                        type: string
+                        example: '2026-09-01T08:00:00.000000Z'
+                      deactivated_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      created_at:
+                        type: string
+                        example: '2026-01-15T10:00:00.000000Z'
+                  must_change_password:
+                    type: boolean
+                    example: false
+      tags:
+        - Authentification
+  /api/auth/change-password:
+    post:
+      summary: 'Changer le mot de passe'
+      operationId: changerLeMotDePasse
+      description: 'Remplace le mot de passe temporaire ou actuel. Obligatoire tant que `must_change_password` est vrai.'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Mot de passe modifié.'
+                  must_change_password: false
+                  user:
+                    id: 2
+                    name: 'Jean Catéchiste'
+                    username: jean.catechiste
+                    email: null
+                    role: catechiste
+                    role_label: Catéchiste
+                    is_active: true
+                    must_change_password: false
+                    last_login_at: '2026-09-01T08:00:00.000000Z'
+                    deactivated_at: null
+                    created_at: '2026-01-15T10:00:00.000000Z'
+                properties:
+                  message:
+                    type: string
+                    example: 'Mot de passe modifié.'
+                  must_change_password:
+                    type: boolean
+                    example: false
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 2
+                      name:
+                        type: string
+                        example: 'Jean Catéchiste'
+                      username:
+                        type: string
+                        example: jean.catechiste
+                      email:
+                        type: string
+                        example: null
+                        nullable: true
+                      role:
+                        type: string
+                        example: catechiste
+                      role_label:
+                        type: string
+                        example: Catéchiste
+                      is_active:
+                        type: boolean
+                        example: true
+                      must_change_password:
+                        type: boolean
+                        example: false
+                      last_login_at:
+                        type: string
+                        example: '2026-09-01T08:00:00.000000Z'
+                      deactivated_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      created_at:
+                        type: string
+                        example: '2026-01-15T10:00:00.000000Z'
+      tags:
+        - Authentification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                current_password:
+                  type: string
+                  description: 'Mot de passe actuel ou temporaire.'
+                  example: password
+                password:
+                  type: string
+                  description: 'Nouveau mot de passe (8 caractères minimum).'
+                  example: NouveauPass1
+              required:
+                - current_password
+                - password
+  /api/users:
+    get:
+      summary: 'Lister les utilisateurs'
+      operationId: listerLesUtilisateurs
+      description: "Retourne les comptes visibles selon le rôle et le périmètre de l'utilisateur connecté. Pagination de 50 éléments."
+      parameters:
+        -
+          in: query
+          name: page
+          description: 'Numéro de page.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Numéro de page.'
+            example: 1
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 1
+                      name: 'Curé principal'
+                      username: cure
+                      email: cure@paroisse.test
+                      role: cure_principal
+                      role_label: 'Curé principal'
+                      is_active: true
+                      must_change_password: false
+                      last_login_at: '2026-09-01T08:00:00.000000Z'
+                      deactivated_at: null
+                      created_at: '2026-01-15T10:00:00.000000Z'
+                  links:
+                    first: 'http://localhost/api/users?page=1'
+                    last: 'http://localhost/api/users?page=1'
+                    prev: null
+                    next: null
+                  meta:
+                    current_page: 1
+                    per_page: 50
+                    total: 1
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        name: 'Curé principal'
+                        username: cure
+                        email: cure@paroisse.test
+                        role: cure_principal
+                        role_label: 'Curé principal'
+                        is_active: true
+                        must_change_password: false
+                        last_login_at: '2026-09-01T08:00:00.000000Z'
+                        deactivated_at: null
+                        created_at: '2026-01-15T10:00:00.000000Z'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        name:
+                          type: string
+                          example: 'Curé principal'
+                        username:
+                          type: string
+                          example: cure
+                        email:
+                          type: string
+                          example: cure@paroisse.test
+                        role:
+                          type: string
+                          example: cure_principal
+                        role_label:
+                          type: string
+                          example: 'Curé principal'
+                        is_active:
+                          type: boolean
+                          example: true
+                        must_change_password:
+                          type: boolean
+                          example: false
+                        last_login_at:
+                          type: string
+                          example: '2026-09-01T08:00:00.000000Z'
+                        deactivated_at:
+                          type: string
+                          example: null
+                          nullable: true
+                        created_at:
+                          type: string
+                          example: '2026-01-15T10:00:00.000000Z'
+                  links:
+                    type: object
+                    properties:
+                      first:
+                        type: string
+                        example: 'http://localhost/api/users?page=1'
+                      last:
+                        type: string
+                        example: 'http://localhost/api/users?page=1'
+                      prev:
+                        type: string
+                        example: null
+                        nullable: true
+                      next:
+                        type: string
+                        example: null
+                        nullable: true
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 50
+                      total:
+                        type: integer
+                        example: 1
+      tags:
+        - Utilisateurs
+    post:
+      summary: 'Créer un utilisateur'
+      operationId: crerUnUtilisateur
+      description: "Crée un compte avec un mot de passe temporaire. Les comptes catéchumènes sont créés à l'inscription, pas via cet endpoint."
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  user:
+                    id: 12
+                    name: 'Marie Catéchiste'
+                    username: marie.catechiste
+                    email: marie@paroisse.test
+                    role: catechiste
+                    role_label: Catéchiste
+                    is_active: true
+                    must_change_password: true
+                    last_login_at: null
+                    deactivated_at: null
+                    created_at: '2026-09-01T08:00:00.000000Z'
+                  temporary_password: Temp-Pass-123
+                properties:
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 12
+                      name:
+                        type: string
+                        example: 'Marie Catéchiste'
+                      username:
+                        type: string
+                        example: marie.catechiste
+                      email:
+                        type: string
+                        example: marie@paroisse.test
+                      role:
+                        type: string
+                        example: catechiste
+                      role_label:
+                        type: string
+                        example: Catéchiste
+                      is_active:
+                        type: boolean
+                        example: true
+                      must_change_password:
+                        type: boolean
+                        example: true
+                      last_login_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      deactivated_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      created_at:
+                        type: string
+                        example: '2026-09-01T08:00:00.000000Z'
+                  temporary_password:
+                    type: string
+                    example: Temp-Pass-123
+      tags:
+        - Utilisateurs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Nom complet. validation.max.'
+                  example: 'Marie Catéchiste'
+                username:
+                  type: string
+                  description: 'Identifiant unique (lettres, chiffres, point, tiret, underscore). Must match the regex /^[A-Za-z0-9._-]+$/. validation.max.'
+                  example: marie.catechiste
+                email:
+                  type: string
+                  description: 'Adresse e-mail facultative. validation.email validation.max.'
+                  example: marie@paroisse.test
+                  nullable: true
+                role:
+                  type: string
+                  description: 'Rôle du compte. Valeurs : catechiste, responsable_local, cure_principal, directeur_paroissial, admin_technique. Must not be one of <code>catechumene</code>.'
+                  example: catechiste
+                  enum:
+                    - catechumene
+                    - catechiste
+                    - responsable_local
+                    - cure_principal
+                    - directeur_paroissial
+                    - admin_technique
+                reason:
+                  type: string
+                  description: "Motif de l'action, obligatoire pour le compte partagé du Directeur. validation.max."
+                  example: "Nomination pour l'année en cours."
+                  nullable: true
+              required:
+                - name
+                - username
+                - role
+  '/api/users/{user_id}':
+    get:
+      summary: 'Afficher un utilisateur'
+      operationId: afficherUnUtilisateur
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    name: 'Curé principal'
+                    username: cure
+                    email: cure@paroisse.test
+                    role: cure_principal
+                    role_label: 'Curé principal'
+                    is_active: true
+                    must_change_password: false
+                    last_login_at: '2026-09-01T08:00:00.000000Z'
+                    deactivated_at: null
+                    created_at: '2026-01-15T10:00:00.000000Z'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 'Curé principal'
+                      username:
+                        type: string
+                        example: cure
+                      email:
+                        type: string
+                        example: cure@paroisse.test
+                      role:
+                        type: string
+                        example: cure_principal
+                      role_label:
+                        type: string
+                        example: 'Curé principal'
+                      is_active:
+                        type: boolean
+                        example: true
+                      must_change_password:
+                        type: boolean
+                        example: false
+                      last_login_at:
+                        type: string
+                        example: '2026-09-01T08:00:00.000000Z'
+                      deactivated_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      created_at:
+                        type: string
+                        example: '2026-01-15T10:00:00.000000Z'
+      tags:
+        - Utilisateurs
+    put:
+      summary: 'Mettre à jour un utilisateur'
+      operationId: mettreJourUnUtilisateur
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 12
+                    name: 'Marie Catéchiste'
+                    username: marie.catechiste
+                    email: marie@paroisse.test
+                    role: catechiste
+                    role_label: Catéchiste
+                    is_active: true
+                    must_change_password: false
+                    last_login_at: null
+                    deactivated_at: null
+                    created_at: '2026-09-01T08:00:00.000000Z'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 12
+                      name:
+                        type: string
+                        example: 'Marie Catéchiste'
+                      username:
+                        type: string
+                        example: marie.catechiste
+                      email:
+                        type: string
+                        example: marie@paroisse.test
+                      role:
+                        type: string
+                        example: catechiste
+                      role_label:
+                        type: string
+                        example: Catéchiste
+                      is_active:
+                        type: boolean
+                        example: true
+                      must_change_password:
+                        type: boolean
+                        example: false
+                      last_login_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      deactivated_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      created_at:
+                        type: string
+                        example: '2026-09-01T08:00:00.000000Z'
+      tags:
+        - Utilisateurs
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Nom complet. validation.max.'
+                  example: 'Marie Catéchiste'
+                username:
+                  type: string
+                  description: 'Identifiant unique. Must match the regex /^[A-Za-z0-9._-]+$/. validation.max.'
+                  example: marie.catechiste
+                email:
+                  type: string
+                  description: 'Adresse e-mail. validation.email validation.max.'
+                  example: marie@paroisse.test
+                  nullable: true
+                role:
+                  type: string
+                  description: 'Rôle du compte.'
+                  example: catechiste
+                  enum:
+                    - catechumene
+                    - catechiste
+                    - responsable_local
+                    - cure_principal
+                    - directeur_paroissial
+                    - admin_technique
+                reason:
+                  type: string
+                  description: 'Motif de la modification. validation.max.'
+                  example: 'Correction du nom.'
+                  nullable: true
+    delete:
+      summary: 'Supprimer un utilisateur'
+      operationId: supprimerUnUtilisateur
+      description: 'La suppression définitive est refusée. Désactivez le compte à la place.'
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+        405:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: "La suppression définitive d'un compte n'est pas autorisée. Désactivez le compte."
+                properties:
+                  message:
+                    type: string
+                    example: "La suppression définitive d'un compte n'est pas autorisée. Désactivez le compte."
+      tags:
+        - Utilisateurs
+    parameters:
+      -
+        in: path
+        name: user_id
+        description: 'The ID of the user.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: user
+        description: "Identifiant de l'utilisateur."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/users/{user_id}/reset-password':
+    post:
+      summary: 'Réinitialiser le mot de passe'
+      operationId: rinitialiserLeMotDePasse
+      description: 'Génère un mot de passe temporaire, force le changement à la prochaine connexion et révoque les jetons existants.'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  user:
+                    id: 12
+                    name: 'Marie Catéchiste'
+                    username: marie.catechiste
+                    email: marie@paroisse.test
+                    role: catechiste
+                    role_label: Catéchiste
+                    is_active: true
+                    must_change_password: true
+                    last_login_at: null
+                    deactivated_at: null
+                    created_at: '2026-09-01T08:00:00.000000Z'
+                  temporary_password: Temp-Pass-456
+                  must_change_password: true
+                properties:
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 12
+                      name:
+                        type: string
+                        example: 'Marie Catéchiste'
+                      username:
+                        type: string
+                        example: marie.catechiste
+                      email:
+                        type: string
+                        example: marie@paroisse.test
+                      role:
+                        type: string
+                        example: catechiste
+                      role_label:
+                        type: string
+                        example: Catéchiste
+                      is_active:
+                        type: boolean
+                        example: true
+                      must_change_password:
+                        type: boolean
+                        example: true
+                      last_login_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      deactivated_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      created_at:
+                        type: string
+                        example: '2026-09-01T08:00:00.000000Z'
+                  temporary_password:
+                    type: string
+                    example: Temp-Pass-456
+                  must_change_password:
+                    type: boolean
+                    example: true
+      tags:
+        - Utilisateurs
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: 'Motif de la réinitialisation. validation.max.'
+                  example: 'Mot de passe oublié.'
+                  nullable: true
+    parameters:
+      -
+        in: path
+        name: user_id
+        description: 'The ID of the user.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: user
+        description: "Identifiant de l'utilisateur."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/users/{user_id}/deactivate':
+    post:
+      summary: 'Désactiver un utilisateur'
+      operationId: dsactiverUnUtilisateur
+      description: 'Désactive le compte et révoque ses jetons. Un motif est obligatoire.'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 12
+                    name: 'Marie Catéchiste'
+                    username: marie.catechiste
+                    email: marie@paroisse.test
+                    role: catechiste
+                    role_label: Catéchiste
+                    is_active: false
+                    must_change_password: true
+                    last_login_at: null
+                    deactivated_at: '2026-09-15T10:00:00.000000Z'
+                    created_at: '2026-09-01T08:00:00.000000Z'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 12
+                      name:
+                        type: string
+                        example: 'Marie Catéchiste'
+                      username:
+                        type: string
+                        example: marie.catechiste
+                      email:
+                        type: string
+                        example: marie@paroisse.test
+                      role:
+                        type: string
+                        example: catechiste
+                      role_label:
+                        type: string
+                        example: Catéchiste
+                      is_active:
+                        type: boolean
+                        example: false
+                      must_change_password:
+                        type: boolean
+                        example: true
+                      last_login_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      deactivated_at:
+                        type: string
+                        example: '2026-09-15T10:00:00.000000Z'
+                      created_at:
+                        type: string
+                        example: '2026-09-01T08:00:00.000000Z'
+      tags:
+        - Utilisateurs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: 'Motif de la désactivation. validation.max.'
+                  example: 'Fin de mission.'
+              required:
+                - reason
+    parameters:
+      -
+        in: path
+        name: user_id
+        description: 'The ID of the user.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: user
+        description: "Identifiant de l'utilisateur."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/users/{user_id}/activate':
+    post:
+      summary: 'Réactiver un utilisateur'
+      operationId: ractiverUnUtilisateur
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 12
+                    name: 'Marie Catéchiste'
+                    username: marie.catechiste
+                    email: marie@paroisse.test
+                    role: catechiste
+                    role_label: Catéchiste
+                    is_active: true
+                    must_change_password: true
+                    last_login_at: null
+                    deactivated_at: null
+                    created_at: '2026-09-01T08:00:00.000000Z'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 12
+                      name:
+                        type: string
+                        example: 'Marie Catéchiste'
+                      username:
+                        type: string
+                        example: marie.catechiste
+                      email:
+                        type: string
+                        example: marie@paroisse.test
+                      role:
+                        type: string
+                        example: catechiste
+                      role_label:
+                        type: string
+                        example: Catéchiste
+                      is_active:
+                        type: boolean
+                        example: true
+                      must_change_password:
+                        type: boolean
+                        example: true
+                      last_login_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      deactivated_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      created_at:
+                        type: string
+                        example: '2026-09-01T08:00:00.000000Z'
+      tags:
+        - Utilisateurs
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: 'Motif de la réactivation, utile pour le compte partagé du Directeur.'
+                  example: 'Retour après absence.'
+    parameters:
+      -
+        in: path
+        name: user_id
+        description: 'The ID of the user.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: user
+        description: "Identifiant de l'utilisateur."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/sites:
+    get:
+      summary: 'Lister les sites'
+      operationId: listerLesSites
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 1
+                      name: Paroisse
+                      type: paroisse
+                      address: null
+                      is_active: true
+                    -
+                      id: 2
+                      name: 'Station Saint-Joseph'
+                      type: station
+                      address: null
+                      is_active: true
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        name: Paroisse
+                        type: paroisse
+                        address: null
+                        is_active: true
+                      -
+                        id: 2
+                        name: 'Station Saint-Joseph'
+                        type: station
+                        address: null
+                        is_active: true
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        name:
+                          type: string
+                          example: Paroisse
+                        type:
+                          type: string
+                          example: paroisse
+                        address:
+                          type: string
+                          example: null
+                          nullable: true
+                        is_active:
+                          type: boolean
+                          example: true
+      tags:
+        - Sites
+    post:
+      summary: 'Créer un site'
+      operationId: crerUnSite
+      description: ''
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 5
+                    name: 'Station Sainte Rita'
+                    type: station
+                    address: 'Quartier Zogbo, Cotonou'
+                    is_active: true
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 5
+                      name:
+                        type: string
+                        example: 'Station Sainte Rita'
+                      type:
+                        type: string
+                        example: station
+                      address:
+                        type: string
+                        example: 'Quartier Zogbo, Cotonou'
+                      is_active:
+                        type: boolean
+                        example: true
+      tags:
+        - Sites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Nom du site. validation.max.'
+                  example: 'Station Sainte Rita'
+                type:
+                  type: string
+                  description: 'Type de site. Valeurs : paroisse, station.'
+                  example: station
+                  enum:
+                    - paroisse
+                    - station
+                address:
+                  type: string
+                  description: 'Adresse postale. validation.max.'
+                  example: 'Quartier Zogbo, Cotonou'
+                  nullable: true
+                is_active:
+                  type: boolean
+                  description: 'Indique si le site est actif.'
+                  example: true
+              required:
+                - name
+                - type
+  '/api/sites/{id}':
+    get:
+      summary: 'Afficher un site'
+      operationId: afficherUnSite
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    name: Paroisse
+                    type: paroisse
+                    address: null
+                    is_active: true
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: Paroisse
+                      type:
+                        type: string
+                        example: paroisse
+                      address:
+                        type: string
+                        example: null
+                        nullable: true
+                      is_active:
+                        type: boolean
+                        example: true
+      tags:
+        - Sites
+    put:
+      summary: 'Mettre à jour un site'
+      operationId: mettreJourUnSite
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 2
+                    name: 'Station Saint-Joseph'
+                    type: station
+                    address: Cotonou
+                    is_active: true
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 2
+                      name:
+                        type: string
+                        example: 'Station Saint-Joseph'
+                      type:
+                        type: string
+                        example: station
+                      address:
+                        type: string
+                        example: Cotonou
+                      is_active:
+                        type: boolean
+                        example: true
+      tags:
+        - Sites
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Nom du site. validation.max.'
+                  example: 'Station Sainte Rita'
+                type:
+                  type: string
+                  description: 'Type de site. Valeurs : paroisse, station.'
+                  example: station
+                  enum:
+                    - paroisse
+                    - station
+                address:
+                  type: string
+                  description: 'Adresse postale. validation.max.'
+                  example: 'Quartier Zogbo, Cotonou'
+                  nullable: true
+                is_active:
+                  type: boolean
+                  description: 'Indique si le site est actif.'
+                  example: true
+    delete:
+      summary: 'Supprimer un site'
+      operationId: supprimerUnSite
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Site supprimé.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Site supprimé.'
+      tags:
+        - Sites
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the site.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: site
+        description: 'Identifiant du site.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/levels:
+    get:
+      summary: 'Lister les niveaux'
+      operationId: listerLesNiveaux
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 1
+                      number: 1
+                      name: 'Niveau 1'
+                    -
+                      id: 2
+                      number: 2
+                      name: 'Niveau 2'
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        number: 1
+                        name: 'Niveau 1'
+                      -
+                        id: 2
+                        number: 2
+                        name: 'Niveau 2'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        number:
+                          type: integer
+                          example: 1
+                        name:
+                          type: string
+                          example: 'Niveau 1'
+      tags:
+        - Niveaux
+    post:
+      summary: 'Créer un niveau'
+      operationId: crerUnNiveau
+      description: ''
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    number: 1
+                    name: 'Première année'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      number:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 'Première année'
+      tags:
+        - Niveaux
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                number:
+                  type: integer
+                  description: 'Numéro du niveau (1 à 5). validation.min validation.max.'
+                  example: 1
+                name:
+                  type: string
+                  description: 'Libellé du niveau. validation.max.'
+                  example: 'Première année'
+              required:
+                - number
+                - name
+  '/api/levels/{id}':
+    get:
+      summary: 'Afficher un niveau'
+      operationId: afficherUnNiveau
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    number: 1
+                    name: 'Niveau 1'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      number:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 'Niveau 1'
+      tags:
+        - Niveaux
+    put:
+      summary: 'Mettre à jour un niveau'
+      operationId: mettreJourUnNiveau
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    number: 1
+                    name: 'Première année'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      number:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 'Première année'
+      tags:
+        - Niveaux
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                number:
+                  type: integer
+                  description: 'Numéro du niveau (1 à 5). validation.min validation.max.'
+                  example: 1
+                name:
+                  type: string
+                  description: 'Libellé du niveau. validation.max.'
+                  example: 'Première année'
+    delete:
+      summary: 'Supprimer un niveau'
+      operationId: supprimerUnNiveau
+      description: 'Les niveaux 1 à 5 ne peuvent pas être supprimés.'
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+        405:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Les niveaux 1 à 5 ne peuvent pas être supprimés.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Les niveaux 1 à 5 ne peuvent pas être supprimés.'
+      tags:
+        - Niveaux
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the level.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: level
+        description: 'Identifiant du niveau.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/years/{year_id}/proposed-settings':
+    get:
+      summary: 'Paramètres proposés'
+      operationId: paramtresProposs
+      description: "Retourne les paramètres pédagogiques proposés pour chaque niveau de l'année."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      level_id: 1
+                      min_average: 10
+                      min_attendance_rate: 70
+                      session_weight: 60
+                      mass_weight: 40
+                      default_coefficient: 1
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        level_id: 1
+                        min_average: 10
+                        min_attendance_rate: 70
+                        session_weight: 60
+                        mass_weight: 40
+                        default_coefficient: 1
+                    items:
+                      type: object
+                      properties:
+                        level_id:
+                          type: integer
+                          example: 1
+                        min_average:
+                          type: integer
+                          example: 10
+                        min_attendance_rate:
+                          type: integer
+                          example: 70
+                        session_weight:
+                          type: integer
+                          example: 60
+                        mass_weight:
+                          type: integer
+                          example: 40
+                        default_coefficient:
+                          type: integer
+                          example: 1
+      tags:
+        - 'Années de catéchèse'
+    parameters:
+      -
+        in: path
+        name: year_id
+        description: 'The ID of the year.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: year
+        description: "Identifiant de l'année de catéchèse."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/years/{year_id}/settings':
+    put:
+      summary: 'Mettre à jour les paramètres de niveau'
+      operationId: mettreJourLesParamtresDeNiveau
+      description: "Enregistre les seuils et coefficients par niveau tant que l'année est encore préparée."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    name: 2026-2027
+                    starts_on: '2026-09-01'
+                    ends_on: '2027-06-30'
+                    status: preparee
+                    settings_frozen_at: null
+                    opened_at: null
+                    opened_by: null
+                    level_settings:
+                      -
+                        id: 1
+                        level_id: 1
+                        min_average: 10
+                        min_attendance_rate: 70
+                        session_weight: 60
+                        mass_weight: 40
+                        default_coefficient: 1
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 2026-2027
+                      starts_on:
+                        type: string
+                        example: '2026-09-01'
+                      ends_on:
+                        type: string
+                        example: '2027-06-30'
+                      status:
+                        type: string
+                        example: preparee
+                      settings_frozen_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      opened_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      opened_by:
+                        type: string
+                        example: null
+                        nullable: true
+                      level_settings:
+                        type: array
+                        example:
+                          -
+                            id: 1
+                            level_id: 1
+                            min_average: 10
+                            min_attendance_rate: 70
+                            session_weight: 60
+                            mass_weight: 40
+                            default_coefficient: 1
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            level_id:
+                              type: integer
+                              example: 1
+                            min_average:
+                              type: integer
+                              example: 10
+                            min_attendance_rate:
+                              type: integer
+                              example: 70
+                            session_weight:
+                              type: integer
+                              example: 60
+                            mass_weight:
+                              type: integer
+                              example: 40
+                            default_coefficient:
+                              type: integer
+                              example: 1
+      tags:
+        - 'Années de catéchèse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                settings:
+                  type: array
+                  description: 'Liste des paramètres par niveau. validation.min.'
+                  example:
+                    - []
+                  items:
+                    type: object
+                    properties:
+                      level_id:
+                        type: integer
+                        description: 'Identifiant du niveau. Must match an existing stored value.'
+                        example: 1
+                      min_average:
+                        type: number
+                        description: 'Moyenne minimale sur 20. validation.min validation.max.'
+                        example: 10.0
+                      min_attendance_rate:
+                        type: number
+                        description: 'Taux de présence minimal. validation.min validation.max.'
+                        example: 70.0
+                      session_weight:
+                        type: number
+                        description: 'Poids des séances. validation.min validation.max.'
+                        example: 60.0
+                      mass_weight:
+                        type: number
+                        description: 'Poids de la messe. validation.min validation.max.'
+                        example: 40.0
+                      default_coefficient:
+                        type: number
+                        description: 'Coefficient par défaut. validation.min validation.max.'
+                        example: 1.0
+                    required:
+                      - level_id
+                      - min_average
+                      - min_attendance_rate
+                      - session_weight
+                      - mass_weight
+                      - default_coefficient
+                reason:
+                  type: string
+                  description: 'Motif de la mise à jour. validation.max.'
+                  example: 'Ajustement des seuils.'
+              required:
+                - settings
+                - reason
+    parameters:
+      -
+        in: path
+        name: year_id
+        description: 'The ID of the year.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: year
+        description: "Identifiant de l'année de catéchèse."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/years/{year_id}/launch':
+    post:
+      summary: 'Lancer une année'
+      operationId: lancerUneAnne
+      description: "Ouvre l'année, fige les paramètres de niveau et autorise les inscriptions."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    name: 2026-2027
+                    starts_on: '2026-09-01'
+                    ends_on: '2027-06-30'
+                    status: ouverte
+                    settings_frozen_at: '2026-09-01T08:00:00.000000Z'
+                    opened_at: '2026-09-01T08:00:00.000000Z'
+                    opened_by: 1
+                    level_settings: []
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 2026-2027
+                      starts_on:
+                        type: string
+                        example: '2026-09-01'
+                      ends_on:
+                        type: string
+                        example: '2027-06-30'
+                      status:
+                        type: string
+                        example: ouverte
+                      settings_frozen_at:
+                        type: string
+                        example: '2026-09-01T08:00:00.000000Z'
+                      opened_at:
+                        type: string
+                        example: '2026-09-01T08:00:00.000000Z'
+                      opened_by:
+                        type: integer
+                        example: 1
+                      level_settings:
+                        type: array
+                        example: []
+      tags:
+        - 'Années de catéchèse'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: 'Motif du lancement. validation.max.'
+                  example: "Ouverture officielle de l'année."
+                  nullable: true
+    parameters:
+      -
+        in: path
+        name: year_id
+        description: 'The ID of the year.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: year
+        description: "Identifiant de l'année de catéchèse."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/years:
+    get:
+      summary: 'Lister les années'
+      operationId: listerLesAnnes
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 1
+                      name: 2026-2027
+                      starts_on: '2026-09-01'
+                      ends_on: '2027-06-30'
+                      status: preparee
+                      settings_frozen_at: null
+                      opened_at: null
+                      opened_by: null
+                      level_settings:
+                        -
+                          id: 1
+                          level_id: 1
+                          level:
+                            id: 1
+                            number: 1
+                            name: 'Niveau 1'
+                          min_average: 10
+                          min_attendance_rate: 75
+                          session_weight: 50
+                          mass_weight: 50
+                          default_coefficient: 1
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        name: 2026-2027
+                        starts_on: '2026-09-01'
+                        ends_on: '2027-06-30'
+                        status: preparee
+                        settings_frozen_at: null
+                        opened_at: null
+                        opened_by: null
+                        level_settings:
+                          -
+                            id: 1
+                            level_id: 1
+                            level:
+                              id: 1
+                              number: 1
+                              name: 'Niveau 1'
+                            min_average: 10
+                            min_attendance_rate: 75
+                            session_weight: 50
+                            mass_weight: 50
+                            default_coefficient: 1
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        name:
+                          type: string
+                          example: 2026-2027
+                        starts_on:
+                          type: string
+                          example: '2026-09-01'
+                        ends_on:
+                          type: string
+                          example: '2027-06-30'
+                        status:
+                          type: string
+                          example: preparee
+                        settings_frozen_at:
+                          type: string
+                          example: null
+                          nullable: true
+                        opened_at:
+                          type: string
+                          example: null
+                          nullable: true
+                        opened_by:
+                          type: string
+                          example: null
+                          nullable: true
+                        level_settings:
+                          type: array
+                          example:
+                            -
+                              id: 1
+                              level_id: 1
+                              level:
+                                id: 1
+                                number: 1
+                                name: 'Niveau 1'
+                              min_average: 10
+                              min_attendance_rate: 75
+                              session_weight: 50
+                              mass_weight: 50
+                              default_coefficient: 1
+                          items:
+                            type: object
+                            properties:
+                              id:
+                                type: integer
+                                example: 1
+                              level_id:
+                                type: integer
+                                example: 1
+                              level:
+                                type: object
+                                properties:
+                                  id:
+                                    type: integer
+                                    example: 1
+                                  number:
+                                    type: integer
+                                    example: 1
+                                  name:
+                                    type: string
+                                    example: 'Niveau 1'
+                              min_average:
+                                type: integer
+                                example: 10
+                              min_attendance_rate:
+                                type: integer
+                                example: 75
+                              session_weight:
+                                type: integer
+                                example: 50
+                              mass_weight:
+                                type: integer
+                                example: 50
+                              default_coefficient:
+                                type: integer
+                                example: 1
+      tags:
+        - 'Années de catéchèse'
+    post:
+      summary: 'Créer une année'
+      operationId: crerUneAnne
+      description: 'Crée une année en statut préparée. Un motif est obligatoire pour le compte partagé du Directeur.'
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    name: 2026-2027
+                    starts_on: '2026-09-01'
+                    ends_on: '2027-06-30'
+                    status: preparee
+                    settings_frozen_at: null
+                    opened_at: null
+                    opened_by: null
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 2026-2027
+                      starts_on:
+                        type: string
+                        example: '2026-09-01'
+                      ends_on:
+                        type: string
+                        example: '2027-06-30'
+                      status:
+                        type: string
+                        example: preparee
+                      settings_frozen_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      opened_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      opened_by:
+                        type: string
+                        example: null
+                        nullable: true
+      tags:
+        - 'Années de catéchèse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: "Nom de l'année. validation.max."
+                  example: 2026-2027
+                starts_on:
+                  type: string
+                  description: 'Date de début. validation.date.'
+                  example: '2026-09-01'
+                ends_on:
+                  type: string
+                  description: 'Date de fin, postérieure à la date de début. validation.date validation.after.'
+                  example: '2027-07-31'
+                settings:
+                  type: array
+                  description: 'Paramètres pédagogiques par niveau.'
+                  example: null
+                  items:
+                    type: object
+                    nullable: true
+                    properties:
+                      level_id:
+                        type: integer
+                        description: 'Identifiant du niveau. This field is required when <code>settings</code> is present. Must match an existing stored value.'
+                        example: 1
+                      min_average:
+                        type: number
+                        description: 'Moyenne minimale sur 20. This field is required when <code>settings</code> is present. validation.min validation.max.'
+                        example: 10.0
+                      min_attendance_rate:
+                        type: number
+                        description: 'Taux de présence minimal en pourcentage. This field is required when <code>settings</code> is present. validation.min validation.max.'
+                        example: 70.0
+                      session_weight:
+                        type: number
+                        description: 'Poids des séances. This field is required when <code>settings</code> is present. validation.min validation.max.'
+                        example: 60.0
+                      mass_weight:
+                        type: number
+                        description: 'Poids de la messe. This field is required when <code>settings</code> is present. validation.min validation.max.'
+                        example: 40.0
+                      default_coefficient:
+                        type: number
+                        description: 'Coefficient par défaut. This field is required when <code>settings</code> is present. validation.min validation.max.'
+                        example: 1.0
+                reason:
+                  type: string
+                  description: 'Motif de création. validation.max.'
+                  example: 'Préparation de la nouvelle année.'
+              required:
+                - name
+                - starts_on
+                - ends_on
+                - reason
+  '/api/years/{id}':
+    get:
+      summary: 'Afficher une année'
+      operationId: afficherUneAnne
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    name: 2026-2027
+                    starts_on: '2026-09-01'
+                    ends_on: '2027-06-30'
+                    status: preparee
+                    settings_frozen_at: null
+                    opened_at: null
+                    opened_by: null
+                    level_settings: []
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 2026-2027
+                      starts_on:
+                        type: string
+                        example: '2026-09-01'
+                      ends_on:
+                        type: string
+                        example: '2027-06-30'
+                      status:
+                        type: string
+                        example: preparee
+                      settings_frozen_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      opened_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      opened_by:
+                        type: string
+                        example: null
+                        nullable: true
+                      level_settings:
+                        type: array
+                        example: []
+      tags:
+        - 'Années de catéchèse'
+    put:
+      summary: 'Mettre à jour une année'
+      operationId: mettreJourUneAnne
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    name: 2026-2027
+                    starts_on: '2026-09-01'
+                    ends_on: '2027-07-15'
+                    status: preparee
+                    settings_frozen_at: null
+                    opened_at: null
+                    opened_by: null
+                    level_settings: []
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 2026-2027
+                      starts_on:
+                        type: string
+                        example: '2026-09-01'
+                      ends_on:
+                        type: string
+                        example: '2027-07-15'
+                      status:
+                        type: string
+                        example: preparee
+                      settings_frozen_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      opened_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      opened_by:
+                        type: string
+                        example: null
+                        nullable: true
+                      level_settings:
+                        type: array
+                        example: []
+      tags:
+        - 'Années de catéchèse'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: "Nom de l'année. validation.max."
+                  example: 2026-2027
+                starts_on:
+                  type: string
+                  description: 'Date de début. validation.date.'
+                  example: '2026-09-01'
+                ends_on:
+                  type: string
+                  description: 'Date de fin. validation.date validation.after.'
+                  example: '2027-07-31'
+                reason:
+                  type: string
+                  description: 'Motif de la modification. validation.max.'
+                  example: 'Ajustement du calendrier.'
+              required:
+                - reason
+    delete:
+      summary: 'Supprimer une année'
+      operationId: supprimerUneAnne
+      description: 'Une année de catéchèse ne peut pas être supprimée.'
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+        405:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Une année de catéchèse ne peut pas être supprimée.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Une année de catéchèse ne peut pas être supprimée.'
+      tags:
+        - 'Années de catéchèse'
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the year.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: year
+        description: "Identifiant de l'année de catéchèse."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/classes:
+    get:
+      summary: 'Lister les classes'
+      operationId: listerLesClasses
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année de catéchèse.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année de catéchèse.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 1
+                      name: '1ère année A'
+                      catechesis_year_id: 1
+                      site_id: 1
+                      level_id: 1
+                      year:
+                        id: 1
+                        name: 2026-2027
+                        starts_on: '2026-09-01'
+                        ends_on: '2027-06-30'
+                        status: ouverte
+                      site:
+                        id: 1
+                        name: Paroisse
+                        type: paroisse
+                        address: null
+                        is_active: true
+                      level:
+                        id: 1
+                        number: 1
+                        name: 'Niveau 1'
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        name: '1ère année A'
+                        catechesis_year_id: 1
+                        site_id: 1
+                        level_id: 1
+                        year:
+                          id: 1
+                          name: 2026-2027
+                          starts_on: '2026-09-01'
+                          ends_on: '2027-06-30'
+                          status: ouverte
+                        site:
+                          id: 1
+                          name: Paroisse
+                          type: paroisse
+                          address: null
+                          is_active: true
+                        level:
+                          id: 1
+                          number: 1
+                          name: 'Niveau 1'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        name:
+                          type: string
+                          example: '1ère année A'
+                        catechesis_year_id:
+                          type: integer
+                          example: 1
+                        site_id:
+                          type: integer
+                          example: 1
+                        level_id:
+                          type: integer
+                          example: 1
+                        year:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            name:
+                              type: string
+                              example: 2026-2027
+                            starts_on:
+                              type: string
+                              example: '2026-09-01'
+                            ends_on:
+                              type: string
+                              example: '2027-06-30'
+                            status:
+                              type: string
+                              example: ouverte
+                        site:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            name:
+                              type: string
+                              example: Paroisse
+                            type:
+                              type: string
+                              example: paroisse
+                            address:
+                              type: string
+                              example: null
+                              nullable: true
+                            is_active:
+                              type: boolean
+                              example: true
+                        level:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            number:
+                              type: integer
+                              example: 1
+                            name:
+                              type: string
+                              example: 'Niveau 1'
+      tags:
+        - Classes
+    post:
+      summary: 'Créer une classe'
+      operationId: crerUneClasse
+      description: ''
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    name: '1ère année A'
+                    catechesis_year_id: 1
+                    site_id: 1
+                    level_id: 1
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: '1ère année A'
+                      catechesis_year_id:
+                        type: integer
+                        example: 1
+                      site_id:
+                        type: integer
+                        example: 1
+                      level_id:
+                        type: integer
+                        example: 1
+      tags:
+        - Classes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: "Identifiant de l'année de catéchèse. Must match an existing stored value."
+                  example: 1
+                site_id:
+                  type: integer
+                  description: 'Identifiant du site. Must match an existing stored value.'
+                  example: 1
+                level_id:
+                  type: integer
+                  description: 'Identifiant du niveau. Must match an existing stored value.'
+                  example: 1
+                name:
+                  type: string
+                  description: "Nom de la classe, unique pour l'année, le site et le niveau. validation.max."
+                  example: '1ère année A'
+              required:
+                - catechesis_year_id
+                - site_id
+                - level_id
+                - name
+  '/api/classes/{id}':
+    get:
+      summary: 'Afficher une classe'
+      operationId: afficherUneClasse
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    name: '1ère année A'
+                    catechesis_year_id: 1
+                    site_id: 1
+                    level_id: 1
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: '1ère année A'
+                      catechesis_year_id:
+                        type: integer
+                        example: 1
+                      site_id:
+                        type: integer
+                        example: 1
+                      level_id:
+                        type: integer
+                        example: 1
+      tags:
+        - Classes
+    put:
+      summary: 'Mettre à jour une classe'
+      operationId: mettreJourUneClasse
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    name: '1ère année B'
+                    catechesis_year_id: 1
+                    site_id: 1
+                    level_id: 1
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: '1ère année B'
+                      catechesis_year_id:
+                        type: integer
+                        example: 1
+                      site_id:
+                        type: integer
+                        example: 1
+                      level_id:
+                        type: integer
+                        example: 1
+      tags:
+        - Classes
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: "Identifiant de l'année de catéchèse. Must match an existing stored value."
+                  example: 1
+                site_id:
+                  type: integer
+                  description: 'Identifiant du site. Must match an existing stored value.'
+                  example: 1
+                level_id:
+                  type: integer
+                  description: 'Identifiant du niveau. Must match an existing stored value.'
+                  example: 1
+                name:
+                  type: string
+                  description: 'Nom de la classe. validation.max.'
+                  example: '1ère année A'
+    delete:
+      summary: 'Supprimer une classe'
+      operationId: supprimerUneClasse
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Classe supprimée.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Classe supprimée.'
+      tags:
+        - Classes
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the class.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: class
+        description: 'Identifiant de la classe.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/assignments:
+    get:
+      summary: 'Lister les affectations'
+      operationId: listerLesAffectations
+      description: 'Par défaut, seules les affectations actives sont renvoyées.'
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année de catéchèse.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année de catéchèse.'
+            example: 1
+        -
+          in: query
+          name: type
+          description: 'Filtrer par type.'
+          example: catechiste
+          required: false
+          schema:
+            type: string
+            description: 'Filtrer par type.'
+            example: catechiste
+            enum:
+              - catechiste
+              - responsable_local
+        -
+          in: query
+          name: include_history
+          description: "Inclure l'historique des nominations clôturées."
+          example: false
+          required: false
+          schema:
+            type: boolean
+            description: "Inclure l'historique des nominations clôturées."
+            example: false
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 1
+                      type: catechiste
+                      user_id: 2
+                      catechesis_year_id: 1
+                      catechesis_class_id: 1
+                      site_id: 1
+                      is_active: true
+                      started_at: '2026-09-01T08:00:00.000000Z'
+                      ended_at: null
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        type: catechiste
+                        user_id: 2
+                        catechesis_year_id: 1
+                        catechesis_class_id: 1
+                        site_id: 1
+                        is_active: true
+                        started_at: '2026-09-01T08:00:00.000000Z'
+                        ended_at: null
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        type:
+                          type: string
+                          example: catechiste
+                        user_id:
+                          type: integer
+                          example: 2
+                        catechesis_year_id:
+                          type: integer
+                          example: 1
+                        catechesis_class_id:
+                          type: integer
+                          example: 1
+                        site_id:
+                          type: integer
+                          example: 1
+                        is_active:
+                          type: boolean
+                          example: true
+                        started_at:
+                          type: string
+                          example: '2026-09-01T08:00:00.000000Z'
+                        ended_at:
+                          type: string
+                          example: null
+                          nullable: true
+      tags:
+        - Affectations
+    post:
+      summary: 'Créer une affectation'
+      operationId: crerUneAffectation
+      description: "Nomme un catéchiste sur une classe ou un responsable local sur un site. L'affectation active précédente du même périmètre est clôturée."
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    type: catechiste
+                    user_id: 2
+                    catechesis_year_id: 1
+                    catechesis_class_id: 1
+                    site_id: 1
+                    is_active: true
+                    started_at: '2026-09-01T08:00:00.000000Z'
+                    ended_at: null
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      type:
+                        type: string
+                        example: catechiste
+                      user_id:
+                        type: integer
+                        example: 2
+                      catechesis_year_id:
+                        type: integer
+                        example: 1
+                      catechesis_class_id:
+                        type: integer
+                        example: 1
+                      site_id:
+                        type: integer
+                        example: 1
+                      is_active:
+                        type: boolean
+                        example: true
+                      started_at:
+                        type: string
+                        example: '2026-09-01T08:00:00.000000Z'
+                      ended_at:
+                        type: string
+                        example: null
+                        nullable: true
+      tags:
+        - Affectations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                  description: "Type d'affectation. Valeurs : catechiste, responsable_local."
+                  example: catechiste
+                  enum:
+                    - catechiste
+                    - responsable_local
+                user_id:
+                  type: integer
+                  description: "Identifiant de l'utilisateur nommé. Must match an existing stored value."
+                  example: 2
+                catechesis_year_id:
+                  type: integer
+                  description: "Identifiant de l'année de catéchèse. Must match an existing stored value."
+                  example: 1
+                catechesis_class_id:
+                  type: integer
+                  description: 'Identifiant de la classe, obligatoire pour un catéchiste. Must match an existing stored value.'
+                  example: 1
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Identifiant du site, obligatoire pour un responsable local. Must match an existing stored value.'
+                  example: 1
+                  nullable: true
+              required:
+                - type
+                - user_id
+                - catechesis_year_id
+  '/api/assignments/{id}':
+    get:
+      summary: 'Afficher une affectation'
+      operationId: afficherUneAffectation
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    type: catechiste
+                    user_id: 2
+                    catechesis_year_id: 1
+                    catechesis_class_id: 1
+                    site_id: 1
+                    is_active: true
+                    started_at: '2026-09-01T08:00:00.000000Z'
+                    ended_at: null
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      type:
+                        type: string
+                        example: catechiste
+                      user_id:
+                        type: integer
+                        example: 2
+                      catechesis_year_id:
+                        type: integer
+                        example: 1
+                      catechesis_class_id:
+                        type: integer
+                        example: 1
+                      site_id:
+                        type: integer
+                        example: 1
+                      is_active:
+                        type: boolean
+                        example: true
+                      started_at:
+                        type: string
+                        example: '2026-09-01T08:00:00.000000Z'
+                      ended_at:
+                        type: string
+                        example: null
+                        nullable: true
+      tags:
+        - Affectations
+    put:
+      summary: 'Mettre à jour une affectation'
+      operationId: mettreJourUneAffectation
+      description: "Une nomination se clôture puis se recrée pour conserver l'historique."
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+        405:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: "Une nomination se clôture puis se recrée pour conserver l'historique."
+                properties:
+                  message:
+                    type: string
+                    example: "Une nomination se clôture puis se recrée pour conserver l'historique."
+      tags:
+        - Affectations
+    delete:
+      summary: 'Clôturer une affectation'
+      operationId: clturerUneAffectation
+      description: "Termine la nomination sans supprimer l'historique."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    type: catechiste
+                    user_id: 2
+                    catechesis_year_id: 1
+                    catechesis_class_id: 1
+                    site_id: 1
+                    is_active: false
+                    started_at: '2026-09-01T08:00:00.000000Z'
+                    ended_at: '2026-12-01T08:00:00.000000Z'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      type:
+                        type: string
+                        example: catechiste
+                      user_id:
+                        type: integer
+                        example: 2
+                      catechesis_year_id:
+                        type: integer
+                        example: 1
+                      catechesis_class_id:
+                        type: integer
+                        example: 1
+                      site_id:
+                        type: integer
+                        example: 1
+                      is_active:
+                        type: boolean
+                        example: false
+                      started_at:
+                        type: string
+                        example: '2026-09-01T08:00:00.000000Z'
+                      ended_at:
+                        type: string
+                        example: '2026-12-01T08:00:00.000000Z'
+      tags:
+        - Affectations
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: 'Motif de clôture.'
+                  example: 'Fin de mission.'
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the assignment.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: assignment
+        description: "Identifiant de l'affectation."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/catechumens/check-duplicate:
+    post:
+      summary: 'Vérifier un doublon'
+      operationId: vrifierUnDoublon
+      description: 'Recherche un catéchumène existant à partir du nom et de la date de naissance, avant inscription.'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  duplicate: false
+                  matches: []
+                properties:
+                  duplicate:
+                    type: boolean
+                    example: false
+                  matches:
+                    type: array
+                    example: []
+      tags:
+        - Catéchumènes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                last_name:
+                  type: string
+                  description: 'Nom de famille à comparer. validation.max.'
+                  example: Koffi
+                birth_date:
+                  type: string
+                  description: 'Date de naissance. validation.date validation.before.'
+                  example: '2014-04-12'
+              required:
+                - last_name
+                - birth_date
+  /api/catechumens:
+    get:
+      summary: 'Lister les catéchumènes'
+      operationId: listerLesCatchumnes
+      description: "Pagination de 50 éléments, limitée au périmètre de l'utilisateur."
+      parameters:
+        -
+          in: query
+          name: page
+          description: 'Numéro de page.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Numéro de page.'
+            example: 1
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 8
+                      last_name: Koffi
+                      first_names: 'Awa Marie'
+                      birth_date: '2014-04-12'
+                      birth_place: Cotonou
+                      sex: F
+                      guardian_contact: '97000000'
+                      email: null
+                      is_baptized: true
+                      baptism_date: '2014-06-01'
+                      baptism_parish: 'Saint Michel'
+                      photo_url: null
+                  meta:
+                    current_page: 1
+                    per_page: 50
+                    total: 1
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 8
+                        last_name: Koffi
+                        first_names: 'Awa Marie'
+                        birth_date: '2014-04-12'
+                        birth_place: Cotonou
+                        sex: F
+                        guardian_contact: '97000000'
+                        email: null
+                        is_baptized: true
+                        baptism_date: '2014-06-01'
+                        baptism_parish: 'Saint Michel'
+                        photo_url: null
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 8
+                        last_name:
+                          type: string
+                          example: Koffi
+                        first_names:
+                          type: string
+                          example: 'Awa Marie'
+                        birth_date:
+                          type: string
+                          example: '2014-04-12'
+                        birth_place:
+                          type: string
+                          example: Cotonou
+                        sex:
+                          type: string
+                          example: F
+                        guardian_contact:
+                          type: string
+                          example: '97000000'
+                        email:
+                          type: string
+                          example: null
+                          nullable: true
+                        is_baptized:
+                          type: boolean
+                          example: true
+                        baptism_date:
+                          type: string
+                          example: '2014-06-01'
+                        baptism_parish:
+                          type: string
+                          example: 'Saint Michel'
+                        photo_url:
+                          type: string
+                          example: null
+                          nullable: true
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 50
+                      total:
+                        type: integer
+                        example: 1
+      tags:
+        - Catéchumènes
+    post:
+      summary: 'Inscrire un catéchumène'
+      operationId: inscrireUnCatchumne
+      description: "Crée la fiche, le compte utilisateur associé et l'inscription dans la classe. La photo est facultative (`multipart/form-data`)."
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  catechumen:
+                    id: 8
+                    last_name: Koffi
+                    first_names: 'Awa Marie'
+                    birth_date: '2014-04-12'
+                    birth_place: Cotonou
+                    sex: F
+                    guardian_contact: '97000000'
+                    email: null
+                    is_baptized: true
+                    baptism_date: '2014-06-01'
+                    baptism_parish: 'Saint Michel'
+                    photo_url: null
+                  username: awa.koffi
+                  temporary_password: Temp-Pass-789
+                properties:
+                  catechumen:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 8
+                      last_name:
+                        type: string
+                        example: Koffi
+                      first_names:
+                        type: string
+                        example: 'Awa Marie'
+                      birth_date:
+                        type: string
+                        example: '2014-04-12'
+                      birth_place:
+                        type: string
+                        example: Cotonou
+                      sex:
+                        type: string
+                        example: F
+                      guardian_contact:
+                        type: string
+                        example: '97000000'
+                      email:
+                        type: string
+                        example: null
+                        nullable: true
+                      is_baptized:
+                        type: boolean
+                        example: true
+                      baptism_date:
+                        type: string
+                        example: '2014-06-01'
+                      baptism_parish:
+                        type: string
+                        example: 'Saint Michel'
+                      photo_url:
+                        type: string
+                        example: null
+                        nullable: true
+                  username:
+                    type: string
+                    example: awa.koffi
+                  temporary_password:
+                    type: string
+                    example: Temp-Pass-789
+      tags:
+        - Catéchumènes
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                last_name:
+                  type: string
+                  description: 'Nom de famille. validation.max.'
+                  example: Koffi
+                first_names:
+                  type: string
+                  description: 'Prénoms. validation.max.'
+                  example: 'Awa Marie'
+                birth_date:
+                  type: string
+                  description: 'Date de naissance. validation.date validation.before.'
+                  example: '2014-04-12'
+                birth_place:
+                  type: string
+                  description: 'Lieu de naissance. validation.max.'
+                  example: Cotonou
+                sex:
+                  type: string
+                  description: 'Sexe. Valeurs : M, F.'
+                  example: F
+                  enum:
+                    - M
+                    - F
+                guardian_contact:
+                  type: string
+                  description: 'Contact du parent ou tuteur. validation.max.'
+                  example: '97000000'
+                email:
+                  type: string
+                  description: 'Adresse e-mail facultative. validation.email validation.max.'
+                  example: awa.koffi@example.test
+                  nullable: true
+                is_baptized:
+                  type: boolean
+                  description: 'Indique si le catéchumène est baptisé.'
+                  example: true
+                baptism_date:
+                  type: string
+                  description: 'Date de baptême, obligatoire si baptisé. This field is required when <code>is_baptized</code> is <code>true</code>. validation.date.'
+                  example: '2014-06-01'
+                  nullable: true
+                baptism_parish:
+                  type: string
+                  description: 'Paroisse de baptême. validation.max.'
+                  example: 'Saint Michel'
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: "Classe d'inscription. Must match an existing stored value."
+                  example: 1
+                photo:
+                  type: string
+                  format: binary
+                  description: "Photo d'identité (jpg, jpeg, png, webp, 2 Mo max). validation.image validation.max."
+                  nullable: true
+                acknowledge_duplicates:
+                  type: boolean
+                  description: "Confirme l'inscription malgré un doublon détecté."
+                  example: false
+                reason:
+                  type: string
+                  description: "Motif de l'inscription. validation.max."
+                  example: 'Inscription de rentrée.'
+                  nullable: true
+              required:
+                - last_name
+                - first_names
+                - birth_date
+                - birth_place
+                - sex
+                - guardian_contact
+                - is_baptized
+                - catechesis_class_id
+  '/api/catechumens/{id}':
+    get:
+      summary: 'Afficher un catéchumène'
+      operationId: afficherUnCatchumne
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 8
+                    last_name: Koffi
+                    first_names: 'Awa Marie'
+                    birth_date: '2014-04-12'
+                    birth_place: Cotonou
+                    sex: F
+                    guardian_contact: '97000000'
+                    email: null
+                    is_baptized: true
+                    baptism_date: '2014-06-01'
+                    baptism_parish: 'Saint Michel'
+                    photo_url: null
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 8
+                      last_name:
+                        type: string
+                        example: Koffi
+                      first_names:
+                        type: string
+                        example: 'Awa Marie'
+                      birth_date:
+                        type: string
+                        example: '2014-04-12'
+                      birth_place:
+                        type: string
+                        example: Cotonou
+                      sex:
+                        type: string
+                        example: F
+                      guardian_contact:
+                        type: string
+                        example: '97000000'
+                      email:
+                        type: string
+                        example: null
+                        nullable: true
+                      is_baptized:
+                        type: boolean
+                        example: true
+                      baptism_date:
+                        type: string
+                        example: '2014-06-01'
+                      baptism_parish:
+                        type: string
+                        example: 'Saint Michel'
+                      photo_url:
+                        type: string
+                        example: null
+                        nullable: true
+      tags:
+        - Catéchumènes
+    put:
+      summary: 'Mettre à jour un catéchumène'
+      operationId: mettreJourUnCatchumne
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 8
+                    last_name: Koffi
+                    first_names: 'Awa Marie'
+                    birth_date: '2014-04-12'
+                    birth_place: Cotonou
+                    sex: F
+                    guardian_contact: '97000000'
+                    email: null
+                    is_baptized: true
+                    baptism_date: '2014-06-01'
+                    baptism_parish: 'Saint Michel'
+                    photo_url: null
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 8
+                      last_name:
+                        type: string
+                        example: Koffi
+                      first_names:
+                        type: string
+                        example: 'Awa Marie'
+                      birth_date:
+                        type: string
+                        example: '2014-04-12'
+                      birth_place:
+                        type: string
+                        example: Cotonou
+                      sex:
+                        type: string
+                        example: F
+                      guardian_contact:
+                        type: string
+                        example: '97000000'
+                      email:
+                        type: string
+                        example: null
+                        nullable: true
+                      is_baptized:
+                        type: boolean
+                        example: true
+                      baptism_date:
+                        type: string
+                        example: '2014-06-01'
+                      baptism_parish:
+                        type: string
+                        example: 'Saint Michel'
+                      photo_url:
+                        type: string
+                        example: null
+                        nullable: true
+      tags:
+        - Catéchumènes
+      requestBody:
+        required: false
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                last_name:
+                  type: string
+                  description: 'Nom de famille. validation.max.'
+                  example: Koffi
+                first_names:
+                  type: string
+                  description: 'Prénoms. validation.max.'
+                  example: 'Awa Marie'
+                birth_date:
+                  type: string
+                  description: 'Date de naissance. validation.date validation.before.'
+                  example: '2014-04-12'
+                birth_place:
+                  type: string
+                  description: 'Lieu de naissance. validation.max.'
+                  example: Cotonou
+                sex:
+                  type: string
+                  description: 'Sexe. Valeurs : M, F.'
+                  example: F
+                  enum:
+                    - M
+                    - F
+                guardian_contact:
+                  type: string
+                  description: 'Contact du parent ou tuteur. validation.max.'
+                  example: '97000000'
+                email:
+                  type: string
+                  description: 'Adresse e-mail. validation.email validation.max.'
+                  example: awa.koffi@example.test
+                  nullable: true
+                is_baptized:
+                  type: boolean
+                  description: 'Indique si le catéchumène est baptisé.'
+                  example: true
+                baptism_date:
+                  type: string
+                  description: 'Date de baptême. validation.date.'
+                  example: '2014-06-01'
+                  nullable: true
+                baptism_parish:
+                  type: string
+                  description: 'Paroisse de baptême. validation.max.'
+                  example: 'Saint Michel'
+                  nullable: true
+                photo:
+                  type: string
+                  format: binary
+                  description: "Nouvelle photo d'identité. validation.image validation.max."
+                  nullable: true
+    delete:
+      summary: 'Supprimer un catéchumène'
+      operationId: supprimerUnCatchumne
+      description: "Un catéchumène n'est pas supprimé afin de conserver l'historique."
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+        405:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: "Un catéchumène n'est pas supprimé afin de conserver l'historique."
+                properties:
+                  message:
+                    type: string
+                    example: "Un catéchumène n'est pas supprimé afin de conserver l'historique."
+      tags:
+        - Catéchumènes
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the catechumen.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: catechumen
+        description: 'Identifiant du catéchumène.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/enrollments/{enrollment_id}/transfer':
+    post:
+      summary: 'Transférer une inscription'
+      operationId: transfrerUneInscription
+      description: "Clôture l'inscription courante et crée une nouvelle inscription dans la classe de destination. Le motif est obligatoire."
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 2
+                    catechumen_id: 8
+                    catechesis_class_id: 2
+                    catechesis_year_id: 1
+                    status: active
+                    transferred_from_enrollment_id: 1
+                    transfer_reason: 'Changement de station.'
+                    enrolled_at: '2026-10-01T08:00:00.000000Z'
+                    ended_at: null
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 2
+                      catechumen_id:
+                        type: integer
+                        example: 8
+                      catechesis_class_id:
+                        type: integer
+                        example: 2
+                      catechesis_year_id:
+                        type: integer
+                        example: 1
+                      status:
+                        type: string
+                        example: active
+                      transferred_from_enrollment_id:
+                        type: integer
+                        example: 1
+                      transfer_reason:
+                        type: string
+                        example: 'Changement de station.'
+                      enrolled_at:
+                        type: string
+                        example: '2026-10-01T08:00:00.000000Z'
+                      ended_at:
+                        type: string
+                        example: null
+                        nullable: true
+      tags:
+        - Inscriptions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_class_id:
+                  type: integer
+                  description: 'Identifiant de la classe de destination. Must match an existing stored value.'
+                  example: 2
+                reason:
+                  type: string
+                  description: 'Motif du transfert. validation.max.'
+                  example: 'Changement de station.'
+              required:
+                - catechesis_class_id
+                - reason
+    parameters:
+      -
+        in: path
+        name: enrollment_id
+        description: 'The ID of the enrollment.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: enrollment
+        description: "Identifiant de l'inscription."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/enrollments:
+    get:
+      summary: 'Lister les inscriptions'
+      operationId: listerLesInscriptions
+      description: "Pagination de 50 éléments, limitée au périmètre de l'utilisateur."
+      parameters:
+        -
+          in: query
+          name: page
+          description: 'Numéro de page.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Numéro de page.'
+            example: 1
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année de catéchèse.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année de catéchèse.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+        -
+          in: query
+          name: status
+          description: 'Filtrer par statut.'
+          example: active
+          required: false
+          schema:
+            type: string
+            description: 'Filtrer par statut.'
+            example: active
+            enum:
+              - active
+              - transferred
+              - withdrawn
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 1
+                      catechumen_id: 8
+                      catechesis_class_id: 1
+                      catechesis_year_id: 1
+                      status: active
+                      enrolled_at: '2026-09-05T08:00:00.000000Z'
+                      ended_at: null
+                  meta:
+                    current_page: 1
+                    per_page: 50
+                    total: 1
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        catechumen_id: 8
+                        catechesis_class_id: 1
+                        catechesis_year_id: 1
+                        status: active
+                        enrolled_at: '2026-09-05T08:00:00.000000Z'
+                        ended_at: null
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        catechumen_id:
+                          type: integer
+                          example: 8
+                        catechesis_class_id:
+                          type: integer
+                          example: 1
+                        catechesis_year_id:
+                          type: integer
+                          example: 1
+                        status:
+                          type: string
+                          example: active
+                        enrolled_at:
+                          type: string
+                          example: '2026-09-05T08:00:00.000000Z'
+                        ended_at:
+                          type: string
+                          example: null
+                          nullable: true
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 50
+                      total:
+                        type: integer
+                        example: 1
+      tags:
+        - Inscriptions
+    post:
+      summary: 'Créer une inscription'
+      operationId: crerUneInscription
+      description: "Inscrit un catéchumène existant dans une classe d'une année ouverte."
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    catechumen_id: 8
+                    catechesis_class_id: 1
+                    catechesis_year_id: 1
+                    status: active
+                    enrolled_at: '2026-09-05T08:00:00.000000Z'
+                    ended_at: null
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      catechumen_id:
+                        type: integer
+                        example: 8
+                      catechesis_class_id:
+                        type: integer
+                        example: 1
+                      catechesis_year_id:
+                        type: integer
+                        example: 1
+                      status:
+                        type: string
+                        example: active
+                      enrolled_at:
+                        type: string
+                        example: '2026-09-05T08:00:00.000000Z'
+                      ended_at:
+                        type: string
+                        example: null
+                        nullable: true
+      tags:
+        - Inscriptions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechumen_id:
+                  type: integer
+                  description: 'Identifiant du catéchumène. Must match an existing stored value.'
+                  example: 1
+                catechesis_class_id:
+                  type: integer
+                  description: 'Identifiant de la classe. Must match an existing stored value.'
+                  example: 1
+                reason:
+                  type: string
+                  description: "Motif de l'inscription. validation.max."
+                  example: 'Réinscription annuelle.'
+                  nullable: true
+              required:
+                - catechumen_id
+                - catechesis_class_id
+  '/api/enrollments/{id}':
+    get:
+      summary: 'Afficher une inscription'
+      operationId: afficherUneInscription
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    catechumen_id: 8
+                    catechesis_class_id: 1
+                    catechesis_year_id: 1
+                    status: active
+                    enrolled_at: '2026-09-05T08:00:00.000000Z'
+                    ended_at: null
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      catechumen_id:
+                        type: integer
+                        example: 8
+                      catechesis_class_id:
+                        type: integer
+                        example: 1
+                      catechesis_year_id:
+                        type: integer
+                        example: 1
+                      status:
+                        type: string
+                        example: active
+                      enrolled_at:
+                        type: string
+                        example: '2026-09-05T08:00:00.000000Z'
+                      ended_at:
+                        type: string
+                        example: null
+                        nullable: true
+      tags:
+        - Inscriptions
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the enrollment.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: enrollment
+        description: "Identifiant de l'inscription."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/audit-logs:
+    get:
+      summary: "Lister le journal d'audit"
+      operationId: listerLeJournalDaudit
+      description: 'Pagination de 50 éléments, du plus récent au plus ancien.'
+      parameters:
+        -
+          in: query
+          name: page
+          description: 'Numéro de page.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Numéro de page.'
+            example: 1
+        -
+          in: query
+          name: action
+          description: "Filtrer par code d'action."
+          example: auth.login
+          required: false
+          schema:
+            type: string
+            description: "Filtrer par code d'action."
+            example: auth.login
+        -
+          in: query
+          name: user_id
+          description: 'Filtrer par utilisateur.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par utilisateur.'
+            example: 1
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 1
+                      action: auth.login
+                      auditable_type: null
+                      auditable_id: null
+                      reason: null
+                      metadata: null
+                      ip_address: 127.0.0.1
+                      created_at: '2026-09-01T08:00:00.000000Z'
+                  meta:
+                    current_page: 1
+                    per_page: 50
+                    total: 1
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        action: auth.login
+                        auditable_type: null
+                        auditable_id: null
+                        reason: null
+                        metadata: null
+                        ip_address: 127.0.0.1
+                        created_at: '2026-09-01T08:00:00.000000Z'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        action:
+                          type: string
+                          example: auth.login
+                        auditable_type:
+                          type: string
+                          example: null
+                          nullable: true
+                        auditable_id:
+                          type: string
+                          example: null
+                          nullable: true
+                        reason:
+                          type: string
+                          example: null
+                          nullable: true
+                        metadata:
+                          type: string
+                          example: null
+                          nullable: true
+                        ip_address:
+                          type: string
+                          example: 127.0.0.1
+                        created_at:
+                          type: string
+                          example: '2026-09-01T08:00:00.000000Z'
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 50
+                      total:
+                        type: integer
+                        example: 1
+      tags:
+        - "Journal d'audit"

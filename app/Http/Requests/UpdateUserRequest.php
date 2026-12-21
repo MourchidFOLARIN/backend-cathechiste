@@ -33,4 +33,33 @@ class UpdateUserRequest extends FormRequest
             'reason' => ['nullable', 'string', 'max:1000'],
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'name' => [
+                'description' => 'Nom complet.',
+                'example' => 'Marie Catéchiste',
+            ],
+            'username' => [
+                'description' => 'Identifiant unique.',
+                'example' => 'marie.catechiste',
+            ],
+            'email' => [
+                'description' => 'Adresse e-mail.',
+                'example' => 'marie@paroisse.test',
+            ],
+            'role' => [
+                'description' => 'Rôle du compte.',
+                'example' => 'catechiste',
+            ],
+            'reason' => [
+                'description' => 'Motif de la modification.',
+                'example' => 'Correction du nom.',
+            ],
+        ];
+    }
 }

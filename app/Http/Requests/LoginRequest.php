@@ -42,4 +42,29 @@ class LoginRequest extends FormRequest
             ?: $this->validated('username')
             ?: $this->validated('email'));
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'identifier' => [
+                'description' => 'Nom d\'utilisateur ou e-mail. Obligatoire si `username` et `email` sont absents.',
+                'example' => 'cure',
+            ],
+            'username' => [
+                'description' => 'Nom d\'utilisateur, alternative à `identifier`.',
+                'example' => 'No-example',
+            ],
+            'email' => [
+                'description' => 'Adresse e-mail, alternative à `identifier`.',
+                'example' => 'No-example',
+            ],
+            'password' => [
+                'description' => 'Mot de passe du compte.',
+                'example' => 'password',
+            ],
+        ];
+    }
 }

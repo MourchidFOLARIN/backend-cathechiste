@@ -1,0 +1,2548 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "https:\/\/catechese-api.onrender.com"
+        }
+    ],
+    "info": {
+        "name": "API de gestion de la cat\u00e9ch\u00e8se",
+        "_postman_id": "53ecf0df-d55b-4aa6-8f33-986be17f3c88",
+        "description": "API REST pour la gestion paroissiale de la cat\u00e9ch\u00e8se : authentification, comptes, sites, niveaux, ann\u00e9es, classes, affectations, cat\u00e9chum\u00e8nes et inscriptions.",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json",
+        "version": "1.0.0"
+    },
+    "item": [
+        {
+            "name": "Authentification",
+            "description": "\nConnexion, profil courant, d\u00e9connexion et changement de mot de passe.",
+            "item": [
+                {
+                    "name": "Connexion",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/auth\/login",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/auth\/login"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"identifier\":\"cure\",\"password\":\"password\"}"
+                        },
+                        "description": "Authentifie un utilisateur avec son nom d'utilisateur ou son e-mail et renvoie un jeton Sanctum.\nUtilisez ensuite ce jeton dans l'en-t\u00eate `Authorization: Bearer {token}`.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"token\": \"1|abcdefghijklmnopqrstuvwxyz\",\n  \"token_type\": \"Bearer\",\n  \"must_change_password\": false,\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Cur\u00e9 principal\",\n    \"username\": \"cure\",\n    \"email\": \"cure@paroisse.test\",\n    \"role\": \"cure_principal\",\n    \"role_label\": \"Cur\u00e9 principal\",\n    \"is_active\": true,\n    \"must_change_password\": false,\n    \"last_login_at\": \"2026-09-01T08:00:00.000000Z\",\n    \"deactivated_at\": null,\n    \"created_at\": \"2026-01-15T10:00:00.000000Z\"\n  }\n}",
+                            "name": "Connexion r\u00e9ussie"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\n  \"message\": \"L'identifiant (nom d'utilisateur ou e-mail) est obligatoire.\",\n  \"errors\": {\n    \"identifier\": [\"L'identifiant (nom d'utilisateur ou e-mail) est obligatoire.\"]\n  }\n}",
+                            "name": "Identifiants invalides"
+                        }
+                    ]
+                },
+                {
+                    "name": "D\u00e9connexion",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/auth\/logout",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/auth\/logout"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "R\u00e9voque le jeton Sanctum courant."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"message\": \"D\u00e9connexion r\u00e9ussie.\"\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Profil courant",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/auth\/me",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/auth\/me"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Retourne l'utilisateur authentifi\u00e9 et indique s'il doit encore changer son mot de passe."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Cur\u00e9 principal\",\n    \"username\": \"cure\",\n    \"email\": \"cure@paroisse.test\",\n    \"role\": \"cure_principal\",\n    \"role_label\": \"Cur\u00e9 principal\",\n    \"is_active\": true,\n    \"must_change_password\": false,\n    \"last_login_at\": \"2026-09-01T08:00:00.000000Z\",\n    \"deactivated_at\": null,\n    \"created_at\": \"2026-01-15T10:00:00.000000Z\"\n  },\n  \"must_change_password\": false\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Changer le mot de passe",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/auth\/change-password",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/auth\/change-password"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"current_password\":\"password\",\"password\":\"NouveauPass1\"}"
+                        },
+                        "description": "Remplace le mot de passe temporaire ou actuel. Obligatoire tant que `must_change_password` est vrai."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"message\": \"Mot de passe modifi\u00e9.\",\n  \"must_change_password\": false,\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Jean Cat\u00e9chiste\",\n    \"username\": \"jean.catechiste\",\n    \"email\": null,\n    \"role\": \"catechiste\",\n    \"role_label\": \"Cat\u00e9chiste\",\n    \"is_active\": true,\n    \"must_change_password\": false,\n    \"last_login_at\": \"2026-09-01T08:00:00.000000Z\",\n    \"deactivated_at\": null,\n    \"created_at\": \"2026-01-15T10:00:00.000000Z\"\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Utilisateurs",
+            "description": "\nGestion des comptes (cr\u00e9ation, consultation, mise \u00e0 jour, activation). La suppression d\u00e9finitive n'est pas autoris\u00e9e.",
+            "item": [
+                {
+                    "name": "Lister les utilisateurs",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/users",
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "Num\u00e9ro de page.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/users?page=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Retourne les comptes visibles selon le r\u00f4le et le p\u00e9rim\u00e8tre de l'utilisateur connect\u00e9. Pagination de 50 \u00e9l\u00e9ments."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Cur\u00e9 principal\",\n      \"username\": \"cure\",\n      \"email\": \"cure@paroisse.test\",\n      \"role\": \"cure_principal\",\n      \"role_label\": \"Cur\u00e9 principal\",\n      \"is_active\": true,\n      \"must_change_password\": false,\n      \"last_login_at\": \"2026-09-01T08:00:00.000000Z\",\n      \"deactivated_at\": null,\n      \"created_at\": \"2026-01-15T10:00:00.000000Z\"\n    }\n  ],\n  \"links\": {\"first\": \"http:\/\/localhost\/api\/users?page=1\", \"last\": \"http:\/\/localhost\/api\/users?page=1\", \"prev\": null, \"next\": null},\n  \"meta\": {\"current_page\": 1, \"per_page\": 50, \"total\": 1}\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cr\u00e9er un utilisateur",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/users",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/users"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Marie Cat\u00e9chiste\",\"username\":\"marie.catechiste\",\"email\":\"marie@paroisse.test\",\"role\":\"catechiste\",\"reason\":\"Nomination pour l'ann\u00e9e en cours.\"}"
+                        },
+                        "description": "Cr\u00e9e un compte avec un mot de passe temporaire. Les comptes cat\u00e9chum\u00e8nes sont cr\u00e9\u00e9s \u00e0 l'inscription, pas via cet endpoint."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\n  \"user\": {\n    \"id\": 12,\n    \"name\": \"Marie Cat\u00e9chiste\",\n    \"username\": \"marie.catechiste\",\n    \"email\": \"marie@paroisse.test\",\n    \"role\": \"catechiste\",\n    \"role_label\": \"Cat\u00e9chiste\",\n    \"is_active\": true,\n    \"must_change_password\": true,\n    \"last_login_at\": null,\n    \"deactivated_at\": null,\n    \"created_at\": \"2026-09-01T08:00:00.000000Z\"\n  },\n  \"temporary_password\": \"Temp-Pass-123\"\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher un utilisateur",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/users\/:user_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/users\/:user_id",
+                            "variable": [
+                                {
+                                    "id": "user_id",
+                                    "key": "user_id",
+                                    "value": 16,
+                                    "description": "The ID of the user."
+                                },
+                                {
+                                    "id": "user",
+                                    "key": "user",
+                                    "value": 1,
+                                    "description": "Identifiant de l'utilisateur."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Cur\u00e9 principal\",\n    \"username\": \"cure\",\n    \"email\": \"cure@paroisse.test\",\n    \"role\": \"cure_principal\",\n    \"role_label\": \"Cur\u00e9 principal\",\n    \"is_active\": true,\n    \"must_change_password\": false,\n    \"last_login_at\": \"2026-09-01T08:00:00.000000Z\",\n    \"deactivated_at\": null,\n    \"created_at\": \"2026-01-15T10:00:00.000000Z\"\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Mettre \u00e0 jour un utilisateur",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/users\/:user_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/users\/:user_id",
+                            "variable": [
+                                {
+                                    "id": "user_id",
+                                    "key": "user_id",
+                                    "value": 16,
+                                    "description": "The ID of the user."
+                                },
+                                {
+                                    "id": "user",
+                                    "key": "user",
+                                    "value": 1,
+                                    "description": "Identifiant de l'utilisateur."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Marie Cat\u00e9chiste\",\"username\":\"marie.catechiste\",\"email\":\"marie@paroisse.test\",\"role\":\"catechiste\",\"reason\":\"Correction du nom.\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 12,\n    \"name\": \"Marie Cat\u00e9chiste\",\n    \"username\": \"marie.catechiste\",\n    \"email\": \"marie@paroisse.test\",\n    \"role\": \"catechiste\",\n    \"role_label\": \"Cat\u00e9chiste\",\n    \"is_active\": true,\n    \"must_change_password\": false,\n    \"last_login_at\": null,\n    \"deactivated_at\": null,\n    \"created_at\": \"2026-09-01T08:00:00.000000Z\"\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Supprimer un utilisateur",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/users\/:user_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/users\/:user_id",
+                            "variable": [
+                                {
+                                    "id": "user_id",
+                                    "key": "user_id",
+                                    "value": 16,
+                                    "description": "The ID of the user."
+                                },
+                                {
+                                    "id": "user",
+                                    "key": "user",
+                                    "value": 1,
+                                    "description": "Identifiant de l'utilisateur."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "La suppression d\u00e9finitive est refus\u00e9e. D\u00e9sactivez le compte \u00e0 la place."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 405,
+                            "body": "{\n  \"message\": \"La suppression d\u00e9finitive d'un compte n'est pas autoris\u00e9e. D\u00e9sactivez le compte.\"\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "R\u00e9initialiser le mot de passe",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/users\/:user_id\/reset-password",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/users\/:user_id\/reset-password",
+                            "variable": [
+                                {
+                                    "id": "user_id",
+                                    "key": "user_id",
+                                    "value": 16,
+                                    "description": "The ID of the user."
+                                },
+                                {
+                                    "id": "user",
+                                    "key": "user",
+                                    "value": 1,
+                                    "description": "Identifiant de l'utilisateur."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"reason\":\"Mot de passe oubli\u00e9.\"}"
+                        },
+                        "description": "G\u00e9n\u00e8re un mot de passe temporaire, force le changement \u00e0 la prochaine connexion et r\u00e9voque les jetons existants."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"user\": {\n    \"id\": 12,\n    \"name\": \"Marie Cat\u00e9chiste\",\n    \"username\": \"marie.catechiste\",\n    \"email\": \"marie@paroisse.test\",\n    \"role\": \"catechiste\",\n    \"role_label\": \"Cat\u00e9chiste\",\n    \"is_active\": true,\n    \"must_change_password\": true,\n    \"last_login_at\": null,\n    \"deactivated_at\": null,\n    \"created_at\": \"2026-09-01T08:00:00.000000Z\"\n  },\n  \"temporary_password\": \"Temp-Pass-456\",\n  \"must_change_password\": true\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "D\u00e9sactiver un utilisateur",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/users\/:user_id\/deactivate",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/users\/:user_id\/deactivate",
+                            "variable": [
+                                {
+                                    "id": "user_id",
+                                    "key": "user_id",
+                                    "value": 16,
+                                    "description": "The ID of the user."
+                                },
+                                {
+                                    "id": "user",
+                                    "key": "user",
+                                    "value": 1,
+                                    "description": "Identifiant de l'utilisateur."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"reason\":\"Fin de mission.\"}"
+                        },
+                        "description": "D\u00e9sactive le compte et r\u00e9voque ses jetons. Un motif est obligatoire."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 12,\n    \"name\": \"Marie Cat\u00e9chiste\",\n    \"username\": \"marie.catechiste\",\n    \"email\": \"marie@paroisse.test\",\n    \"role\": \"catechiste\",\n    \"role_label\": \"Cat\u00e9chiste\",\n    \"is_active\": false,\n    \"must_change_password\": true,\n    \"last_login_at\": null,\n    \"deactivated_at\": \"2026-09-15T10:00:00.000000Z\",\n    \"created_at\": \"2026-09-01T08:00:00.000000Z\"\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "R\u00e9activer un utilisateur",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/users\/:user_id\/activate",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/users\/:user_id\/activate",
+                            "variable": [
+                                {
+                                    "id": "user_id",
+                                    "key": "user_id",
+                                    "value": 16,
+                                    "description": "The ID of the user."
+                                },
+                                {
+                                    "id": "user",
+                                    "key": "user",
+                                    "value": 1,
+                                    "description": "Identifiant de l'utilisateur."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"reason\":\"Retour apr\u00e8s absence.\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 12,\n    \"name\": \"Marie Cat\u00e9chiste\",\n    \"username\": \"marie.catechiste\",\n    \"email\": \"marie@paroisse.test\",\n    \"role\": \"catechiste\",\n    \"role_label\": \"Cat\u00e9chiste\",\n    \"is_active\": true,\n    \"must_change_password\": true,\n    \"last_login_at\": null,\n    \"deactivated_at\": null,\n    \"created_at\": \"2026-09-01T08:00:00.000000Z\"\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Sites",
+            "description": "\nParoisse et stations de cat\u00e9ch\u00e8se. La liste est filtr\u00e9e selon le p\u00e9rim\u00e8tre de l'utilisateur.",
+            "item": [
+                {
+                    "name": "Lister les sites",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/sites",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/sites"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": [\n    {\"id\": 1, \"name\": \"Paroisse\", \"type\": \"paroisse\", \"address\": null, \"is_active\": true},\n    {\"id\": 2, \"name\": \"Station Saint-Joseph\", \"type\": \"station\", \"address\": null, \"is_active\": true}\n  ]\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cr\u00e9er un site",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/sites",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/sites"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Station Sainte Rita\",\"type\":\"station\",\"address\":\"Quartier Zogbo, Cotonou\",\"is_active\":true}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\n  \"data\": {\"id\": 5, \"name\": \"Station Sainte Rita\", \"type\": \"station\", \"address\": \"Quartier Zogbo, Cotonou\", \"is_active\": true}\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher un site",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/sites\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/sites\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the site."
+                                },
+                                {
+                                    "id": "site",
+                                    "key": "site",
+                                    "value": 1,
+                                    "description": "Identifiant du site."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\"id\": 1, \"name\": \"Paroisse\", \"type\": \"paroisse\", \"address\": null, \"is_active\": true}\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Mettre \u00e0 jour un site",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/sites\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/sites\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the site."
+                                },
+                                {
+                                    "id": "site",
+                                    "key": "site",
+                                    "value": 1,
+                                    "description": "Identifiant du site."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Station Sainte Rita\",\"type\":\"station\",\"address\":\"Quartier Zogbo, Cotonou\",\"is_active\":true}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\"id\": 2, \"name\": \"Station Saint-Joseph\", \"type\": \"station\", \"address\": \"Cotonou\", \"is_active\": true}\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Supprimer un site",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/sites\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/sites\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the site."
+                                },
+                                {
+                                    "id": "site",
+                                    "key": "site",
+                                    "value": 1,
+                                    "description": "Identifiant du site."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"message\": \"Site supprim\u00e9.\"\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Niveaux",
+            "description": "\nNiveaux de cat\u00e9ch\u00e8se (1 \u00e0 5). Les niveaux existants ne peuvent pas \u00eatre supprim\u00e9s.",
+            "item": [
+                {
+                    "name": "Lister les niveaux",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/levels",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/levels"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": [\n    {\"id\": 1, \"number\": 1, \"name\": \"Niveau 1\"},\n    {\"id\": 2, \"number\": 2, \"name\": \"Niveau 2\"}\n  ]\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cr\u00e9er un niveau",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/levels",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/levels"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"number\":1,\"name\":\"Premi\u00e8re ann\u00e9e\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\n  \"data\": {\"id\": 1, \"number\": 1, \"name\": \"Premi\u00e8re ann\u00e9e\"}\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher un niveau",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/levels\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/levels\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the level."
+                                },
+                                {
+                                    "id": "level",
+                                    "key": "level",
+                                    "value": 1,
+                                    "description": "Identifiant du niveau."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\"id\": 1, \"number\": 1, \"name\": \"Niveau 1\"}\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Mettre \u00e0 jour un niveau",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/levels\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/levels\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the level."
+                                },
+                                {
+                                    "id": "level",
+                                    "key": "level",
+                                    "value": 1,
+                                    "description": "Identifiant du niveau."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"number\":1,\"name\":\"Premi\u00e8re ann\u00e9e\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\"id\": 1, \"number\": 1, \"name\": \"Premi\u00e8re ann\u00e9e\"}\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Supprimer un niveau",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/levels\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/levels\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the level."
+                                },
+                                {
+                                    "id": "level",
+                                    "key": "level",
+                                    "value": 1,
+                                    "description": "Identifiant du niveau."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Les niveaux 1 \u00e0 5 ne peuvent pas \u00eatre supprim\u00e9s."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 405,
+                            "body": "{\n  \"message\": \"Les niveaux 1 \u00e0 5 ne peuvent pas \u00eatre supprim\u00e9s.\"\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Ann\u00e9es de cat\u00e9ch\u00e8se",
+            "description": "\nCycle de vie d'une ann\u00e9e : pr\u00e9paration, param\u00e9trage par niveau, lancement. Une ann\u00e9e ne peut pas \u00eatre supprim\u00e9e.",
+            "item": [
+                {
+                    "name": "Param\u00e8tres propos\u00e9s",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/years\/:year_id\/proposed-settings",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/years\/:year_id\/proposed-settings",
+                            "variable": [
+                                {
+                                    "id": "year_id",
+                                    "key": "year_id",
+                                    "value": 16,
+                                    "description": "The ID of the year."
+                                },
+                                {
+                                    "id": "year",
+                                    "key": "year",
+                                    "value": 1,
+                                    "description": "Identifiant de l'ann\u00e9e de cat\u00e9ch\u00e8se."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Retourne les param\u00e8tres p\u00e9dagogiques propos\u00e9s pour chaque niveau de l'ann\u00e9e."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": [\n    {\n      \"level_id\": 1,\n      \"min_average\": 10,\n      \"min_attendance_rate\": 70,\n      \"session_weight\": 60,\n      \"mass_weight\": 40,\n      \"default_coefficient\": 1\n    }\n  ]\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Mettre \u00e0 jour les param\u00e8tres de niveau",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/years\/:year_id\/settings",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/years\/:year_id\/settings",
+                            "variable": [
+                                {
+                                    "id": "year_id",
+                                    "key": "year_id",
+                                    "value": 16,
+                                    "description": "The ID of the year."
+                                },
+                                {
+                                    "id": "year",
+                                    "key": "year",
+                                    "value": 1,
+                                    "description": "Identifiant de l'ann\u00e9e de cat\u00e9ch\u00e8se."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"settings\":[{\"level_id\":1,\"min_average\":10,\"min_attendance_rate\":70,\"session_weight\":60,\"mass_weight\":40,\"default_coefficient\":1}],\"reason\":\"Ajustement des seuils.\"}"
+                        },
+                        "description": "Enregistre les seuils et coefficients par niveau tant que l'ann\u00e9e est encore pr\u00e9par\u00e9e."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"2026-2027\",\n    \"starts_on\": \"2026-09-01\",\n    \"ends_on\": \"2027-06-30\",\n    \"status\": \"preparee\",\n    \"settings_frozen_at\": null,\n    \"opened_at\": null,\n    \"opened_by\": null,\n    \"level_settings\": [\n      {\"id\": 1, \"level_id\": 1, \"min_average\": 10, \"min_attendance_rate\": 70, \"session_weight\": 60, \"mass_weight\": 40, \"default_coefficient\": 1}\n    ]\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Lancer une ann\u00e9e",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/years\/:year_id\/launch",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/years\/:year_id\/launch",
+                            "variable": [
+                                {
+                                    "id": "year_id",
+                                    "key": "year_id",
+                                    "value": 16,
+                                    "description": "The ID of the year."
+                                },
+                                {
+                                    "id": "year",
+                                    "key": "year",
+                                    "value": 1,
+                                    "description": "Identifiant de l'ann\u00e9e de cat\u00e9ch\u00e8se."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"reason\":\"Ouverture officielle de l'ann\u00e9e.\"}"
+                        },
+                        "description": "Ouvre l'ann\u00e9e, fige les param\u00e8tres de niveau et autorise les inscriptions."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"2026-2027\",\n    \"starts_on\": \"2026-09-01\",\n    \"ends_on\": \"2027-06-30\",\n    \"status\": \"ouverte\",\n    \"settings_frozen_at\": \"2026-09-01T08:00:00.000000Z\",\n    \"opened_at\": \"2026-09-01T08:00:00.000000Z\",\n    \"opened_by\": 1,\n    \"level_settings\": []\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Lister les ann\u00e9es",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/years",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/years"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"2026-2027\",\n      \"starts_on\": \"2026-09-01\",\n      \"ends_on\": \"2027-06-30\",\n      \"status\": \"preparee\",\n      \"settings_frozen_at\": null,\n      \"opened_at\": null,\n      \"opened_by\": null,\n      \"level_settings\": [\n        {\"id\": 1, \"level_id\": 1, \"level\": {\"id\": 1, \"number\": 1, \"name\": \"Niveau 1\"}, \"min_average\": 10, \"min_attendance_rate\": 75, \"session_weight\": 50, \"mass_weight\": 50, \"default_coefficient\": 1}\n      ]\n    }\n  ]\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cr\u00e9er une ann\u00e9e",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/years",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/years"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"2026-2027\",\"starts_on\":\"2026-09-01\",\"ends_on\":\"2027-07-31\",\"reason\":\"Pr\u00e9paration de la nouvelle ann\u00e9e.\",\"settings\":[{\"level_id\":1,\"min_average\":10,\"min_attendance_rate\":70,\"session_weight\":60,\"mass_weight\":40,\"default_coefficient\":1}]}"
+                        },
+                        "description": "Cr\u00e9e une ann\u00e9e en statut pr\u00e9par\u00e9e. Un motif est obligatoire pour le compte partag\u00e9 du Directeur."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"2026-2027\",\n    \"starts_on\": \"2026-09-01\",\n    \"ends_on\": \"2027-06-30\",\n    \"status\": \"preparee\",\n    \"settings_frozen_at\": null,\n    \"opened_at\": null,\n    \"opened_by\": null\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher une ann\u00e9e",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/years\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/years\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the year."
+                                },
+                                {
+                                    "id": "year",
+                                    "key": "year",
+                                    "value": 1,
+                                    "description": "Identifiant de l'ann\u00e9e de cat\u00e9ch\u00e8se."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"2026-2027\",\n    \"starts_on\": \"2026-09-01\",\n    \"ends_on\": \"2027-06-30\",\n    \"status\": \"preparee\",\n    \"settings_frozen_at\": null,\n    \"opened_at\": null,\n    \"opened_by\": null,\n    \"level_settings\": []\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Mettre \u00e0 jour une ann\u00e9e",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/years\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/years\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the year."
+                                },
+                                {
+                                    "id": "year",
+                                    "key": "year",
+                                    "value": 1,
+                                    "description": "Identifiant de l'ann\u00e9e de cat\u00e9ch\u00e8se."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"2026-2027\",\"starts_on\":\"2026-09-01\",\"ends_on\":\"2027-07-31\",\"reason\":\"Ajustement du calendrier.\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"2026-2027\",\n    \"starts_on\": \"2026-09-01\",\n    \"ends_on\": \"2027-07-15\",\n    \"status\": \"preparee\",\n    \"settings_frozen_at\": null,\n    \"opened_at\": null,\n    \"opened_by\": null,\n    \"level_settings\": []\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Supprimer une ann\u00e9e",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/years\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/years\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the year."
+                                },
+                                {
+                                    "id": "year",
+                                    "key": "year",
+                                    "value": 1,
+                                    "description": "Identifiant de l'ann\u00e9e de cat\u00e9ch\u00e8se."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Une ann\u00e9e de cat\u00e9ch\u00e8se ne peut pas \u00eatre supprim\u00e9e."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 405,
+                            "body": "{\n  \"message\": \"Une ann\u00e9e de cat\u00e9ch\u00e8se ne peut pas \u00eatre supprim\u00e9e.\"\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Classes",
+            "description": "\nClasses de cat\u00e9ch\u00e8se rattach\u00e9es \u00e0 une ann\u00e9e, un site et un niveau.",
+            "item": [
+                {
+                    "name": "Lister les classes",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/classes",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e de cat\u00e9ch\u00e8se.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/classes?catechesis_year_id=1&site_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"1\u00e8re ann\u00e9e A\",\n      \"catechesis_year_id\": 1,\n      \"site_id\": 1,\n      \"level_id\": 1,\n      \"year\": {\"id\": 1, \"name\": \"2026-2027\", \"starts_on\": \"2026-09-01\", \"ends_on\": \"2027-06-30\", \"status\": \"ouverte\"},\n      \"site\": {\"id\": 1, \"name\": \"Paroisse\", \"type\": \"paroisse\", \"address\": null, \"is_active\": true},\n      \"level\": {\"id\": 1, \"number\": 1, \"name\": \"Niveau 1\"}\n    }\n  ]\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cr\u00e9er une classe",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/classes",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/classes"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":1,\"site_id\":1,\"level_id\":1,\"name\":\"1\u00e8re ann\u00e9e A\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"1\u00e8re ann\u00e9e A\",\n    \"catechesis_year_id\": 1,\n    \"site_id\": 1,\n    \"level_id\": 1\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher une classe",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/classes\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/classes\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the class."
+                                },
+                                {
+                                    "id": "class",
+                                    "key": "class",
+                                    "value": 1,
+                                    "description": "Identifiant de la classe."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"1\u00e8re ann\u00e9e A\",\n    \"catechesis_year_id\": 1,\n    \"site_id\": 1,\n    \"level_id\": 1\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Mettre \u00e0 jour une classe",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/classes\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/classes\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the class."
+                                },
+                                {
+                                    "id": "class",
+                                    "key": "class",
+                                    "value": 1,
+                                    "description": "Identifiant de la classe."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":1,\"site_id\":1,\"level_id\":1,\"name\":\"1\u00e8re ann\u00e9e A\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"1\u00e8re ann\u00e9e B\",\n    \"catechesis_year_id\": 1,\n    \"site_id\": 1,\n    \"level_id\": 1\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Supprimer une classe",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/classes\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/classes\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the class."
+                                },
+                                {
+                                    "id": "class",
+                                    "key": "class",
+                                    "value": 1,
+                                    "description": "Identifiant de la classe."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"message\": \"Classe supprim\u00e9e.\"\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Affectations",
+            "description": "\nNominations des cat\u00e9chistes sur une classe et des responsables locaux sur un site. Une nomination se cl\u00f4ture, elle ne se modifie pas.",
+            "item": [
+                {
+                    "name": "Lister les affectations",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/assignments",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e de cat\u00e9ch\u00e8se.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "type",
+                                    "value": "catechiste",
+                                    "description": "Filtrer par type.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "include_history",
+                                    "value": "",
+                                    "description": "Inclure l'historique des nominations cl\u00f4tur\u00e9es.",
+                                    "disabled": true
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/assignments?catechesis_year_id=1&type=catechiste&include_history="
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Par d\u00e9faut, seules les affectations actives sont renvoy\u00e9es."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"type\": \"catechiste\",\n      \"user_id\": 2,\n      \"catechesis_year_id\": 1,\n      \"catechesis_class_id\": 1,\n      \"site_id\": 1,\n      \"is_active\": true,\n      \"started_at\": \"2026-09-01T08:00:00.000000Z\",\n      \"ended_at\": null\n    }\n  ]\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cr\u00e9er une affectation",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/assignments",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/assignments"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"type\":\"catechiste\",\"user_id\":2,\"catechesis_year_id\":1,\"catechesis_class_id\":1,\"site_id\":1}"
+                        },
+                        "description": "Nomme un cat\u00e9chiste sur une classe ou un responsable local sur un site. L'affectation active pr\u00e9c\u00e9dente du m\u00eame p\u00e9rim\u00e8tre est cl\u00f4tur\u00e9e."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"type\": \"catechiste\",\n    \"user_id\": 2,\n    \"catechesis_year_id\": 1,\n    \"catechesis_class_id\": 1,\n    \"site_id\": 1,\n    \"is_active\": true,\n    \"started_at\": \"2026-09-01T08:00:00.000000Z\",\n    \"ended_at\": null\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher une affectation",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/assignments\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/assignments\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the assignment."
+                                },
+                                {
+                                    "id": "assignment",
+                                    "key": "assignment",
+                                    "value": 1,
+                                    "description": "Identifiant de l'affectation."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"type\": \"catechiste\",\n    \"user_id\": 2,\n    \"catechesis_year_id\": 1,\n    \"catechesis_class_id\": 1,\n    \"site_id\": 1,\n    \"is_active\": true,\n    \"started_at\": \"2026-09-01T08:00:00.000000Z\",\n    \"ended_at\": null\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Mettre \u00e0 jour une affectation",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/assignments\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/assignments\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the assignment."
+                                },
+                                {
+                                    "id": "assignment",
+                                    "key": "assignment",
+                                    "value": 1,
+                                    "description": "Identifiant de l'affectation."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Une nomination se cl\u00f4ture puis se recr\u00e9e pour conserver l'historique."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 405,
+                            "body": "{\n  \"message\": \"Une nomination se cl\u00f4ture puis se recr\u00e9e pour conserver l'historique.\"\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cl\u00f4turer une affectation",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/assignments\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/assignments\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the assignment."
+                                },
+                                {
+                                    "id": "assignment",
+                                    "key": "assignment",
+                                    "value": 1,
+                                    "description": "Identifiant de l'affectation."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"reason\":\"Fin de mission.\"}"
+                        },
+                        "description": "Termine la nomination sans supprimer l'historique."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"type\": \"catechiste\",\n    \"user_id\": 2,\n    \"catechesis_year_id\": 1,\n    \"catechesis_class_id\": 1,\n    \"site_id\": 1,\n    \"is_active\": false,\n    \"started_at\": \"2026-09-01T08:00:00.000000Z\",\n    \"ended_at\": \"2026-12-01T08:00:00.000000Z\"\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Cat\u00e9chum\u00e8nes",
+            "description": "\nFiches des cat\u00e9chum\u00e8nes, d\u00e9tection de doublons et inscription initiale. Un cat\u00e9chum\u00e8ne n'est pas supprim\u00e9.",
+            "item": [
+                {
+                    "name": "V\u00e9rifier un doublon",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/catechumens\/check-duplicate",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/catechumens\/check-duplicate"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"last_name\":\"Koffi\",\"birth_date\":\"2014-04-12\"}"
+                        },
+                        "description": "Recherche un cat\u00e9chum\u00e8ne existant \u00e0 partir du nom et de la date de naissance, avant inscription."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"duplicate\": false,\n  \"matches\": []\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Lister les cat\u00e9chum\u00e8nes",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/catechumens",
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "Num\u00e9ro de page.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/catechumens?page=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Pagination de 50 \u00e9l\u00e9ments, limit\u00e9e au p\u00e9rim\u00e8tre de l'utilisateur."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": [\n    {\n      \"id\": 8,\n      \"last_name\": \"Koffi\",\n      \"first_names\": \"Awa Marie\",\n      \"birth_date\": \"2014-04-12\",\n      \"birth_place\": \"Cotonou\",\n      \"sex\": \"F\",\n      \"guardian_contact\": \"97000000\",\n      \"email\": null,\n      \"is_baptized\": true,\n      \"baptism_date\": \"2014-06-01\",\n      \"baptism_parish\": \"Saint Michel\",\n      \"photo_url\": null\n    }\n  ],\n  \"meta\": {\"current_page\": 1, \"per_page\": 50, \"total\": 1}\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Inscrire un cat\u00e9chum\u00e8ne",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/catechumens",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/catechumens"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "multipart\/form-data"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "last_name",
+                                    "value": "Koffi",
+                                    "type": "text",
+                                    "description": "Nom de famille. validation.max."
+                                },
+                                {
+                                    "key": "first_names",
+                                    "value": "Awa Marie",
+                                    "type": "text",
+                                    "description": "Pr\u00e9noms. validation.max."
+                                },
+                                {
+                                    "key": "birth_date",
+                                    "value": "2014-04-12",
+                                    "type": "text",
+                                    "description": "Date de naissance. validation.date validation.before."
+                                },
+                                {
+                                    "key": "birth_place",
+                                    "value": "Cotonou",
+                                    "type": "text",
+                                    "description": "Lieu de naissance. validation.max."
+                                },
+                                {
+                                    "key": "sex",
+                                    "value": "F",
+                                    "type": "text",
+                                    "description": "Sexe. Valeurs : M, F."
+                                },
+                                {
+                                    "key": "guardian_contact",
+                                    "value": "97000000",
+                                    "type": "text",
+                                    "description": "Contact du parent ou tuteur. validation.max."
+                                },
+                                {
+                                    "key": "email",
+                                    "value": "awa.koffi@example.test",
+                                    "type": "text",
+                                    "description": "Adresse e-mail facultative. validation.email validation.max."
+                                },
+                                {
+                                    "key": "is_baptized",
+                                    "value": "1",
+                                    "type": "text",
+                                    "description": "Indique si le cat\u00e9chum\u00e8ne est baptis\u00e9."
+                                },
+                                {
+                                    "key": "baptism_date",
+                                    "value": "2014-06-01",
+                                    "type": "text",
+                                    "description": "Date de bapt\u00eame, obligatoire si baptis\u00e9. This field is required when <code>is_baptized<\/code> is <code>true<\/code>. validation.date."
+                                },
+                                {
+                                    "key": "baptism_parish",
+                                    "value": "Saint Michel",
+                                    "type": "text",
+                                    "description": "Paroisse de bapt\u00eame. validation.max."
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "type": "text",
+                                    "description": "Classe d'inscription. Must match an existing stored value."
+                                },
+                                {
+                                    "key": "acknowledge_duplicates",
+                                    "value": "",
+                                    "type": "text",
+                                    "description": "Confirme l'inscription malgr\u00e9 un doublon d\u00e9tect\u00e9."
+                                },
+                                {
+                                    "key": "reason",
+                                    "value": "Inscription de rentr\u00e9e.",
+                                    "type": "text",
+                                    "description": "Motif de l'inscription. validation.max."
+                                },
+                                {
+                                    "key": "photo",
+                                    "src": [],
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        "description": "Cr\u00e9e la fiche, le compte utilisateur associ\u00e9 et l'inscription dans la classe. La photo est facultative (`multipart\/form-data`)."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\n  \"catechumen\": {\n    \"id\": 8,\n    \"last_name\": \"Koffi\",\n    \"first_names\": \"Awa Marie\",\n    \"birth_date\": \"2014-04-12\",\n    \"birth_place\": \"Cotonou\",\n    \"sex\": \"F\",\n    \"guardian_contact\": \"97000000\",\n    \"email\": null,\n    \"is_baptized\": true,\n    \"baptism_date\": \"2014-06-01\",\n    \"baptism_parish\": \"Saint Michel\",\n    \"photo_url\": null\n  },\n  \"username\": \"awa.koffi\",\n  \"temporary_password\": \"Temp-Pass-789\"\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher un cat\u00e9chum\u00e8ne",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/catechumens\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/catechumens\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the catechumen."
+                                },
+                                {
+                                    "id": "catechumen",
+                                    "key": "catechumen",
+                                    "value": 1,
+                                    "description": "Identifiant du cat\u00e9chum\u00e8ne."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 8,\n    \"last_name\": \"Koffi\",\n    \"first_names\": \"Awa Marie\",\n    \"birth_date\": \"2014-04-12\",\n    \"birth_place\": \"Cotonou\",\n    \"sex\": \"F\",\n    \"guardian_contact\": \"97000000\",\n    \"email\": null,\n    \"is_baptized\": true,\n    \"baptism_date\": \"2014-06-01\",\n    \"baptism_parish\": \"Saint Michel\",\n    \"photo_url\": null\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Mettre \u00e0 jour un cat\u00e9chum\u00e8ne",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/catechumens\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/catechumens\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the catechumen."
+                                },
+                                {
+                                    "id": "catechumen",
+                                    "key": "catechumen",
+                                    "value": 1,
+                                    "description": "Identifiant du cat\u00e9chum\u00e8ne."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "multipart\/form-data"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "last_name",
+                                    "value": "Koffi",
+                                    "type": "text",
+                                    "description": "Nom de famille. validation.max."
+                                },
+                                {
+                                    "key": "first_names",
+                                    "value": "Awa Marie",
+                                    "type": "text",
+                                    "description": "Pr\u00e9noms. validation.max."
+                                },
+                                {
+                                    "key": "birth_date",
+                                    "value": "2014-04-12",
+                                    "type": "text",
+                                    "description": "Date de naissance. validation.date validation.before."
+                                },
+                                {
+                                    "key": "birth_place",
+                                    "value": "Cotonou",
+                                    "type": "text",
+                                    "description": "Lieu de naissance. validation.max."
+                                },
+                                {
+                                    "key": "sex",
+                                    "value": "F",
+                                    "type": "text",
+                                    "description": "Sexe. Valeurs : M, F."
+                                },
+                                {
+                                    "key": "guardian_contact",
+                                    "value": "97000000",
+                                    "type": "text",
+                                    "description": "Contact du parent ou tuteur. validation.max."
+                                },
+                                {
+                                    "key": "email",
+                                    "value": "awa.koffi@example.test",
+                                    "type": "text",
+                                    "description": "Adresse e-mail. validation.email validation.max."
+                                },
+                                {
+                                    "key": "is_baptized",
+                                    "value": "1",
+                                    "type": "text",
+                                    "description": "Indique si le cat\u00e9chum\u00e8ne est baptis\u00e9."
+                                },
+                                {
+                                    "key": "baptism_date",
+                                    "value": "2014-06-01",
+                                    "type": "text",
+                                    "description": "Date de bapt\u00eame. validation.date."
+                                },
+                                {
+                                    "key": "baptism_parish",
+                                    "value": "Saint Michel",
+                                    "type": "text",
+                                    "description": "Paroisse de bapt\u00eame. validation.max."
+                                },
+                                {
+                                    "key": "photo",
+                                    "src": [],
+                                    "type": "file"
+                                },
+                                {
+                                    "key": "_method",
+                                    "value": "PUT",
+                                    "type": "text"
+                                }
+                            ]
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 8,\n    \"last_name\": \"Koffi\",\n    \"first_names\": \"Awa Marie\",\n    \"birth_date\": \"2014-04-12\",\n    \"birth_place\": \"Cotonou\",\n    \"sex\": \"F\",\n    \"guardian_contact\": \"97000000\",\n    \"email\": null,\n    \"is_baptized\": true,\n    \"baptism_date\": \"2014-06-01\",\n    \"baptism_parish\": \"Saint Michel\",\n    \"photo_url\": null\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Supprimer un cat\u00e9chum\u00e8ne",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/catechumens\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/catechumens\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the catechumen."
+                                },
+                                {
+                                    "id": "catechumen",
+                                    "key": "catechumen",
+                                    "value": 1,
+                                    "description": "Identifiant du cat\u00e9chum\u00e8ne."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Un cat\u00e9chum\u00e8ne n'est pas supprim\u00e9 afin de conserver l'historique."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 405,
+                            "body": "{\n  \"message\": \"Un cat\u00e9chum\u00e8ne n'est pas supprim\u00e9 afin de conserver l'historique.\"\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Inscriptions",
+            "description": "\nInscription d'un cat\u00e9chum\u00e8ne dans une classe et transfert vers une autre classe.",
+            "item": [
+                {
+                    "name": "Transf\u00e9rer une inscription",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/enrollments\/:enrollment_id\/transfer",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/enrollments\/:enrollment_id\/transfer",
+                            "variable": [
+                                {
+                                    "id": "enrollment_id",
+                                    "key": "enrollment_id",
+                                    "value": 16,
+                                    "description": "The ID of the enrollment."
+                                },
+                                {
+                                    "id": "enrollment",
+                                    "key": "enrollment",
+                                    "value": 1,
+                                    "description": "Identifiant de l'inscription."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_class_id\":2,\"reason\":\"Changement de station.\"}"
+                        },
+                        "description": "Cl\u00f4ture l'inscription courante et cr\u00e9e une nouvelle inscription dans la classe de destination. Le motif est obligatoire."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"catechumen_id\": 8,\n    \"catechesis_class_id\": 2,\n    \"catechesis_year_id\": 1,\n    \"status\": \"active\",\n    \"transferred_from_enrollment_id\": 1,\n    \"transfer_reason\": \"Changement de station.\",\n    \"enrolled_at\": \"2026-10-01T08:00:00.000000Z\",\n    \"ended_at\": null\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Lister les inscriptions",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/enrollments",
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "Num\u00e9ro de page.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e de cat\u00e9ch\u00e8se.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "active",
+                                    "description": "Filtrer par statut.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/enrollments?page=1&catechesis_year_id=1&catechesis_class_id=1&status=active"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Pagination de 50 \u00e9l\u00e9ments, limit\u00e9e au p\u00e9rim\u00e8tre de l'utilisateur."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"catechumen_id\": 8,\n      \"catechesis_class_id\": 1,\n      \"catechesis_year_id\": 1,\n      \"status\": \"active\",\n      \"enrolled_at\": \"2026-09-05T08:00:00.000000Z\",\n      \"ended_at\": null\n    }\n  ],\n  \"meta\": {\"current_page\": 1, \"per_page\": 50, \"total\": 1}\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cr\u00e9er une inscription",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/enrollments",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/enrollments"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechumen_id\":1,\"catechesis_class_id\":1,\"reason\":\"R\u00e9inscription annuelle.\"}"
+                        },
+                        "description": "Inscrit un cat\u00e9chum\u00e8ne existant dans une classe d'une ann\u00e9e ouverte."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"catechumen_id\": 8,\n    \"catechesis_class_id\": 1,\n    \"catechesis_year_id\": 1,\n    \"status\": \"active\",\n    \"enrolled_at\": \"2026-09-05T08:00:00.000000Z\",\n    \"ended_at\": null\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher une inscription",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/enrollments\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/enrollments\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the enrollment."
+                                },
+                                {
+                                    "id": "enrollment",
+                                    "key": "enrollment",
+                                    "value": 1,
+                                    "description": "Identifiant de l'inscription."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"catechumen_id\": 8,\n    \"catechesis_class_id\": 1,\n    \"catechesis_year_id\": 1,\n    \"status\": \"active\",\n    \"enrolled_at\": \"2026-09-05T08:00:00.000000Z\",\n    \"ended_at\": null\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Journal d'audit",
+            "description": "\nConsultation des actions sensibles (connexions, comptes, structure, inscriptions).",
+            "item": [
+                {
+                    "name": "Lister le journal d'audit",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/audit-logs",
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "Num\u00e9ro de page.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "action",
+                                    "value": "auth.login",
+                                    "description": "Filtrer par code d'action.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "user_id",
+                                    "value": "1",
+                                    "description": "Filtrer par utilisateur.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/audit-logs?page=1&action=auth.login&user_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Pagination de 50 \u00e9l\u00e9ments, du plus r\u00e9cent au plus ancien."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"action\": \"auth.login\",\n      \"auditable_type\": null,\n      \"auditable_id\": null,\n      \"reason\": null,\n      \"metadata\": null,\n      \"ip_address\": \"127.0.0.1\",\n      \"created_at\": \"2026-09-01T08:00:00.000000Z\"\n    }\n  ],\n  \"meta\": {\"current_page\": 1, \"per_page\": 50, \"total\": 1}\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "Authorization",
+                "type": "string"
+            }
+        ]
+    }
+}

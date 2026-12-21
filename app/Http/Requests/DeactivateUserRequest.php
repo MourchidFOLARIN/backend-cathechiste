@@ -35,4 +35,17 @@ class DeactivateUserRequest extends FormRequest
             'reason.required' => 'Le motif de désactivation est obligatoire.',
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'reason' => [
+                'description' => 'Motif de la désactivation.',
+                'example' => 'Fin de mission.',
+            ],
+        ];
+    }
 }

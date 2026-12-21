@@ -42,4 +42,33 @@ class StoreUserRequest extends FormRequest
             'role.not_in' => 'Les comptes catéchumènes sont créés à l\'inscription.',
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'name' => [
+                'description' => 'Nom complet.',
+                'example' => 'Marie Catéchiste',
+            ],
+            'username' => [
+                'description' => 'Identifiant unique (lettres, chiffres, point, tiret, underscore).',
+                'example' => 'marie.catechiste',
+            ],
+            'email' => [
+                'description' => 'Adresse e-mail facultative.',
+                'example' => 'marie@paroisse.test',
+            ],
+            'role' => [
+                'description' => 'Rôle du compte. Valeurs : catechiste, responsable_local, cure_principal, directeur_paroissial, admin_technique.',
+                'example' => 'catechiste',
+            ],
+            'reason' => [
+                'description' => 'Motif de l\'action, obligatoire pour le compte partagé du Directeur.',
+                'example' => 'Nomination pour l\'année en cours.',
+            ],
+        ];
+    }
 }
