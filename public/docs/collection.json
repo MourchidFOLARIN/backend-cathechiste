@@ -10,8 +10,8 @@
     ],
     "info": {
         "name": "API de gestion de la cat\u00e9ch\u00e8se",
-        "_postman_id": "53ecf0df-d55b-4aa6-8f33-986be17f3c88",
-        "description": "API REST pour la gestion paroissiale de la cat\u00e9ch\u00e8se : authentification, comptes, sites, niveaux, ann\u00e9es, classes, affectations, cat\u00e9chum\u00e8nes et inscriptions.",
+        "_postman_id": "280baed5-0bde-43b9-bb9e-57bbbff5eae7",
+        "description": "API REST pour la gestion paroissiale de la cat\u00e9ch\u00e8se : authentification, comptes, sites, niveaux, ann\u00e9es, classes, affectations, cat\u00e9chum\u00e8nes, inscriptions, s\u00e9ances, messes, pr\u00e9sences, \u00e9valuations, notes, notifications et synchronisation hors-ligne.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json",
         "version": "1.0.0"
     },
@@ -2472,6 +2472,1925 @@
                             "header": [],
                             "code": 200,
                             "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"catechumen_id\": 8,\n    \"catechesis_class_id\": 1,\n    \"catechesis_year_id\": 1,\n    \"status\": \"active\",\n    \"enrolled_at\": \"2026-09-05T08:00:00.000000Z\",\n    \"ended_at\": null\n  }\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "S\u00e9ances",
+            "description": "\nPlanification et suivi des s\u00e9ances de cat\u00e9ch\u00e8se par classe, ann\u00e9e, date, th\u00e8me et statut.",
+            "item": [
+                {
+                    "name": "Lister les s\u00e9ances",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/sessions",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "planned",
+                                    "description": "Filtrer par statut.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/sessions?catechesis_year_id=1&catechesis_class_id=1&status=planned"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\": [{\"id\": 1, \"catechesis_class_id\": 1, \"held_on\": \"2026-10-04\", \"theme\": \"Le Credo\", \"status\": \"planned\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cr\u00e9er une s\u00e9ance",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/sessions",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/sessions"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_class_id\":1,\"held_on\":\"2026-10-04\",\"theme\":\"Le Credo\",\"status\":\"planned\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-10-04T08:00:00Z\",\"reason\":\"Planification de la s\u00e9ance.\"}"
+                        },
+                        "description": "Un `client_uuid` d\u00e9j\u00e0 connu est rejou\u00e9 sans cr\u00e9er de doublon."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"data\": {\"id\": 1, \"catechesis_class_id\": 1, \"held_on\": \"2026-10-04\", \"theme\": \"Le Credo\", \"status\": \"planned\"}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher une s\u00e9ance",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/sessions\/:catechesis_session_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/sessions\/:catechesis_session_id",
+                            "variable": [
+                                {
+                                    "id": "catechesis_session_id",
+                                    "key": "catechesis_session_id",
+                                    "value": "architecto",
+                                    "description": "The ID of the catechesis session."
+                                },
+                                {
+                                    "id": "catechesis_session",
+                                    "key": "catechesis_session",
+                                    "value": 1,
+                                    "description": "Identifiant de la s\u00e9ance."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Mettre \u00e0 jour une s\u00e9ance",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/sessions\/:catechesis_session_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/sessions\/:catechesis_session_id",
+                            "variable": [
+                                {
+                                    "id": "catechesis_session_id",
+                                    "key": "catechesis_session_id",
+                                    "value": "architecto",
+                                    "description": "The ID of the catechesis session."
+                                },
+                                {
+                                    "id": "catechesis_session",
+                                    "key": "catechesis_session",
+                                    "value": 1,
+                                    "description": "Identifiant de la s\u00e9ance."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"held_on\":\"2026-10-04\",\"theme\":\"Les sacrements\",\"status\":\"held\",\"client_updated_at\":\"2026-12-21T11:17:45\",\"reason\":\"Report de la s\u00e9ance.\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Supprimer une s\u00e9ance",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/sessions\/:catechesis_session_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/sessions\/:catechesis_session_id",
+                            "variable": [
+                                {
+                                    "id": "catechesis_session_id",
+                                    "key": "catechesis_session_id",
+                                    "value": "architecto",
+                                    "description": "The ID of the catechesis session."
+                                },
+                                {
+                                    "id": "catechesis_session",
+                                    "key": "catechesis_session",
+                                    "value": 1,
+                                    "description": "Identifiant de la s\u00e9ance."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"message\": \"S\u00e9ance supprim\u00e9e.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Messes",
+            "description": "\nPlanification des messes dont la pr\u00e9sence est suivie, par paroisse ou station.",
+            "item": [
+                {
+                    "name": "Lister les messes",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/masses",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/masses?catechesis_year_id=1&site_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cr\u00e9er une messe",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/masses",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/masses"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"site_id\":1,\"catechesis_year_id\":1,\"held_on\":\"2026-10-05\",\"label\":\"Messe du dimanche\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:17:45\",\"reason\":\"b\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"data\": {\"id\": 1, \"site_id\": 1, \"held_on\": \"2026-10-05\", \"label\": \"Messe du dimanche\"}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher une messe",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/masses\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/masses\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the mass."
+                                },
+                                {
+                                    "id": "mass",
+                                    "key": "mass",
+                                    "value": 1,
+                                    "description": "Identifiant de la messe."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Mettre \u00e0 jour une messe",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/masses\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/masses\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the mass."
+                                },
+                                {
+                                    "id": "mass",
+                                    "key": "mass",
+                                    "value": 1,
+                                    "description": "Identifiant de la messe."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"held_on\":\"2026-10-05\",\"label\":\"Solennit\u00e9 de la Toussaint\",\"client_updated_at\":\"2026-12-21T11:17:45\",\"reason\":\"Correction du libell\u00e9.\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Supprimer une messe",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/masses\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/masses\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the mass."
+                                },
+                                {
+                                    "id": "mass",
+                                    "key": "mass",
+                                    "value": 1,
+                                    "description": "Identifiant de la messe."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"message\": \"Messe supprim\u00e9e.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Pr\u00e9sences",
+            "description": "\nSaisie des pr\u00e9sences aux s\u00e9ances et aux messes, consultation, indicateurs d'assiduit\u00e9 et alertes d'absent\u00e9isme.",
+            "item": [
+                {
+                    "name": "Indicateurs d'assiduit\u00e9",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/attendances\/indicators",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "enrollment_id",
+                                    "value": "1",
+                                    "description": "Filtrer par inscription.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/attendances\/indicators?catechesis_year_id=1&catechesis_class_id=1&enrollment_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Le taux exclut les absences justifi\u00e9es, en attendant la validation paroissiale du \u00a7 10."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Alertes d'absent\u00e9isme",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/attendances\/alerts",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/attendances\/alerts?catechesis_year_id=1&catechesis_class_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Enregistrer les pr\u00e9sences d'une s\u00e9ance ou d'une messe",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/attendances\/bulk",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/attendances\/bulk"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_session_id\":1,\"mass_id\":1,\"records\":[{\"enrollment_id\":1,\"status\":\"present\",\"justification_reason\":\"b\",\"client_uuid\":\"a4855dc5-0acb-33c3-b921-f4291f719ca0\",\"client_updated_at\":\"2026-12-21T11:17:45\",\"reason\":\"z\"}]}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\": [{\"id\": 1, \"enrollment_id\": 1, \"status\": \"present\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Lister les pr\u00e9sences",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/attendances",
+                            "query": [
+                                {
+                                    "key": "enrollment_id",
+                                    "value": "1",
+                                    "description": "Filtrer par inscription.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_session_id",
+                                    "value": "1",
+                                    "description": "Filtrer par s\u00e9ance.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "mass_id",
+                                    "value": "1",
+                                    "description": "Filtrer par messe.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "absent",
+                                    "description": "Filtrer par statut.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/attendances?enrollment_id=1&catechesis_session_id=1&mass_id=1&status=absent"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Enregistrer une pr\u00e9sence",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/attendances",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/attendances"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"enrollment_id\":1,\"catechesis_session_id\":1,\"mass_id\":1,\"status\":\"present\",\"justification_reason\":\"Maladie\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:17:45\",\"reason\":\"Erreur de saisie\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"data\": {\"id\": 1, \"enrollment_id\": 1, \"status\": \"present\"}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher une pr\u00e9sence",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/attendances\/:attendance_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/attendances\/:attendance_id",
+                            "variable": [
+                                {
+                                    "id": "attendance_id",
+                                    "key": "attendance_id",
+                                    "value": 16,
+                                    "description": "The ID of the attendance."
+                                },
+                                {
+                                    "id": "attendance",
+                                    "key": "attendance",
+                                    "value": 1,
+                                    "description": "Identifiant de la pr\u00e9sence."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Corriger une pr\u00e9sence",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/attendances\/:attendance_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/attendances\/:attendance_id",
+                            "variable": [
+                                {
+                                    "id": "attendance_id",
+                                    "key": "attendance_id",
+                                    "value": 16,
+                                    "description": "The ID of the attendance."
+                                },
+                                {
+                                    "id": "attendance",
+                                    "key": "attendance",
+                                    "value": 1,
+                                    "description": "Identifiant de la pr\u00e9sence."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"status\":\"excused\",\"justification_reason\":\"Certificat m\u00e9dical\",\"reason\":\"Erreur de saisie initiale\",\"client_updated_at\":\"2026-12-21T11:17:45\"}"
+                        },
+                        "description": "Le motif est obligatoire (RG-04). Aucune modification n'est possible sur une ann\u00e9e cl\u00f4tur\u00e9e (RG-03)."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "\u00c9valuations",
+            "description": "\nPlanification des devoirs par ann\u00e9e, niveau ou classe. La cr\u00e9ation notifie les cat\u00e9chistes et responsables concern\u00e9s.",
+            "item": [
+                {
+                    "name": "Lister les \u00e9valuations",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/evaluations",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "planned",
+                                    "description": "Filtrer par statut.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/evaluations?catechesis_year_id=1&status=planned"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Planifier une \u00e9valuation",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/evaluations",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/evaluations"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":1,\"title\":\"Devoir n\u00b01\",\"held_on\":\"2026-11-15\",\"max_score\":20,\"coefficient\":1,\"level_ids\":[16],\"catechesis_class_ids\":[16],\"reason\":\"Calendrier du premier trimestre\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"data\": {\"id\": 1, \"title\": \"Devoir n\u00b01\", \"held_on\": \"2026-11-15\", \"max_score\": 20, \"coefficient\": 1, \"status\": \"planned\"}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher une \u00e9valuation",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/evaluations\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/evaluations\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the evaluation."
+                                },
+                                {
+                                    "id": "evaluation",
+                                    "key": "evaluation",
+                                    "value": 1,
+                                    "description": "Identifiant de l'\u00e9valuation."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Modifier une \u00e9valuation",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/evaluations\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/evaluations\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the evaluation."
+                                },
+                                {
+                                    "id": "evaluation",
+                                    "key": "evaluation",
+                                    "value": 1,
+                                    "description": "Identifiant de l'\u00e9valuation."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"title\":\"Devoir n\u00b01 bis\",\"held_on\":\"2026-11-16\",\"max_score\":1,\"coefficient\":2,\"level_ids\":[16],\"catechesis_class_ids\":[16],\"reason\":\"Report d\u00e9cid\u00e9 en comit\u00e9\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Annuler une \u00e9valuation",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/evaluations\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/evaluations\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the evaluation."
+                                },
+                                {
+                                    "id": "evaluation",
+                                    "key": "evaluation",
+                                    "value": 1,
+                                    "description": "Identifiant de l'\u00e9valuation."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Notes",
+            "description": "\nSaisie et correction des notes. Une absence \u00e0 l'\u00e9valuation est enregistr\u00e9e avec le statut `absent`.",
+            "item": [
+                {
+                    "name": "Lister les notes",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/grades",
+                            "query": [
+                                {
+                                    "key": "evaluation_id",
+                                    "value": "1",
+                                    "description": "Filtrer par \u00e9valuation.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "enrollment_id",
+                                    "value": "1",
+                                    "description": "Filtrer par inscription.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/grades?evaluation_id=1&enrollment_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Saisir une note",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/grades",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/grades"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"evaluation_id\":1,\"enrollment_id\":1,\"status\":\"graded\",\"score\":14.5,\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:17:45\",\"reason\":\"Erreur de saisie\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"data\": {\"id\": 1, \"evaluation_id\": 1, \"enrollment_id\": 1, \"score\": 14.5, \"status\": \"graded\"}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher une note",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/grades\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/grades\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the grade."
+                                },
+                                {
+                                    "id": "grade",
+                                    "key": "grade",
+                                    "value": 1,
+                                    "description": "Identifiant de la note."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Corriger une note",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/grades\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/grades\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the grade."
+                                },
+                                {
+                                    "id": "grade",
+                                    "key": "grade",
+                                    "value": 1,
+                                    "description": "Identifiant de la note."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"status\":\"graded\",\"score\":15,\"reason\":\"Erreur de saisie\",\"client_updated_at\":\"2026-12-21T11:17:45\"}"
+                        },
+                        "description": "Le motif est obligatoire (RG-04)."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Suppression non autoris\u00e9e",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/grades\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/grades\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 16,
+                                    "description": "The ID of the grade."
+                                },
+                                {
+                                    "id": "grade",
+                                    "key": "grade",
+                                    "value": 1,
+                                    "description": "Identifiant de la note."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 405,
+                            "body": "{\"message\": \"La suppression d'une note n'est pas autoris\u00e9e.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Notifications",
+            "description": "\nNotifications in-app persist\u00e9es : liste filtrable, compteur de non-lus, marquage comme lu.",
+            "item": [
+                {
+                    "name": "Compter les notifications non lues",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/notifications\/unread-count",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/notifications\/unread-count"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"unread_count\": 2}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Tout marquer comme lu",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/notifications\/read-all",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/notifications\/read-all"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"message\": \"Toutes les notifications ont \u00e9t\u00e9 marqu\u00e9es comme lues.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "\u00c9tat de lecture des notifications d'\u00e9valuation",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/notifications\/read-status",
+                            "query": [
+                                {
+                                    "key": "evaluation_id",
+                                    "value": "1",
+                                    "description": "Filtrer par \u00e9valuation.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/notifications\/read-status?evaluation_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "R\u00e9serv\u00e9 au Directeur paroissial, au Cur\u00e9 et \u00e0 l'administrateur."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Lister les abonnements push",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/notifications\/push-subscriptions",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/notifications\/push-subscriptions"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Enregistrer un abonnement push",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/notifications\/push-subscriptions",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/notifications\/push-subscriptions"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"endpoint\":\"https:\\\/\\\/fcm.googleapis.com\\\/fcm\\\/send\\\/abc\",\"public_key\":\"BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM\",\"auth_token\":\"tBHItJI5svbpez7KI4CCXg\",\"content_encoding\":\"aes128gcm\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"data\": {\"id\": 1, \"endpoint\": \"https:\/\/fcm.googleapis.com\/fcm\/send\/abc\", \"content_encoding\": \"aes128gcm\"}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Supprimer un abonnement push",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/notifications\/push-subscriptions",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/notifications\/push-subscriptions"
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"endpoint\":\"architecto\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"message\": \"Abonnement push supprim\u00e9.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Lister les notifications",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/notifications",
+                            "query": [
+                                {
+                                    "key": "unread",
+                                    "value": "1",
+                                    "description": "Ne retourner que les notifications non lues.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "type",
+                                    "value": "App\\Notifications\\EvaluationScheduled",
+                                    "description": "Filtrer par type de notification.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/notifications?unread=1&type=App%5CNotifications%5CEvaluationScheduled"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Marquer une notification comme lue",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/notifications\/:notification\/read",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/notifications\/:notification\/read",
+                            "variable": [
+                                {
+                                    "id": "notification",
+                                    "key": "notification",
+                                    "value": "architecto",
+                                    "description": "Identifiant UUID de la notification."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Synchronisation",
+            "description": "\nRejeu idempotent des saisies hors-ligne. En cas de conflit, la saisie la plus r\u00e9cente (`client_updated_at`) gagne et les deux versions sont conserv\u00e9es.",
+            "item": [
+                {
+                    "name": "Synchroniser un lot de saisies hors-ligne",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/sync",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/sync"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"operations\":[{\"resource\":\"attendance\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-10-04T08:15:00Z\",\"reason\":\"Correction hors-ligne\",\"payload\":[]}]}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"results\": [{\"client_uuid\": \"550e8400-e29b-41d4-a716-446655440000\", \"resource\": \"attendance\", \"status\": \"applied\", \"created\": true, \"conflict\": false}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Lister les conflits de synchronisation",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/sync\/conflicts",
+                            "query": [
+                                {
+                                    "key": "resource_type",
+                                    "value": "attendance",
+                                    "description": "Filtrer par type de ressource.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/sync\/conflicts?resource_type=attendance"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
                             "name": ""
                         }
                     ]

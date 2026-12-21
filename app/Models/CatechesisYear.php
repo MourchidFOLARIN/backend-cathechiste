@@ -63,6 +63,21 @@ class CatechesisYear extends Model
         return $this->hasMany(Enrollment::class);
     }
 
+    public function sessions(): HasMany
+    {
+        return $this->hasMany(CatechesisSession::class);
+    }
+
+    public function masses(): HasMany
+    {
+        return $this->hasMany(Mass::class);
+    }
+
+    public function evaluations(): HasMany
+    {
+        return $this->hasMany(Evaluation::class);
+    }
+
     public function settingsAreFrozen(): bool
     {
         return $this->settings_frozen_at !== null || $this->status->settingsAreFrozen();
