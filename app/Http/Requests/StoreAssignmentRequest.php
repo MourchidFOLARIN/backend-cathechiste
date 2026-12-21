@@ -33,6 +33,35 @@ class StoreAssignmentRequest extends FormRequest
     }
 
     /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'type' => [
+                'description' => 'Type d\'affectation. Valeurs : catechiste, responsable_local.',
+                'example' => 'catechiste',
+            ],
+            'user_id' => [
+                'description' => 'Identifiant de l\'utilisateur nommé.',
+                'example' => 2,
+            ],
+            'catechesis_year_id' => [
+                'description' => 'Identifiant de l\'année de catéchèse.',
+                'example' => 1,
+            ],
+            'catechesis_class_id' => [
+                'description' => 'Identifiant de la classe, obligatoire pour un catéchiste.',
+                'example' => 1,
+            ],
+            'site_id' => [
+                'description' => 'Identifiant du site, obligatoire pour un responsable local.',
+                'example' => 1,
+            ],
+        ];
+    }
+
+    /**
      * @return array<int, callable>
      */
     public function after(): array

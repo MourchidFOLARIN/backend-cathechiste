@@ -38,4 +38,25 @@ class StoreEnrollmentRequest extends FormRequest
             'reason' => ['nullable', 'string', 'max:1000'],
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'catechumen_id' => [
+                'description' => 'Identifiant du catéchumène.',
+                'example' => 1,
+            ],
+            'catechesis_class_id' => [
+                'description' => 'Identifiant de la classe.',
+                'example' => 1,
+            ],
+            'reason' => [
+                'description' => 'Motif de l\'inscription.',
+                'example' => 'Réinscription annuelle.',
+            ],
+        ];
+    }
 }

@@ -42,4 +42,44 @@ class UpdateYearLevelSettingsRequest extends FormRequest
             'reason.required' => 'Le motif est obligatoire pour le compte partagé du Directeur.',
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'settings' => [
+                'description' => 'Liste des paramètres par niveau.',
+            ],
+            'settings.*.level_id' => [
+                'description' => 'Identifiant du niveau.',
+                'example' => 1,
+            ],
+            'settings.*.min_average' => [
+                'description' => 'Moyenne minimale sur 20.',
+                'example' => 10,
+            ],
+            'settings.*.min_attendance_rate' => [
+                'description' => 'Taux de présence minimal.',
+                'example' => 70,
+            ],
+            'settings.*.session_weight' => [
+                'description' => 'Poids des séances.',
+                'example' => 60,
+            ],
+            'settings.*.mass_weight' => [
+                'description' => 'Poids de la messe.',
+                'example' => 40,
+            ],
+            'settings.*.default_coefficient' => [
+                'description' => 'Coefficient par défaut.',
+                'example' => 1,
+            ],
+            'reason' => [
+                'description' => 'Motif de la mise à jour.',
+                'example' => 'Ajustement des seuils.',
+            ],
+        ];
+    }
 }

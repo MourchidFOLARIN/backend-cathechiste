@@ -25,4 +25,17 @@ class LaunchCatechesisYearRequest extends FormRequest
             'reason' => ['nullable', 'string', 'max:1000'],
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'reason' => [
+                'description' => 'Motif du lancement.',
+                'example' => 'Ouverture officielle de l\'année.',
+            ],
+        ];
+    }
 }

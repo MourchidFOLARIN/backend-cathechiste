@@ -66,4 +66,68 @@ class StoreCatechumenRequest extends FormRequest
             'photo.image' => 'La photo doit être une image.',
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'last_name' => [
+                'description' => 'Nom de famille.',
+                'example' => 'Koffi',
+            ],
+            'first_names' => [
+                'description' => 'Prénoms.',
+                'example' => 'Awa Marie',
+            ],
+            'birth_date' => [
+                'description' => 'Date de naissance.',
+                'example' => '2014-04-12',
+            ],
+            'birth_place' => [
+                'description' => 'Lieu de naissance.',
+                'example' => 'Cotonou',
+            ],
+            'sex' => [
+                'description' => 'Sexe. Valeurs : M, F.',
+                'example' => 'F',
+            ],
+            'guardian_contact' => [
+                'description' => 'Contact du parent ou tuteur.',
+                'example' => '97000000',
+            ],
+            'email' => [
+                'description' => 'Adresse e-mail facultative.',
+                'example' => 'awa.koffi@example.test',
+            ],
+            'is_baptized' => [
+                'description' => 'Indique si le catéchumène est baptisé.',
+                'example' => true,
+            ],
+            'baptism_date' => [
+                'description' => 'Date de baptême, obligatoire si baptisé.',
+                'example' => '2014-06-01',
+            ],
+            'baptism_parish' => [
+                'description' => 'Paroisse de baptême.',
+                'example' => 'Saint Michel',
+            ],
+            'catechesis_class_id' => [
+                'description' => 'Classe d\'inscription.',
+                'example' => 1,
+            ],
+            'photo' => [
+                'description' => 'Photo d\'identité (jpg, jpeg, png, webp, 2 Mo max).',
+            ],
+            'acknowledge_duplicates' => [
+                'description' => 'Confirme l\'inscription malgré un doublon détecté.',
+                'example' => false,
+            ],
+            'reason' => [
+                'description' => 'Motif de l\'inscription.',
+                'example' => 'Inscription de rentrée.',
+            ],
+        ];
+    }
 }

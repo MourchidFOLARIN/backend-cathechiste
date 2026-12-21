@@ -17,8 +17,42 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
+/**
+ * @group Catéchumènes
+ *
+ * Fiches des catéchumènes, détection de doublons et inscription initiale. Un catéchumène n'est pas supprimé.
+ *
+ * @authenticated
+ */
 class CatechumenController extends Controller
 {
+    /**
+     * Lister les catéchumènes
+     *
+     * Pagination de 50 éléments, limitée au périmètre de l'utilisateur.
+     *
+     * @queryParam page int Numéro de page. Example: 1
+     *
+     * @response 200 {
+     *   "data": [
+     *     {
+     *       "id": 8,
+     *       "last_name": "Koffi",
+     *       "first_names": "Awa Marie",
+     *       "birth_date": "2014-04-12",
+     *       "birth_place": "Cotonou",
+     *       "sex": "F",
+     *       "guardian_contact": "97000000",
+     *       "email": null,
+     *       "is_baptized": true,
+     *       "baptism_date": "2014-06-01",
+     *       "baptism_parish": "Saint Michel",
+     *       "photo_url": null
+     *     }
+     *   ],
+     *   "meta": {"current_page": 1, "per_page": 50, "total": 1}
+     * }
+     */
     public function index(Request $request, AccessScope $accessScope): AnonymousResourceCollection
     {
         $this->authorize('viewAny', Catechumen::class);
@@ -32,6 +66,16 @@ class CatechumenController extends Controller
         return CatechumenResource::collection($catechumens);
     }
 
+    /**
+     * Vérifier un doublon
+     *
+     * Recherche un catéchumène existant à partir du nom et de la date de naissance, avant inscription.
+     *
+     * @response 200 {
+     *   "duplicate": false,
+     *   "matches": []
+     * }
+     */
     public function checkDuplicate(
         CheckCatechumenDuplicateRequest $request,
         DuplicateCatechumenDetector $detector,
@@ -44,6 +88,30 @@ class CatechumenController extends Controller
         ]);
     }
 
+    /**
+     * Inscrire un catéchumène
+     *
+     * Crée la fiche, le compte utilisateur associé et l'inscription dans la classe. La photo est facultative (`multipart/form-data`).
+     *
+     * @response 201 {
+     *   "catechumen": {
+     *     "id": 8,
+     *     "last_name": "Koffi",
+     *     "first_names": "Awa Marie",
+     *     "birth_date": "2014-04-12",
+     *     "birth_place": "Cotonou",
+     *     "sex": "F",
+     *     "guardian_contact": "97000000",
+     *     "email": null,
+     *     "is_baptized": true,
+     *     "baptism_date": "2014-06-01",
+     *     "baptism_parish": "Saint Michel",
+     *     "photo_url": null
+     *   },
+     *   "username": "awa.koffi",
+     *   "temporary_password": "Temp-Pass-789"
+     * }
+     */
     public function store(StoreCatechumenRequest $request, CatechumenRegistrationService $registrationService): JsonResponse
     {
         $result = $registrationService->register(
@@ -59,6 +127,28 @@ class CatechumenController extends Controller
         ], 201);
     }
 
+    /**
+     * Afficher un catéchumène
+     *
+     * @urlParam catechumen int required Identifiant du catéchumène. Example: 1
+     *
+     * @response 200 {
+     *   "data": {
+     *     "id": 8,
+     *     "last_name": "Koffi",
+     *     "first_names": "Awa Marie",
+     *     "birth_date": "2014-04-12",
+     *     "birth_place": "Cotonou",
+     *     "sex": "F",
+     *     "guardian_contact": "97000000",
+     *     "email": null,
+     *     "is_baptized": true,
+     *     "baptism_date": "2014-06-01",
+     *     "baptism_parish": "Saint Michel",
+     *     "photo_url": null
+     *   }
+     * }
+     */
     public function show(Catechumen $catechumen): CatechumenResource
     {
         $this->authorize('view', $catechumen);
@@ -68,6 +158,28 @@ class CatechumenController extends Controller
         );
     }
 
+    /**
+     * Mettre à jour un catéchumène
+     *
+     * @urlParam catechumen int required Identifiant du catéchumène. Example: 1
+     *
+     * @response 200 {
+     *   "data": {
+     *     "id": 8,
+     *     "last_name": "Koffi",
+     *     "first_names": "Awa Marie",
+     *     "birth_date": "2014-04-12",
+     *     "birth_place": "Cotonou",
+     *     "sex": "F",
+     *     "guardian_contact": "97000000",
+     *     "email": null,
+     *     "is_baptized": true,
+     *     "baptism_date": "2014-06-01",
+     *     "baptism_parish": "Saint Michel",
+     *     "photo_url": null
+     *   }
+     * }
+     */
     public function update(UpdateCatechumenRequest $request, Catechumen $catechumen, AuditLogger $auditLogger): CatechumenResource
     {
         $data = $request->safe()->except(['photo']);
@@ -93,6 +205,17 @@ class CatechumenController extends Controller
         return new CatechumenResource($catechumen->fresh(['user', 'enrollments.catechesisClass']));
     }
 
+    /**
+     * Supprimer un catéchumène
+     *
+     * Un catéchumène n'est pas supprimé afin de conserver l'historique.
+     *
+     * @urlParam catechumen int required Identifiant du catéchumène. Example: 1
+     *
+     * @response 405 {
+     *   "message": "Un catéchumène n'est pas supprimé afin de conserver l'historique."
+     * }
+     */
     public function destroy(Catechumen $catechumen): JsonResponse
     {
         abort(405, 'Un catéchumène n\'est pas supprimé afin de conserver l\'historique.');

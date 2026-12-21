@@ -38,4 +38,29 @@ class StoreSiteRequest extends FormRequest
             'type.required' => 'Le type de site est obligatoire.',
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'name' => [
+                'description' => 'Nom du site.',
+                'example' => 'Station Sainte Rita',
+            ],
+            'type' => [
+                'description' => 'Type de site. Valeurs : paroisse, station.',
+                'example' => 'station',
+            ],
+            'address' => [
+                'description' => 'Adresse postale.',
+                'example' => 'Quartier Zogbo, Cotonou',
+            ],
+            'is_active' => [
+                'description' => 'Indique si le site est actif.',
+                'example' => true,
+            ],
+        ];
+    }
 }

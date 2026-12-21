@@ -34,4 +34,21 @@ class CheckCatechumenDuplicateRequest extends FormRequest
             'birth_date.required' => 'La date de naissance est obligatoire.',
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'last_name' => [
+                'description' => 'Nom de famille à comparer.',
+                'example' => 'Koffi',
+            ],
+            'birth_date' => [
+                'description' => 'Date de naissance.',
+                'example' => '2014-04-12',
+            ],
+        ];
+    }
 }

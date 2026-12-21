@@ -32,4 +32,29 @@ class UpdateCatechesisYearRequest extends FormRequest
             'reason' => ['required', 'string', 'max:1000'],
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'name' => [
+                'description' => 'Nom de l\'année.',
+                'example' => '2026-2027',
+            ],
+            'starts_on' => [
+                'description' => 'Date de début.',
+                'example' => '2026-09-01',
+            ],
+            'ends_on' => [
+                'description' => 'Date de fin.',
+                'example' => '2027-07-31',
+            ],
+            'reason' => [
+                'description' => 'Motif de la modification.',
+                'example' => 'Ajustement du calendrier.',
+            ],
+        ];
+    }
 }

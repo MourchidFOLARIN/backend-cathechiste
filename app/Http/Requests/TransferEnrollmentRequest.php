@@ -46,4 +46,21 @@ class TransferEnrollmentRequest extends FormRequest
             'reason.required' => 'Le motif du transfert est obligatoire.',
         ];
     }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function bodyParameters(): array
+    {
+        return [
+            'catechesis_class_id' => [
+                'description' => 'Identifiant de la classe de destination.',
+                'example' => 2,
+            ],
+            'reason' => [
+                'description' => 'Motif du transfert.',
+                'example' => 'Changement de station.',
+            ],
+        ];
+    }
 }
