@@ -4312,7 +4312,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:17:45'
+                  example: '2026-12-21T11:18:26'
                   nullable: true
                 reason:
                   type: string
@@ -4464,7 +4464,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:17:45'
+                  example: '2026-12-21T11:18:26'
                   nullable: true
                 reason:
                   type: string
@@ -4535,7 +4535,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:17:45'
+                  example: '2026-12-21T11:18:26'
                   nullable: true
                 reason:
                   type: string
@@ -4762,7 +4762,7 @@ paths:
                       client_updated_at:
                         type: string
                         description: validation.date.
-                        example: '2026-12-21T11:17:45'
+                        example: '2026-12-21T11:18:26'
                         nullable: true
                       reason:
                         type: string
@@ -4909,7 +4909,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:17:45'
+                  example: '2026-12-21T11:18:26'
                   nullable: true
                 reason:
                   type: string
@@ -4987,7 +4987,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:17:45'
+                  example: '2026-12-21T11:18:26'
                   nullable: true
               required:
                 - status
@@ -5383,7 +5383,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:17:45'
+                  example: '2026-12-21T11:18:26'
                   nullable: true
                 reason:
                   type: string
@@ -5461,7 +5461,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:17:45'
+                  example: '2026-12-21T11:18:26'
                   nullable: true
               required:
                 - reason
@@ -5654,11 +5654,11 @@ paths:
                 public_key:
                   type: string
                   description: 'Clé p256dh. validation.max.'
-                  example: BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM
+                  example: exemple-cle-publique-p256dh
                 auth_token:
                   type: string
                   description: 'Secret auth. validation.max.'
-                  example: tBHItJI5svbpez7KI4CCXg
+                  example: exemple-jeton-auth
                 content_encoding:
                   type: string
                   description: 'Encodage, aes128gcm par défaut. validation.max.'

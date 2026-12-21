@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "API de gestion de la cat\u00e9ch\u00e8se",
-        "_postman_id": "280baed5-0bde-43b9-bb9e-57bbbff5eae7",
+        "_postman_id": "56c6b102-04e8-4f17-8061-ec4b1dd08dd5",
         "description": "API REST pour la gestion paroissiale de la cat\u00e9ch\u00e8se : authentification, comptes, sites, niveaux, ann\u00e9es, classes, affectations, cat\u00e9chum\u00e8nes, inscriptions, s\u00e9ances, messes, pr\u00e9sences, \u00e9valuations, notes, notifications et synchronisation hors-ligne.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json",
         "version": "1.0.0"
@@ -2663,7 +2663,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"held_on\":\"2026-10-04\",\"theme\":\"Les sacrements\",\"status\":\"held\",\"client_updated_at\":\"2026-12-21T11:17:45\",\"reason\":\"Report de la s\u00e9ance.\"}"
+                            "raw": "{\"held_on\":\"2026-10-04\",\"theme\":\"Les sacrements\",\"status\":\"held\",\"client_updated_at\":\"2026-12-21T11:18:26\",\"reason\":\"Report de la s\u00e9ance.\"}"
                         },
                         "description": ""
                     },
@@ -2821,7 +2821,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"site_id\":1,\"catechesis_year_id\":1,\"held_on\":\"2026-10-05\",\"label\":\"Messe du dimanche\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:17:45\",\"reason\":\"b\"}"
+                            "raw": "{\"site_id\":1,\"catechesis_year_id\":1,\"held_on\":\"2026-10-05\",\"label\":\"Messe du dimanche\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:18:26\",\"reason\":\"b\"}"
                         },
                         "description": ""
                     },
@@ -2929,7 +2929,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"held_on\":\"2026-10-05\",\"label\":\"Solennit\u00e9 de la Toussaint\",\"client_updated_at\":\"2026-12-21T11:17:45\",\"reason\":\"Correction du libell\u00e9.\"}"
+                            "raw": "{\"held_on\":\"2026-10-05\",\"label\":\"Solennit\u00e9 de la Toussaint\",\"client_updated_at\":\"2026-12-21T11:18:26\",\"reason\":\"Correction du libell\u00e9.\"}"
                         },
                         "description": ""
                     },
@@ -3151,7 +3151,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"catechesis_session_id\":1,\"mass_id\":1,\"records\":[{\"enrollment_id\":1,\"status\":\"present\",\"justification_reason\":\"b\",\"client_uuid\":\"a4855dc5-0acb-33c3-b921-f4291f719ca0\",\"client_updated_at\":\"2026-12-21T11:17:45\",\"reason\":\"z\"}]}"
+                            "raw": "{\"catechesis_session_id\":1,\"mass_id\":1,\"records\":[{\"enrollment_id\":1,\"status\":\"present\",\"justification_reason\":\"b\",\"client_uuid\":\"a4855dc5-0acb-33c3-b921-f4291f719ca0\",\"client_updated_at\":\"2026-12-21T11:18:26\",\"reason\":\"z\"}]}"
                         },
                         "description": ""
                     },
@@ -3256,7 +3256,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"enrollment_id\":1,\"catechesis_session_id\":1,\"mass_id\":1,\"status\":\"present\",\"justification_reason\":\"Maladie\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:17:45\",\"reason\":\"Erreur de saisie\"}"
+                            "raw": "{\"enrollment_id\":1,\"catechesis_session_id\":1,\"mass_id\":1,\"status\":\"present\",\"justification_reason\":\"Maladie\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:18:26\",\"reason\":\"Erreur de saisie\"}"
                         },
                         "description": ""
                     },
@@ -3364,7 +3364,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"status\":\"excused\",\"justification_reason\":\"Certificat m\u00e9dical\",\"reason\":\"Erreur de saisie initiale\",\"client_updated_at\":\"2026-12-21T11:17:45\"}"
+                            "raw": "{\"status\":\"excused\",\"justification_reason\":\"Certificat m\u00e9dical\",\"reason\":\"Erreur de saisie initiale\",\"client_updated_at\":\"2026-12-21T11:18:26\"}"
                         },
                         "description": "Le motif est obligatoire (RG-04). Aucune modification n'est possible sur une ann\u00e9e cl\u00f4tur\u00e9e (RG-03)."
                     },
@@ -3755,7 +3755,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"evaluation_id\":1,\"enrollment_id\":1,\"status\":\"graded\",\"score\":14.5,\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:17:45\",\"reason\":\"Erreur de saisie\"}"
+                            "raw": "{\"evaluation_id\":1,\"enrollment_id\":1,\"status\":\"graded\",\"score\":14.5,\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:18:26\",\"reason\":\"Erreur de saisie\"}"
                         },
                         "description": ""
                     },
@@ -3863,7 +3863,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"status\":\"graded\",\"score\":15,\"reason\":\"Erreur de saisie\",\"client_updated_at\":\"2026-12-21T11:17:45\"}"
+                            "raw": "{\"status\":\"graded\",\"score\":15,\"reason\":\"Erreur de saisie\",\"client_updated_at\":\"2026-12-21T11:18:26\"}"
                         },
                         "description": "Le motif est obligatoire (RG-04)."
                     },
@@ -4143,7 +4143,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"endpoint\":\"https:\\\/\\\/fcm.googleapis.com\\\/fcm\\\/send\\\/abc\",\"public_key\":\"BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM\",\"auth_token\":\"tBHItJI5svbpez7KI4CCXg\",\"content_encoding\":\"aes128gcm\"}"
+                            "raw": "{\"endpoint\":\"https:\\\/\\\/fcm.googleapis.com\\\/fcm\\\/send\\\/abc\",\"public_key\":\"exemple-cle-publique-p256dh\",\"auth_token\":\"exemple-jeton-auth\",\"content_encoding\":\"aes128gcm\"}"
                         },
                         "description": ""
                     },

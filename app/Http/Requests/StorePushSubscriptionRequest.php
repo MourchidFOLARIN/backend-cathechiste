@@ -45,8 +45,8 @@ class StorePushSubscriptionRequest extends FormRequest
     {
         return [
             'endpoint' => ['description' => 'URL d\'abonnement Web Push.', 'example' => 'https://fcm.googleapis.com/fcm/send/abc'],
-            'public_key' => ['description' => 'Clé p256dh.', 'example' => 'BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM'],
-            'auth_token' => ['description' => 'Secret auth.', 'example' => 'tBHItJI5svbpez7KI4CCXg'],
+            'public_key' => ['description' => 'Clé p256dh.', 'example' => 'exemple-cle-publique-p256dh'],
+            'auth_token' => ['description' => 'Secret auth.', 'example' => 'exemple-jeton-auth'],
             'content_encoding' => ['description' => 'Encodage, aes128gcm par défaut.', 'example' => 'aes128gcm'],
         ];
     }
