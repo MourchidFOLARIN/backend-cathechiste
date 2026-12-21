@@ -73,7 +73,7 @@ class YearClosureTest extends TestCase
         $level5Refused = $this->completeEnrollment($level5, 5);
 
         $nextYear = CatechesisYear::factory()->create([
-            'name' => '2028-2029',
+            'name' => '2058-2059',
             'starts_on' => $year->starts_on->copy()->addYear(),
             'ends_on' => $year->ends_on->copy()->addYear(),
         ]);
@@ -159,7 +159,7 @@ class YearClosureTest extends TestCase
 
         Sanctum::actingAs(User::factory()->directeur()->create());
         $created = $this->postJson('/api/years', [
-            'name' => '2029-2030',
+            'name' => '2059-2060',
             'starts_on' => $year->starts_on->copy()->addYear()->toDateString(),
             'ends_on' => $year->ends_on->copy()->addYear()->toDateString(),
             'reason' => 'Préparation de l\'année suivante',

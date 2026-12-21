@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: 'API de gestion de la catéchèse'
-  description: 'API REST pour la gestion paroissiale de la catéchèse : authentification, comptes, sites, niveaux, années, classes, affectations, catéchumènes, inscriptions, séances, messes, présences, évaluations, notes, notifications, synchronisation hors-ligne, résultats, délibérations, clôture et attestations.'
+  description: 'API REST pour la gestion paroissiale de la catéchèse : authentification, comptes, sites, niveaux, années, classes, affectations, catéchumènes, inscriptions, séances, messes, présences, évaluations, notes, notifications, synchronisation hors-ligne, résultats, délibérations, clôture, attestations, bulletins, historiques, tableaux de bord et exports.'
   version: 1.0.0
 servers:
   -
@@ -67,6 +67,15 @@ tags:
   -
     name: Attestations
     description: "\nAttestations PDF de niveau 5, conservées et re-téléchargeables après clôture (F-CONS-4)."
+  -
+    name: Historique
+    description: "\nHistorique pluriannuel d'un catéchumène : niveau, classe, catéchiste, résultats et lien vers l'attestation de niveau 5 (F-CONS-2, F-CONS-4)."
+  -
+    name: Rapports
+    description: "\nBulletins individuels, exports Excel et PDF des listes et statistiques, dans le périmètre du rôle connecté."
+  -
+    name: 'Tableaux de bord'
+    description: "\nIndicateurs de pilotage selon le rôle : curé, responsable local, catéchiste et directeur paroissial."
   -
     name: "Journal d'audit"
     description: "\nConsultation des actions sensibles (connexions, comptes, structure, inscriptions)."
@@ -840,7 +849,7 @@ paths:
         in: path
         name: user_id
         description: 'The ID of the user.'
-        example: 1
+        example: 16
         required: true
         schema:
           type: integer
@@ -944,7 +953,7 @@ paths:
         in: path
         name: user_id
         description: 'The ID of the user.'
-        example: 1
+        example: 16
         required: true
         schema:
           type: integer
@@ -1040,7 +1049,7 @@ paths:
         in: path
         name: user_id
         description: 'The ID of the user.'
-        example: 1
+        example: 16
         required: true
         schema:
           type: integer
@@ -1135,7 +1144,7 @@ paths:
         in: path
         name: user_id
         description: 'The ID of the user.'
-        example: 1
+        example: 16
         required: true
         schema:
           type: integer
@@ -1415,7 +1424,7 @@ paths:
         in: path
         name: id
         description: 'The ID of the site.'
-        example: 1
+        example: 16
         required: true
         schema:
           type: integer
@@ -1643,7 +1652,7 @@ paths:
         in: path
         name: id
         description: 'The ID of the level.'
-        example: 1
+        example: 16
         required: true
         schema:
           type: integer
@@ -1716,7 +1725,7 @@ paths:
         in: path
         name: year_id
         description: 'The ID of the year.'
-        example: 1
+        example: 16
         required: true
         schema:
           type: integer
@@ -1886,7 +1895,7 @@ paths:
         in: path
         name: year_id
         description: 'The ID of the year.'
-        example: 1
+        example: 16
         required: true
         schema:
           type: integer
@@ -1972,7 +1981,7 @@ paths:
         in: path
         name: year_id
         description: 'The ID of the year.'
-        example: 1
+        example: 16
         required: true
         schema:
           type: integer
@@ -2239,7 +2248,7 @@ paths:
                 excused_absence_rule:
                   type: string
                   description: ''
-                  example: excluded
+                  example: present
                   enum:
                     - excluded
                     - present
@@ -2248,7 +2257,7 @@ paths:
                 evaluation_absence_rule:
                   type: string
                   description: ''
-                  example: excluded
+                  example: zero
                   enum:
                     - excluded
                     - zero
@@ -2443,7 +2452,7 @@ paths:
         in: path
         name: id
         description: 'The ID of the year.'
-        example: 1
+        example: 16
         required: true
         schema:
           type: integer
@@ -4341,7 +4350,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:37:54'
+                  example: '2026-12-21T11:46:48'
                   nullable: true
                 reason:
                   type: string
@@ -4493,7 +4502,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:37:54'
+                  example: '2026-12-21T11:46:48'
                   nullable: true
                 reason:
                   type: string
@@ -4564,7 +4573,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:37:54'
+                  example: '2026-12-21T11:46:48'
                   nullable: true
                 reason:
                   type: string
@@ -4791,7 +4800,7 @@ paths:
                       client_updated_at:
                         type: string
                         description: validation.date.
-                        example: '2026-12-21T11:37:54'
+                        example: '2026-12-21T11:46:48'
                         nullable: true
                       reason:
                         type: string
@@ -4938,7 +4947,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:37:54'
+                  example: '2026-12-21T11:46:48'
                   nullable: true
                 reason:
                   type: string
@@ -5016,7 +5025,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:37:54'
+                  example: '2026-12-21T11:46:48'
                   nullable: true
               required:
                 - status
@@ -5412,7 +5421,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:37:54'
+                  example: '2026-12-21T11:46:48'
                   nullable: true
                 reason:
                   type: string
@@ -5490,7 +5499,7 @@ paths:
                 client_updated_at:
                   type: string
                   description: validation.date.
-                  example: '2026-12-21T11:37:54'
+                  example: '2026-12-21T11:46:48'
                   nullable: true
               required:
                 - reason
@@ -6604,7 +6613,7 @@ paths:
         in: path
         name: year_id
         description: 'The ID of the year.'
-        example: 1
+        example: 16
         required: true
         schema:
           type: integer
@@ -6674,7 +6683,7 @@ paths:
         in: path
         name: year_id
         description: 'The ID of the year.'
-        example: 1
+        example: 16
         required: true
         schema:
           type: integer
@@ -6756,7 +6765,7 @@ paths:
         in: path
         name: year_id
         description: 'The ID of the year.'
-        example: 1
+        example: 16
         required: true
         schema:
           type: integer
@@ -6826,7 +6835,7 @@ paths:
         in: path
         name: year_id
         description: 'The ID of the year.'
-        example: 1
+        example: 16
         required: true
         schema:
           type: integer
@@ -6988,6 +6997,1377 @@ paths:
         required: true
         schema:
           type: integer
+  '/api/catechumens/{catechumen_id}/history':
+    get:
+      summary: "Historique d'un catéchumène"
+      operationId: historiqueDunCatchumne
+      description: 'Pour une année clôturée, les noms de classe, de site et de catéchiste ainsi que les résultats proviennent exclusivement des snapshots figés.'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    catechumen:
+                      id: 1
+                      last_name: Koffi
+                      first_names: Awa
+                    years:
+                      -
+                        year_name: 2026-2027
+                        class_name: 'Niveau 1 A'
+                        weighted_average: 14
+                        attendance_rate: 100
+                        decision: admis
+                    attestation: null
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      catechumen:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          last_name:
+                            type: string
+                            example: Koffi
+                          first_names:
+                            type: string
+                            example: Awa
+                      years:
+                        type: array
+                        example:
+                          -
+                            year_name: 2026-2027
+                            class_name: 'Niveau 1 A'
+                            weighted_average: 14
+                            attendance_rate: 100
+                            decision: admis
+                        items:
+                          type: object
+                          properties:
+                            year_name:
+                              type: string
+                              example: 2026-2027
+                            class_name:
+                              type: string
+                              example: 'Niveau 1 A'
+                            weighted_average:
+                              type: integer
+                              example: 14
+                            attendance_rate:
+                              type: integer
+                              example: 100
+                            decision:
+                              type: string
+                              example: admis
+                      attestation:
+                        type: string
+                        example: null
+                        nullable: true
+      tags:
+        - Historique
+    parameters:
+      -
+        in: path
+        name: catechumen_id
+        description: 'The ID of the catechumen.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: catechumen
+        description: 'Identifiant du catéchumène.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/reports/enrollments/{enrollment_id}/bulletin':
+    get:
+      summary: "Bulletin d'une inscription"
+      operationId: bulletinDuneInscription
+      description: 'Bulletin détaillé (moyenne, notes, présences, décision). Pour une année clôturée, seules les données figées sont lues (F-CONS-1, F-CONS-3).'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    enrollment_id: 1
+                    weighted_average: 14
+                    attendance_rate: 100
+                    decision_finale: admis
+                    from_snapshot: true
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      enrollment_id:
+                        type: integer
+                        example: 1
+                      weighted_average:
+                        type: integer
+                        example: 14
+                      attendance_rate:
+                        type: integer
+                        example: 100
+                      decision_finale:
+                        type: string
+                        example: admis
+                      from_snapshot:
+                        type: boolean
+                        example: true
+      tags:
+        - Rapports
+    parameters:
+      -
+        in: path
+        name: enrollment_id
+        description: 'The ID of the enrollment.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: enrollment
+        description: "Identifiant de l'inscription."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/reports/enrollments/{enrollment_id}/bulletin.pdf':
+    get:
+      summary: "Bulletin PDF d'une inscription"
+      operationId: bulletinPDFDuneInscription
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+      tags:
+        - Rapports
+    parameters:
+      -
+        in: path
+        name: enrollment_id
+        description: 'The ID of the enrollment.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: enrollment
+        description: "Identifiant de l'inscription."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/reports/catechumens/{catechumen_id}/years/{year_id}/bulletin':
+    get:
+      summary: "Bulletin d'un catéchumène pour une année"
+      operationId: bulletinDunCatchumnePourUneAnne
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Rapports
+    parameters:
+      -
+        in: path
+        name: catechumen_id
+        description: 'The ID of the catechumen.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: year_id
+        description: 'The ID of the year.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: catechumen
+        description: 'Identifiant du catéchumène.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: year
+        description: "Identifiant de l'année."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/reports/catechumens/{catechumen_id}/years/{year_id}/bulletin.pdf':
+    get:
+      summary: "Bulletin PDF d'un catéchumène pour une année"
+      operationId: bulletinPDFDunCatchumnePourUneAnne
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+      tags:
+        - Rapports
+    parameters:
+      -
+        in: path
+        name: catechumen_id
+        description: 'The ID of the catechumen.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: year_id
+        description: 'The ID of the year.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: catechumen
+        description: 'Identifiant du catéchumène.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: year
+        description: "Identifiant de l'année."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/reports/enrollments.xlsx:
+    get:
+      summary: 'Export Excel des inscriptions'
+      operationId: exportExcelDesInscriptions
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+        -
+          in: query
+          name: level_id
+          description: 'Filtrer par niveau.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par niveau.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+      responses:
+        200:
+          description: ''
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+      tags:
+        - Rapports
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+  /api/reports/enrollments.pdf:
+    get:
+      summary: 'Export PDF des inscriptions'
+      operationId: exportPDFDesInscriptions
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+        -
+          in: query
+          name: level_id
+          description: 'Filtrer par niveau.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par niveau.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+      responses:
+        200:
+          description: ''
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+      tags:
+        - Rapports
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+  /api/reports/attendances.xlsx:
+    get:
+      summary: 'Export Excel des présences'
+      operationId: exportExcelDesPrsences
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+        -
+          in: query
+          name: level_id
+          description: 'Filtrer par niveau.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par niveau.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+      responses:
+        200:
+          description: ''
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+      tags:
+        - Rapports
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+  /api/reports/attendances.pdf:
+    get:
+      summary: 'Export PDF des présences'
+      operationId: exportPDFDesPrsences
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+        -
+          in: query
+          name: level_id
+          description: 'Filtrer par niveau.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par niveau.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+      responses:
+        200:
+          description: ''
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+      tags:
+        - Rapports
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+  /api/reports/results.xlsx:
+    get:
+      summary: 'Export Excel des résultats'
+      operationId: exportExcelDesRsultats
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+        -
+          in: query
+          name: level_id
+          description: 'Filtrer par niveau.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par niveau.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+      responses:
+        200:
+          description: ''
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+      tags:
+        - Rapports
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+  /api/reports/results.pdf:
+    get:
+      summary: 'Export PDF des résultats'
+      operationId: exportPDFDesRsultats
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+        -
+          in: query
+          name: level_id
+          description: 'Filtrer par niveau.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par niveau.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+      responses:
+        200:
+          description: ''
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+      tags:
+        - Rapports
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+  /api/reports/dashboards.xlsx:
+    get:
+      summary: 'Export Excel du tableau de bord'
+      operationId: exportExcelDuTableauDeBord
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+        -
+          in: query
+          name: level_id
+          description: 'Filtrer par niveau.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par niveau.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+      responses:
+        200:
+          description: ''
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+      tags:
+        - Rapports
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+  /api/reports/dashboards.pdf:
+    get:
+      summary: 'Export PDF du tableau de bord'
+      operationId: exportPDFDuTableauDeBord
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Filtrer par année.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par année.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+        -
+          in: query
+          name: level_id
+          description: 'Filtrer par niveau.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par niveau.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+      responses:
+        200:
+          description: ''
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+      tags:
+        - Rapports
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+  /api/dashboards/me:
+    get:
+      summary: 'Tableau de bord du rôle connecté'
+      operationId: tableauDeBordDuRleConnect
+      description: ''
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Année de catéchèse.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Année de catéchèse.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+        -
+          in: query
+          name: level_id
+          description: 'Filtrer par niveau.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par niveau.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - 'Tableaux de bord'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+  /api/dashboards/cure:
+    get:
+      summary: 'Tableau de bord du curé'
+      operationId: tableauDeBordDuCur
+      description: 'Présences par site et par classe, assiduité, répartition des résultats, saisies manquantes et avancement de la clôture.'
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Année de catéchèse.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Année de catéchèse.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+        -
+          in: query
+          name: level_id
+          description: 'Filtrer par niveau.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par niveau.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - 'Tableaux de bord'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+  /api/dashboards/responsable-local:
+    get:
+      summary: 'Tableau de bord du responsable local'
+      operationId: tableauDeBordDuResponsableLocal
+      description: 'Mêmes indicateurs que le curé, strictement limités au site ou à la station du responsable.'
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Année de catéchèse.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Année de catéchèse.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+        -
+          in: query
+          name: level_id
+          description: 'Filtrer par niveau.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par niveau.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - 'Tableaux de bord'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+  /api/dashboards/catechiste:
+    get:
+      summary: 'Tableau de bord du catéchiste'
+      operationId: tableauDeBordDuCatchiste
+      description: "Classes affectées, séances à saisir, évaluations à noter et alertes d'absentéisme."
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Année de catéchèse.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Année de catéchèse.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - 'Tableaux de bord'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+  /api/dashboards/directeur:
+    get:
+      summary: 'Tableau de bord du directeur paroissial'
+      operationId: tableauDeBordDuDirecteurParoissial
+      description: 'Calendrier des évaluations, avancement de la saisie des notes et état des délibérations.'
+      parameters:
+        -
+          in: query
+          name: catechesis_year_id
+          description: 'Année de catéchèse.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Année de catéchèse.'
+            example: 1
+        -
+          in: query
+          name: site_id
+          description: 'Filtrer par site.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par site.'
+            example: 1
+        -
+          in: query
+          name: level_id
+          description: 'Filtrer par niveau.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par niveau.'
+            example: 1
+        -
+          in: query
+          name: catechesis_class_id
+          description: 'Filtrer par classe.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filtrer par classe.'
+            example: 1
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - 'Tableaux de bord'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catechesis_year_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                site_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                level_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                catechesis_class_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
   /api/audit-logs:
     get:
       summary: "Lister le journal d'audit"
