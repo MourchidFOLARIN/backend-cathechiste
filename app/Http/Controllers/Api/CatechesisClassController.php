@@ -9,6 +9,7 @@ use App\Http\Resources\CatechesisClassResource;
 use App\Models\CatechesisClass;
 use App\Services\AccessScope;
 use App\Services\AuditLogger;
+use App\Services\PromotionService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -70,11 +71,13 @@ class CatechesisClassController extends Controller
      *   }
      * }
      */
-    public function store(StoreCatechesisClassRequest $request, AuditLogger $auditLogger): JsonResponse
+    public function store(StoreCatechesisClassRequest $request, AuditLogger $auditLogger, PromotionService $promotionService): JsonResponse
     {
         $class = CatechesisClass::query()->create($request->validated());
 
         $auditLogger->log('class.created', $request->user(), $class);
+
+        $promotionService->applyPendingForClass($request->user(), $class);
 
         return (new CatechesisClassResource($class->load(['year', 'site', 'level'])))
             ->response()

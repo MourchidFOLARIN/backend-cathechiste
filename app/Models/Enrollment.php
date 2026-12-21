@@ -3,12 +3,15 @@
 namespace App\Models;
 
 use App\Enums\EnrollmentStatus;
+use App\Enums\EvaluationAbsenceRule;
+use App\Enums\ExcusedAbsenceRule;
 use Database\Factories\EnrollmentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable([
     'catechumen_id',
@@ -20,6 +23,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'frozen_session_weight',
     'frozen_mass_weight',
     'frozen_default_coefficient',
+    'frozen_excused_absence_rule',
+    'frozen_evaluation_absence_rule',
+    'snapshot_class_name',
+    'snapshot_site_name',
+    'snapshot_level_name',
+    'snapshot_level_number',
+    'snapshot_catechist_name',
+    'snapshot_year_name',
     'enrolled_at',
     'ended_at',
     'transferred_from_enrollment_id',
@@ -42,6 +53,9 @@ class Enrollment extends Model
             'frozen_session_weight' => 'decimal:2',
             'frozen_mass_weight' => 'decimal:2',
             'frozen_default_coefficient' => 'decimal:2',
+            'frozen_excused_absence_rule' => ExcusedAbsenceRule::class,
+            'frozen_evaluation_absence_rule' => EvaluationAbsenceRule::class,
+            'snapshot_level_number' => 'integer',
             'enrolled_at' => 'datetime',
             'ended_at' => 'datetime',
         ];
@@ -75,5 +89,20 @@ class Enrollment extends Model
     public function grades(): HasMany
     {
         return $this->hasMany(Grade::class);
+    }
+
+    public function result(): HasOne
+    {
+        return $this->hasOne(EnrollmentResult::class);
+    }
+
+    public function deliberation(): HasOne
+    {
+        return $this->hasOne(Deliberation::class);
+    }
+
+    public function attestation(): HasOne
+    {
+        return $this->hasOne(Attestation::class);
     }
 }

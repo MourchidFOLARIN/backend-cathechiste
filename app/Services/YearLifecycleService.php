@@ -13,7 +13,10 @@ use Illuminate\Validation\ValidationException;
 
 class YearLifecycleService
 {
-    public function __construct(private AuditLogger $auditLogger) {}
+    public function __construct(
+        private AuditLogger $auditLogger,
+        private PromotionService $promotionService,
+    ) {}
 
     /**
      * @param  array<string, mixed>  $attributes
@@ -28,6 +31,9 @@ class YearLifecycleService
             ]);
 
             $this->syncSettings($year, $settings ?? $this->proposedSettings($year));
+            $this->syncCalculationRules($year, $attributes);
+
+            $this->promotionService->applyPendingForYear($actor, $year);
 
             $this->auditLogger->log('year.created', $actor, $year, $reason);
 
@@ -81,6 +87,9 @@ class YearLifecycleService
             ])->save();
 
             $this->freezeEnrollmentSettings($year);
+            $this->promotionService->applyPendingForYear($actor, $year);
+            $this->promotionService->activateProvisionalForYear($actor, $year);
+            $this->freezeEnrollmentSettings($year);
 
             $this->auditLogger->log('year.launched', $actor, $year, $reason);
 
@@ -113,6 +122,34 @@ class YearLifecycleService
                 'default_coefficient' => $previousSetting?->default_coefficient ?? 1,
             ];
         })->all();
+    }
+
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
+    public function updateCalculationRules(User $actor, CatechesisYear $year, array $attributes, ?string $reason = null): CatechesisYear
+    {
+        if ($year->settingsAreFrozen()) {
+            throw ValidationException::withMessages([
+                'settings' => ['Les règles de calcul sont figées pour cette année (RG-02).'],
+            ]);
+        }
+
+        $this->syncCalculationRules($year, $attributes);
+        $this->auditLogger->log('year.calculation_rules_updated', $actor, $year, $reason);
+
+        return $year->fresh('levelSettings.level');
+    }
+
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
+    private function syncCalculationRules(CatechesisYear $year, array $attributes): void
+    {
+        $year->forceFill([
+            'excused_absence_rule' => $attributes['excused_absence_rule'] ?? $year->excused_absence_rule ?? config('catechesis.defaults.excused_absence_rule'),
+            'evaluation_absence_rule' => $attributes['evaluation_absence_rule'] ?? $year->evaluation_absence_rule ?? config('catechesis.defaults.evaluation_absence_rule'),
+        ])->save();
     }
 
     /**
@@ -157,6 +194,8 @@ class YearLifecycleService
                     'frozen_session_weight' => $setting->session_weight,
                     'frozen_mass_weight' => $setting->mass_weight,
                     'frozen_default_coefficient' => $setting->default_coefficient,
+                    'frozen_excused_absence_rule' => $year->excused_absence_rule?->value ?? config('catechesis.defaults.excused_absence_rule'),
+                    'frozen_evaluation_absence_rule' => $year->evaluation_absence_rule?->value ?? config('catechesis.defaults.evaluation_absence_rule'),
                 ])->save();
             });
     }

@@ -10,8 +10,8 @@
     ],
     "info": {
         "name": "API de gestion de la cat\u00e9ch\u00e8se",
-        "_postman_id": "56c6b102-04e8-4f17-8061-ec4b1dd08dd5",
-        "description": "API REST pour la gestion paroissiale de la cat\u00e9ch\u00e8se : authentification, comptes, sites, niveaux, ann\u00e9es, classes, affectations, cat\u00e9chum\u00e8nes, inscriptions, s\u00e9ances, messes, pr\u00e9sences, \u00e9valuations, notes, notifications et synchronisation hors-ligne.",
+        "_postman_id": "09d737a6-8381-4c36-90ae-024a63ff8fba",
+        "description": "API REST pour la gestion paroissiale de la cat\u00e9ch\u00e8se : authentification, comptes, sites, niveaux, ann\u00e9es, classes, affectations, cat\u00e9chum\u00e8nes, inscriptions, s\u00e9ances, messes, pr\u00e9sences, \u00e9valuations, notes, notifications, synchronisation hors-ligne, r\u00e9sultats, d\u00e9lib\u00e9rations, cl\u00f4ture et attestations.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json",
         "version": "1.0.0"
     },
@@ -255,7 +255,7 @@
                                 {
                                     "id": "user_id",
                                     "key": "user_id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the user."
                                 },
                                 {
@@ -301,7 +301,7 @@
                                 {
                                     "id": "user_id",
                                     "key": "user_id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the user."
                                 },
                                 {
@@ -350,7 +350,7 @@
                                 {
                                     "id": "user_id",
                                     "key": "user_id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the user."
                                 },
                                 {
@@ -415,7 +415,7 @@
                                 {
                                     "id": "user_id",
                                     "key": "user_id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the user."
                                 },
                                 {
@@ -464,7 +464,7 @@
                                 {
                                     "id": "user_id",
                                     "key": "user_id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the user."
                                 },
                                 {
@@ -513,7 +513,7 @@
                                 {
                                     "id": "user_id",
                                     "key": "user_id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the user."
                                 },
                                 {
@@ -635,7 +635,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the site."
                                 },
                                 {
@@ -681,7 +681,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the site."
                                 },
                                 {
@@ -730,7 +730,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the site."
                                 },
                                 {
@@ -849,7 +849,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the level."
                                 },
                                 {
@@ -895,7 +895,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the level."
                                 },
                                 {
@@ -944,7 +944,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the level."
                                 },
                                 {
@@ -1015,7 +1015,7 @@
                                 {
                                     "id": "year_id",
                                     "key": "year_id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -1061,7 +1061,7 @@
                                 {
                                     "id": "year_id",
                                     "key": "year_id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -1110,7 +1110,7 @@
                                 {
                                     "id": "year_id",
                                     "key": "year_id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -1201,7 +1201,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"name\":\"2026-2027\",\"starts_on\":\"2026-09-01\",\"ends_on\":\"2027-07-31\",\"reason\":\"Pr\u00e9paration de la nouvelle ann\u00e9e.\",\"settings\":[{\"level_id\":1,\"min_average\":10,\"min_attendance_rate\":70,\"session_weight\":60,\"mass_weight\":40,\"default_coefficient\":1}]}"
+                            "raw": "{\"name\":\"2026-2027\",\"starts_on\":\"2026-09-01\",\"ends_on\":\"2027-07-31\",\"excused_absence_rule\":\"excluded\",\"evaluation_absence_rule\":\"excluded\",\"reason\":\"Pr\u00e9paration de la nouvelle ann\u00e9e.\",\"settings\":[{\"level_id\":1,\"min_average\":10,\"min_attendance_rate\":70,\"session_weight\":60,\"mass_weight\":40,\"default_coefficient\":1}]}"
                         },
                         "description": "Cr\u00e9e une ann\u00e9e en statut pr\u00e9par\u00e9e. Un motif est obligatoire pour le compte partag\u00e9 du Directeur."
                     },
@@ -1226,7 +1226,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -1272,7 +1272,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -1321,7 +1321,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 16,
+                                    "value": 1,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -2663,7 +2663,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"held_on\":\"2026-10-04\",\"theme\":\"Les sacrements\",\"status\":\"held\",\"client_updated_at\":\"2026-12-21T11:18:26\",\"reason\":\"Report de la s\u00e9ance.\"}"
+                            "raw": "{\"held_on\":\"2026-10-04\",\"theme\":\"Les sacrements\",\"status\":\"held\",\"client_updated_at\":\"2026-12-21T11:37:54\",\"reason\":\"Report de la s\u00e9ance.\"}"
                         },
                         "description": ""
                     },
@@ -2821,7 +2821,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"site_id\":1,\"catechesis_year_id\":1,\"held_on\":\"2026-10-05\",\"label\":\"Messe du dimanche\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:18:26\",\"reason\":\"b\"}"
+                            "raw": "{\"site_id\":1,\"catechesis_year_id\":1,\"held_on\":\"2026-10-05\",\"label\":\"Messe du dimanche\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:37:54\",\"reason\":\"b\"}"
                         },
                         "description": ""
                     },
@@ -2929,7 +2929,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"held_on\":\"2026-10-05\",\"label\":\"Solennit\u00e9 de la Toussaint\",\"client_updated_at\":\"2026-12-21T11:18:26\",\"reason\":\"Correction du libell\u00e9.\"}"
+                            "raw": "{\"held_on\":\"2026-10-05\",\"label\":\"Solennit\u00e9 de la Toussaint\",\"client_updated_at\":\"2026-12-21T11:37:54\",\"reason\":\"Correction du libell\u00e9.\"}"
                         },
                         "description": ""
                     },
@@ -3151,7 +3151,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"catechesis_session_id\":1,\"mass_id\":1,\"records\":[{\"enrollment_id\":1,\"status\":\"present\",\"justification_reason\":\"b\",\"client_uuid\":\"a4855dc5-0acb-33c3-b921-f4291f719ca0\",\"client_updated_at\":\"2026-12-21T11:18:26\",\"reason\":\"z\"}]}"
+                            "raw": "{\"catechesis_session_id\":1,\"mass_id\":1,\"records\":[{\"enrollment_id\":1,\"status\":\"present\",\"justification_reason\":\"b\",\"client_uuid\":\"a4855dc5-0acb-33c3-b921-f4291f719ca0\",\"client_updated_at\":\"2026-12-21T11:37:54\",\"reason\":\"z\"}]}"
                         },
                         "description": ""
                     },
@@ -3256,7 +3256,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"enrollment_id\":1,\"catechesis_session_id\":1,\"mass_id\":1,\"status\":\"present\",\"justification_reason\":\"Maladie\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:18:26\",\"reason\":\"Erreur de saisie\"}"
+                            "raw": "{\"enrollment_id\":1,\"catechesis_session_id\":1,\"mass_id\":1,\"status\":\"present\",\"justification_reason\":\"Maladie\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:37:54\",\"reason\":\"Erreur de saisie\"}"
                         },
                         "description": ""
                     },
@@ -3364,7 +3364,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"status\":\"excused\",\"justification_reason\":\"Certificat m\u00e9dical\",\"reason\":\"Erreur de saisie initiale\",\"client_updated_at\":\"2026-12-21T11:18:26\"}"
+                            "raw": "{\"status\":\"excused\",\"justification_reason\":\"Certificat m\u00e9dical\",\"reason\":\"Erreur de saisie initiale\",\"client_updated_at\":\"2026-12-21T11:37:54\"}"
                         },
                         "description": "Le motif est obligatoire (RG-04). Aucune modification n'est possible sur une ann\u00e9e cl\u00f4tur\u00e9e (RG-03)."
                     },
@@ -3755,7 +3755,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"evaluation_id\":1,\"enrollment_id\":1,\"status\":\"graded\",\"score\":14.5,\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:18:26\",\"reason\":\"Erreur de saisie\"}"
+                            "raw": "{\"evaluation_id\":1,\"enrollment_id\":1,\"status\":\"graded\",\"score\":14.5,\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:37:54\",\"reason\":\"Erreur de saisie\"}"
                         },
                         "description": ""
                     },
@@ -3863,7 +3863,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"status\":\"graded\",\"score\":15,\"reason\":\"Erreur de saisie\",\"client_updated_at\":\"2026-12-21T11:18:26\"}"
+                            "raw": "{\"status\":\"graded\",\"score\":15,\"reason\":\"Erreur de saisie\",\"client_updated_at\":\"2026-12-21T11:37:54\"}"
                         },
                         "description": "Le motif est obligatoire (RG-04)."
                     },
@@ -4358,6 +4358,1036 @@
                                 }
                             ],
                             "raw": "{{baseUrl}}\/api\/sync\/conflicts?resource_type=attendance"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "R\u00e9sultats",
+            "description": "\nCalcul de la moyenne pond\u00e9r\u00e9e, du taux d'assiduit\u00e9 et de la d\u00e9cision automatique selon les seuils fig\u00e9s de l'ann\u00e9e.",
+            "item": [
+                {
+                    "name": "Lister les r\u00e9sultats",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/results",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "level_id",
+                                    "value": "1",
+                                    "description": "Filtrer par niveau.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "enrollment_id",
+                                    "value": "1",
+                                    "description": "Filtrer par inscription.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "simulation",
+                                    "value": "",
+                                    "description": "Forcer un recalcul de simulation.",
+                                    "disabled": true
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/results?catechesis_year_id=1&catechesis_class_id=1&site_id=1&level_id=1&enrollment_id=1&simulation="
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Consultation par ann\u00e9e, classe, site, niveau ou inscription. Pendant l'ann\u00e9e, le calcul est une simulation ; le r\u00e9sultat officiel est celui produit \u00e0 l'ouverture de la d\u00e9lib\u00e9ration."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\": [{\"enrollment_id\": 1, \"weighted_average\": 14.67, \"attendance_rate\": 77.5, \"decision_automatique\": \"admis\", \"is_official\": false}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Recalculer les r\u00e9sultats",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/results\/recalculate",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/results\/recalculate"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":1,\"catechesis_class_id\":1,\"site_id\":16,\"level_id\":16,\"enrollment_id\":1,\"official\":false,\"reason\":\"Simulation avant d\u00e9lib\u00e9ration.\"}"
+                        },
+                        "description": "Recalcule la moyenne, le taux de pr\u00e9sence et la d\u00e9cision automatique. Impossible apr\u00e8s cl\u00f4ture (RG-03)."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\": [{\"enrollment_id\": 1, \"weighted_average\": 12.5, \"attendance_rate\": 80, \"decision_automatique\": \"admis\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher le r\u00e9sultat d'une inscription",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/results\/:enrollment_id",
+                            "query": [
+                                {
+                                    "key": "simulation",
+                                    "value": "1",
+                                    "description": "Forcer un recalcul de simulation.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/results\/:enrollment_id?simulation=1",
+                            "variable": [
+                                {
+                                    "id": "enrollment_id",
+                                    "key": "enrollment_id",
+                                    "value": 16,
+                                    "description": "The ID of the enrollment."
+                                },
+                                {
+                                    "id": "enrollment",
+                                    "key": "enrollment",
+                                    "value": 1,
+                                    "description": "Identifiant de l'inscription."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "D\u00e9lib\u00e9rations",
+            "description": "\nOuverture de la d\u00e9lib\u00e9ration, d\u00e9cisions du comit\u00e9, recalage du cur\u00e9 et validation hi\u00e9rarchique.",
+            "item": [
+                {
+                    "name": "Lister les d\u00e9lib\u00e9rations",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/deliberations",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "level_id",
+                                    "value": "1",
+                                    "description": "Filtrer par niveau.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/deliberations?catechesis_year_id=1&catechesis_class_id=1&site_id=1&level_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Vue par niveau, station ou paroisse : moyenne, taux de pr\u00e9sence, d\u00e9cision automatique, d\u00e9cision du comit\u00e9 et d\u00e9cision finale."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Ouvrir la d\u00e9lib\u00e9ration",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/deliberations\/open",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/deliberations\/open"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":1,\"catechesis_class_id\":1,\"level_id\":1,\"reason\":\"Ouverture de la d\u00e9lib\u00e9ration annuelle.\"}"
+                        },
+                        "description": "Le Directeur ouvre la d\u00e9lib\u00e9ration d'une classe, d'un niveau ou de l'ann\u00e9e. Les r\u00e9sultats officiels sont alors calcul\u00e9s."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Valider une classe",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/deliberations\/validate-class",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/deliberations\/validate-class"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_class_id\":1,\"reason\":\"Validation de la classe apr\u00e8s d\u00e9lib\u00e9ration.\"}"
+                        },
+                        "description": "Premi\u00e8re \u00e9tape de validation hi\u00e9rarchique par le cur\u00e9. La d\u00e9cision finale devient celle du cur\u00e9 s'il a recal\u00e9, sinon celle du comit\u00e9 (RG-05)."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Valider un site",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/deliberations\/validate-site",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/deliberations\/validate-site"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":1,\"site_id\":1,\"reason\":\"Validation de la station.\"}"
+                        },
+                        "description": "Deuxi\u00e8me \u00e9tape : toutes les classes du site doivent d\u00e9j\u00e0 \u00eatre valid\u00e9es."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Valider la paroisse",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/deliberations\/validate-parish",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/deliberations\/validate-parish"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":1,\"reason\":\"Validation de toute la paroisse.\"}"
+                        },
+                        "description": "Derni\u00e8re \u00e9tape de validation hi\u00e9rarchique, apr\u00e8s tous les sites."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Saisir la d\u00e9cision du comit\u00e9",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/deliberations\/:enrollment_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/deliberations\/:enrollment_id",
+                            "variable": [
+                                {
+                                    "id": "enrollment_id",
+                                    "key": "enrollment_id",
+                                    "value": 16,
+                                    "description": "The ID of the enrollment."
+                                },
+                                {
+                                    "id": "enrollment",
+                                    "key": "enrollment",
+                                    "value": 1,
+                                    "description": "Identifiant de l'inscription."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"decision\":\"admis\",\"committee_meeting_on\":\"2027-06-15\",\"reason\":\"Progression constat\u00e9e en comit\u00e9.\"}"
+                        },
+                        "description": "Le comit\u00e9 confirme ou modifie la d\u00e9cision automatique. Le motif est obligatoire en cas de modification. La date de r\u00e9union est obligatoire."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Recaler la d\u00e9cision par le cur\u00e9",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/deliberations\/:enrollment_id\/cure",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/deliberations\/:enrollment_id\/cure",
+                            "variable": [
+                                {
+                                    "id": "enrollment_id",
+                                    "key": "enrollment_id",
+                                    "value": 16,
+                                    "description": "The ID of the enrollment."
+                                },
+                                {
+                                    "id": "enrollment",
+                                    "key": "enrollment",
+                                    "value": 1,
+                                    "description": "Identifiant de l'inscription."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"decision\":\"refuse\",\"reason\":\"Absences r\u00e9p\u00e9t\u00e9es non prises en compte.\"}"
+                        },
+                        "description": "Le cur\u00e9 peut changer Admis en Refus\u00e9 ou Refus\u00e9 en Admis. Le motif est obligatoire (F-DELIB-3, RG-04)."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Cl\u00f4ture",
+            "description": "\nContr\u00f4le de compl\u00e9tude et cl\u00f4ture d\u00e9finitive de l'ann\u00e9e par le cur\u00e9.",
+            "item": [
+                {
+                    "name": "Contr\u00f4ler la compl\u00e9tude",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/closure\/:year_id\/check",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/closure\/:year_id\/check",
+                            "variable": [
+                                {
+                                    "id": "year_id",
+                                    "key": "year_id",
+                                    "value": 1,
+                                    "description": "The ID of the year."
+                                },
+                                {
+                                    "id": "year",
+                                    "key": "year",
+                                    "value": 1,
+                                    "description": "Identifiant de l'ann\u00e9e."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Retourne la liste structur\u00e9e des anomalies avec un lien de correction. La cl\u00f4ture reste bloqu\u00e9e tant que la liste n'est pas vide."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"complete\": false, \"anomalies\": [{\"type\": \"missing_grade\", \"message\": \"Une \u00e9valuation planifi\u00e9e n'a pas toutes ses notes.\", \"evaluation_id\": 1, \"enrollment_id\": 1, \"correction\": {\"method\": \"POST\", \"path\": \"\/api\/grades\"}}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cl\u00f4turer l'ann\u00e9e",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/closure\/:year_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/closure\/:year_id",
+                            "variable": [
+                                {
+                                    "id": "year_id",
+                                    "key": "year_id",
+                                    "value": 1,
+                                    "description": "The ID of the year."
+                                },
+                                {
+                                    "id": "year",
+                                    "key": "year",
+                                    "value": 1,
+                                    "description": "Identifiant de l'ann\u00e9e."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"reason\":\"Cl\u00f4ture annuelle apr\u00e8s validation paroissiale.\"}"
+                        },
+                        "description": "Verrouille l'ann\u00e9e, fige les snapshots, promeut les admis des niveaux 1 \u00e0 4, maintient les refus\u00e9s, archive et d\u00e9livre l'attestation des admis de niveau 5."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\": \"La cl\u00f4ture est bloqu\u00e9e tant que des anomalies subsistent.\", \"complete\": false, \"anomalies\": []}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Contr\u00f4ler la compl\u00e9tude",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/years\/:year_id\/closure\/check",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/years\/:year_id\/closure\/check",
+                            "variable": [
+                                {
+                                    "id": "year_id",
+                                    "key": "year_id",
+                                    "value": 1,
+                                    "description": "The ID of the year."
+                                },
+                                {
+                                    "id": "year",
+                                    "key": "year",
+                                    "value": 1,
+                                    "description": "Identifiant de l'ann\u00e9e."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Retourne la liste structur\u00e9e des anomalies avec un lien de correction. La cl\u00f4ture reste bloqu\u00e9e tant que la liste n'est pas vide."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"complete\": false, \"anomalies\": [{\"type\": \"missing_grade\", \"message\": \"Une \u00e9valuation planifi\u00e9e n'a pas toutes ses notes.\", \"evaluation_id\": 1, \"enrollment_id\": 1, \"correction\": {\"method\": \"POST\", \"path\": \"\/api\/grades\"}}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cl\u00f4turer l'ann\u00e9e",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/years\/:year_id\/closure",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/years\/:year_id\/closure",
+                            "variable": [
+                                {
+                                    "id": "year_id",
+                                    "key": "year_id",
+                                    "value": 1,
+                                    "description": "The ID of the year."
+                                },
+                                {
+                                    "id": "year",
+                                    "key": "year",
+                                    "value": 1,
+                                    "description": "Identifiant de l'ann\u00e9e."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"reason\":\"Cl\u00f4ture annuelle apr\u00e8s validation paroissiale.\"}"
+                        },
+                        "description": "Verrouille l'ann\u00e9e, fige les snapshots, promeut les admis des niveaux 1 \u00e0 4, maintient les refus\u00e9s, archive et d\u00e9livre l'attestation des admis de niveau 5."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\": \"La cl\u00f4ture est bloqu\u00e9e tant que des anomalies subsistent.\", \"complete\": false, \"anomalies\": []}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Attestations",
+            "description": "\nAttestations PDF de niveau 5, conserv\u00e9es et re-t\u00e9l\u00e9chargeables apr\u00e8s cl\u00f4ture (F-CONS-4).",
+            "item": [
+                {
+                    "name": "Lister les attestations",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/attestations",
+                            "query": [
+                                {
+                                    "key": "catechumen_id",
+                                    "value": "1",
+                                    "description": "Filtrer par cat\u00e9chum\u00e8ne.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/attestations?catechumen_id=1&catechesis_year_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "T\u00e9l\u00e9charger le PDF",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/attestations\/:attestation_id\/download",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/attestations\/:attestation_id\/download",
+                            "variable": [
+                                {
+                                    "id": "attestation_id",
+                                    "key": "attestation_id",
+                                    "value": 16,
+                                    "description": "The ID of the attestation."
+                                },
+                                {
+                                    "id": "attestation",
+                                    "key": "attestation",
+                                    "value": 1,
+                                    "description": "Identifiant de l'attestation."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Restitue l'attestation au format PDF. Le fichier est r\u00e9g\u00e9n\u00e9r\u00e9 \u00e0 partir du snapshot fig\u00e9 s'il n'est plus disponible."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "<<binary>>",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Afficher une attestation",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/attestations\/:attestation_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/attestations\/:attestation_id",
+                            "variable": [
+                                {
+                                    "id": "attestation_id",
+                                    "key": "attestation_id",
+                                    "value": 16,
+                                    "description": "The ID of the attestation."
+                                },
+                                {
+                                    "id": "attestation",
+                                    "key": "attestation",
+                                    "value": 1,
+                                    "description": "Identifiant de l'attestation."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Attestation d'un cat\u00e9chum\u00e8ne",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/catechumens\/:catechumen_id\/attestation",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/catechumens\/:catechumen_id\/attestation",
+                            "variable": [
+                                {
+                                    "id": "catechumen_id",
+                                    "key": "catechumen_id",
+                                    "value": 16,
+                                    "description": "The ID of the catechumen."
+                                },
+                                {
+                                    "id": "catechumen",
+                                    "key": "catechumen",
+                                    "value": 1,
+                                    "description": "Identifiant du cat\u00e9chum\u00e8ne."
+                                }
+                            ]
                         },
                         "method": "GET",
                         "header": [
