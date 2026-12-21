@@ -20,6 +20,7 @@ class YearClosureService
         private ResultService $resultService,
         private PromotionService $promotionService,
         private AttestationService $attestationService,
+        private ReportCardService $reportCardService,
         private AuditLogger $auditLogger,
     ) {}
 
@@ -67,6 +68,7 @@ class YearClosureService
             $this->resultService->persistOfficialForYear($locked);
             $this->snapshotEnrollments($locked);
             $this->archiveAndAttest($locked);
+            $this->reportCardService->persistSnapshotsForYear($locked->id);
             $this->completeEnrollments($locked);
 
             $locked->forceFill([

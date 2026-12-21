@@ -9,7 +9,9 @@ use App\Http\Controllers\Api\CatechesisClassController;
 use App\Http\Controllers\Api\CatechesisSessionController;
 use App\Http\Controllers\Api\CatechesisYearController;
 use App\Http\Controllers\Api\CatechumenController;
+use App\Http\Controllers\Api\CatechumenHistoryController;
 use App\Http\Controllers\Api\ClosureController;
+use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\DeliberationController;
 use App\Http\Controllers\Api\EnrollmentController;
 use App\Http\Controllers\Api\EvaluationController;
@@ -18,6 +20,7 @@ use App\Http\Controllers\Api\LevelController;
 use App\Http\Controllers\Api\MassController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\PushSubscriptionController;
+use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\ResultController;
 use App\Http\Controllers\Api\SiteController;
 use App\Http\Controllers\Api\SyncController;
@@ -111,6 +114,26 @@ Route::middleware(['auth:sanctum', 'active', 'password.changed'])->group(functio
     Route::get('/attestations/{attestation}/download', [AttestationController::class, 'download']);
     Route::get('/attestations/{attestation}', [AttestationController::class, 'show']);
     Route::get('/catechumens/{catechumen}/attestation', [AttestationController::class, 'forCatechumen']);
+    Route::get('/catechumens/{catechumen}/history', [CatechumenHistoryController::class, 'show']);
+
+    Route::get('/reports/enrollments/{enrollment}/bulletin', [ReportController::class, 'bulletin']);
+    Route::get('/reports/enrollments/{enrollment}/bulletin.pdf', [ReportController::class, 'bulletinPdf']);
+    Route::get('/reports/catechumens/{catechumen}/years/{year}/bulletin', [ReportController::class, 'catechumenYearBulletin']);
+    Route::get('/reports/catechumens/{catechumen}/years/{year}/bulletin.pdf', [ReportController::class, 'catechumenYearBulletinPdf']);
+    Route::get('/reports/enrollments.xlsx', [ReportController::class, 'enrollmentsXlsx']);
+    Route::get('/reports/enrollments.pdf', [ReportController::class, 'enrollmentsPdf']);
+    Route::get('/reports/attendances.xlsx', [ReportController::class, 'attendancesXlsx']);
+    Route::get('/reports/attendances.pdf', [ReportController::class, 'attendancesPdf']);
+    Route::get('/reports/results.xlsx', [ReportController::class, 'resultsXlsx']);
+    Route::get('/reports/results.pdf', [ReportController::class, 'resultsPdf']);
+    Route::get('/reports/dashboards.xlsx', [ReportController::class, 'dashboardXlsx']);
+    Route::get('/reports/dashboards.pdf', [ReportController::class, 'dashboardPdf']);
+
+    Route::get('/dashboards/me', [DashboardController::class, 'me']);
+    Route::get('/dashboards/cure', [DashboardController::class, 'cure']);
+    Route::get('/dashboards/responsable-local', [DashboardController::class, 'responsableLocal']);
+    Route::get('/dashboards/catechiste', [DashboardController::class, 'catechiste']);
+    Route::get('/dashboards/directeur', [DashboardController::class, 'directeur']);
 
     Route::get('/audit-logs', [AuditLogController::class, 'index']);
 });
