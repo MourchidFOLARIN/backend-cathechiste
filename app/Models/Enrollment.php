@@ -31,6 +31,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
     'snapshot_level_number',
     'snapshot_catechist_name',
     'snapshot_year_name',
+    'bulletin_snapshot',
     'enrolled_at',
     'ended_at',
     'transferred_from_enrollment_id',
@@ -56,6 +57,7 @@ class Enrollment extends Model
             'frozen_excused_absence_rule' => ExcusedAbsenceRule::class,
             'frozen_evaluation_absence_rule' => EvaluationAbsenceRule::class,
             'snapshot_level_number' => 'integer',
+            'bulletin_snapshot' => 'array',
             'enrolled_at' => 'datetime',
             'ended_at' => 'datetime',
         ];

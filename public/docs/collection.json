@@ -10,8 +10,8 @@
     ],
     "info": {
         "name": "API de gestion de la cat\u00e9ch\u00e8se",
-        "_postman_id": "09d737a6-8381-4c36-90ae-024a63ff8fba",
-        "description": "API REST pour la gestion paroissiale de la cat\u00e9ch\u00e8se : authentification, comptes, sites, niveaux, ann\u00e9es, classes, affectations, cat\u00e9chum\u00e8nes, inscriptions, s\u00e9ances, messes, pr\u00e9sences, \u00e9valuations, notes, notifications, synchronisation hors-ligne, r\u00e9sultats, d\u00e9lib\u00e9rations, cl\u00f4ture et attestations.",
+        "_postman_id": "c37c28aa-185d-4edf-b38a-3f1aa5456132",
+        "description": "API REST pour la gestion paroissiale de la cat\u00e9ch\u00e8se : authentification, comptes, sites, niveaux, ann\u00e9es, classes, affectations, cat\u00e9chum\u00e8nes, inscriptions, s\u00e9ances, messes, pr\u00e9sences, \u00e9valuations, notes, notifications, synchronisation hors-ligne, r\u00e9sultats, d\u00e9lib\u00e9rations, cl\u00f4ture, attestations, bulletins, historiques, tableaux de bord et exports.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json",
         "version": "1.0.0"
     },
@@ -255,7 +255,7 @@
                                 {
                                     "id": "user_id",
                                     "key": "user_id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the user."
                                 },
                                 {
@@ -301,7 +301,7 @@
                                 {
                                     "id": "user_id",
                                     "key": "user_id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the user."
                                 },
                                 {
@@ -350,7 +350,7 @@
                                 {
                                     "id": "user_id",
                                     "key": "user_id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the user."
                                 },
                                 {
@@ -415,7 +415,7 @@
                                 {
                                     "id": "user_id",
                                     "key": "user_id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the user."
                                 },
                                 {
@@ -464,7 +464,7 @@
                                 {
                                     "id": "user_id",
                                     "key": "user_id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the user."
                                 },
                                 {
@@ -513,7 +513,7 @@
                                 {
                                     "id": "user_id",
                                     "key": "user_id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the user."
                                 },
                                 {
@@ -635,7 +635,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the site."
                                 },
                                 {
@@ -681,7 +681,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the site."
                                 },
                                 {
@@ -730,7 +730,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the site."
                                 },
                                 {
@@ -849,7 +849,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the level."
                                 },
                                 {
@@ -895,7 +895,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the level."
                                 },
                                 {
@@ -944,7 +944,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the level."
                                 },
                                 {
@@ -1015,7 +1015,7 @@
                                 {
                                     "id": "year_id",
                                     "key": "year_id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -1061,7 +1061,7 @@
                                 {
                                     "id": "year_id",
                                     "key": "year_id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -1110,7 +1110,7 @@
                                 {
                                     "id": "year_id",
                                     "key": "year_id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -1201,7 +1201,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"name\":\"2026-2027\",\"starts_on\":\"2026-09-01\",\"ends_on\":\"2027-07-31\",\"excused_absence_rule\":\"excluded\",\"evaluation_absence_rule\":\"excluded\",\"reason\":\"Pr\u00e9paration de la nouvelle ann\u00e9e.\",\"settings\":[{\"level_id\":1,\"min_average\":10,\"min_attendance_rate\":70,\"session_weight\":60,\"mass_weight\":40,\"default_coefficient\":1}]}"
+                            "raw": "{\"name\":\"2026-2027\",\"starts_on\":\"2026-09-01\",\"ends_on\":\"2027-07-31\",\"excused_absence_rule\":\"present\",\"evaluation_absence_rule\":\"zero\",\"reason\":\"Pr\u00e9paration de la nouvelle ann\u00e9e.\",\"settings\":[{\"level_id\":1,\"min_average\":10,\"min_attendance_rate\":70,\"session_weight\":60,\"mass_weight\":40,\"default_coefficient\":1}]}"
                         },
                         "description": "Cr\u00e9e une ann\u00e9e en statut pr\u00e9par\u00e9e. Un motif est obligatoire pour le compte partag\u00e9 du Directeur."
                     },
@@ -1226,7 +1226,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -1272,7 +1272,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -1321,7 +1321,7 @@
                                 {
                                     "id": "id",
                                     "key": "id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -2663,7 +2663,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"held_on\":\"2026-10-04\",\"theme\":\"Les sacrements\",\"status\":\"held\",\"client_updated_at\":\"2026-12-21T11:37:54\",\"reason\":\"Report de la s\u00e9ance.\"}"
+                            "raw": "{\"held_on\":\"2026-10-04\",\"theme\":\"Les sacrements\",\"status\":\"held\",\"client_updated_at\":\"2026-12-21T11:46:48\",\"reason\":\"Report de la s\u00e9ance.\"}"
                         },
                         "description": ""
                     },
@@ -2821,7 +2821,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"site_id\":1,\"catechesis_year_id\":1,\"held_on\":\"2026-10-05\",\"label\":\"Messe du dimanche\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:37:54\",\"reason\":\"b\"}"
+                            "raw": "{\"site_id\":1,\"catechesis_year_id\":1,\"held_on\":\"2026-10-05\",\"label\":\"Messe du dimanche\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:46:48\",\"reason\":\"b\"}"
                         },
                         "description": ""
                     },
@@ -2929,7 +2929,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"held_on\":\"2026-10-05\",\"label\":\"Solennit\u00e9 de la Toussaint\",\"client_updated_at\":\"2026-12-21T11:37:54\",\"reason\":\"Correction du libell\u00e9.\"}"
+                            "raw": "{\"held_on\":\"2026-10-05\",\"label\":\"Solennit\u00e9 de la Toussaint\",\"client_updated_at\":\"2026-12-21T11:46:48\",\"reason\":\"Correction du libell\u00e9.\"}"
                         },
                         "description": ""
                     },
@@ -3151,7 +3151,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"catechesis_session_id\":1,\"mass_id\":1,\"records\":[{\"enrollment_id\":1,\"status\":\"present\",\"justification_reason\":\"b\",\"client_uuid\":\"a4855dc5-0acb-33c3-b921-f4291f719ca0\",\"client_updated_at\":\"2026-12-21T11:37:54\",\"reason\":\"z\"}]}"
+                            "raw": "{\"catechesis_session_id\":1,\"mass_id\":1,\"records\":[{\"enrollment_id\":1,\"status\":\"present\",\"justification_reason\":\"b\",\"client_uuid\":\"a4855dc5-0acb-33c3-b921-f4291f719ca0\",\"client_updated_at\":\"2026-12-21T11:46:48\",\"reason\":\"z\"}]}"
                         },
                         "description": ""
                     },
@@ -3256,7 +3256,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"enrollment_id\":1,\"catechesis_session_id\":1,\"mass_id\":1,\"status\":\"present\",\"justification_reason\":\"Maladie\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:37:54\",\"reason\":\"Erreur de saisie\"}"
+                            "raw": "{\"enrollment_id\":1,\"catechesis_session_id\":1,\"mass_id\":1,\"status\":\"present\",\"justification_reason\":\"Maladie\",\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:46:48\",\"reason\":\"Erreur de saisie\"}"
                         },
                         "description": ""
                     },
@@ -3364,7 +3364,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"status\":\"excused\",\"justification_reason\":\"Certificat m\u00e9dical\",\"reason\":\"Erreur de saisie initiale\",\"client_updated_at\":\"2026-12-21T11:37:54\"}"
+                            "raw": "{\"status\":\"excused\",\"justification_reason\":\"Certificat m\u00e9dical\",\"reason\":\"Erreur de saisie initiale\",\"client_updated_at\":\"2026-12-21T11:46:48\"}"
                         },
                         "description": "Le motif est obligatoire (RG-04). Aucune modification n'est possible sur une ann\u00e9e cl\u00f4tur\u00e9e (RG-03)."
                     },
@@ -3755,7 +3755,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"evaluation_id\":1,\"enrollment_id\":1,\"status\":\"graded\",\"score\":14.5,\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:37:54\",\"reason\":\"Erreur de saisie\"}"
+                            "raw": "{\"evaluation_id\":1,\"enrollment_id\":1,\"status\":\"graded\",\"score\":14.5,\"client_uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"client_updated_at\":\"2026-12-21T11:46:48\",\"reason\":\"Erreur de saisie\"}"
                         },
                         "description": ""
                     },
@@ -3863,7 +3863,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"status\":\"graded\",\"score\":15,\"reason\":\"Erreur de saisie\",\"client_updated_at\":\"2026-12-21T11:37:54\"}"
+                            "raw": "{\"status\":\"graded\",\"score\":15,\"reason\":\"Erreur de saisie\",\"client_updated_at\":\"2026-12-21T11:46:48\"}"
                         },
                         "description": "Le motif est obligatoire (RG-04)."
                     },
@@ -4981,7 +4981,7 @@
                                 {
                                     "id": "year_id",
                                     "key": "year_id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -5027,7 +5027,7 @@
                                 {
                                     "id": "year_id",
                                     "key": "year_id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -5095,7 +5095,7 @@
                                 {
                                     "id": "year_id",
                                     "key": "year_id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -5141,7 +5141,7 @@
                                 {
                                     "id": "year_id",
                                     "key": "year_id",
-                                    "value": 1,
+                                    "value": 16,
                                     "description": "The ID of the year."
                                 },
                                 {
@@ -5402,6 +5402,1124 @@
                         ],
                         "body": null,
                         "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Historique",
+            "description": "\nHistorique pluriannuel d'un cat\u00e9chum\u00e8ne : niveau, classe, cat\u00e9chiste, r\u00e9sultats et lien vers l'attestation de niveau 5 (F-CONS-2, F-CONS-4).",
+            "item": [
+                {
+                    "name": "Historique d'un cat\u00e9chum\u00e8ne",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/catechumens\/:catechumen_id\/history",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/catechumens\/:catechumen_id\/history",
+                            "variable": [
+                                {
+                                    "id": "catechumen_id",
+                                    "key": "catechumen_id",
+                                    "value": 16,
+                                    "description": "The ID of the catechumen."
+                                },
+                                {
+                                    "id": "catechumen",
+                                    "key": "catechumen",
+                                    "value": 1,
+                                    "description": "Identifiant du cat\u00e9chum\u00e8ne."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Pour une ann\u00e9e cl\u00f4tur\u00e9e, les noms de classe, de site et de cat\u00e9chiste ainsi que les r\u00e9sultats proviennent exclusivement des snapshots fig\u00e9s."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\": {\"catechumen\": {\"id\": 1, \"last_name\": \"Koffi\", \"first_names\": \"Awa\"}, \"years\": [{\"year_name\": \"2026-2027\", \"class_name\": \"Niveau 1 A\", \"weighted_average\": 14, \"attendance_rate\": 100, \"decision\": \"admis\"}], \"attestation\": null}}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Rapports",
+            "description": "\nBulletins individuels, exports Excel et PDF des listes et statistiques, dans le p\u00e9rim\u00e8tre du r\u00f4le connect\u00e9.",
+            "item": [
+                {
+                    "name": "Bulletin d'une inscription",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/reports\/enrollments\/:enrollment_id\/bulletin",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/reports\/enrollments\/:enrollment_id\/bulletin",
+                            "variable": [
+                                {
+                                    "id": "enrollment_id",
+                                    "key": "enrollment_id",
+                                    "value": 16,
+                                    "description": "The ID of the enrollment."
+                                },
+                                {
+                                    "id": "enrollment",
+                                    "key": "enrollment",
+                                    "value": 1,
+                                    "description": "Identifiant de l'inscription."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Bulletin d\u00e9taill\u00e9 (moyenne, notes, pr\u00e9sences, d\u00e9cision). Pour une ann\u00e9e cl\u00f4tur\u00e9e, seules les donn\u00e9es fig\u00e9es sont lues (F-CONS-1, F-CONS-3)."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\": {\"enrollment_id\": 1, \"weighted_average\": 14, \"attendance_rate\": 100, \"decision_finale\": \"admis\", \"from_snapshot\": true}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Bulletin PDF d'une inscription",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/reports\/enrollments\/:enrollment_id\/bulletin.pdf",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/reports\/enrollments\/:enrollment_id\/bulletin.pdf",
+                            "variable": [
+                                {
+                                    "id": "enrollment_id",
+                                    "key": "enrollment_id",
+                                    "value": 16,
+                                    "description": "The ID of the enrollment."
+                                },
+                                {
+                                    "id": "enrollment",
+                                    "key": "enrollment",
+                                    "value": 1,
+                                    "description": "Identifiant de l'inscription."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "<<binary>>",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Bulletin d'un cat\u00e9chum\u00e8ne pour une ann\u00e9e",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/reports\/catechumens\/:catechumen_id\/years\/:year_id\/bulletin",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/reports\/catechumens\/:catechumen_id\/years\/:year_id\/bulletin",
+                            "variable": [
+                                {
+                                    "id": "catechumen_id",
+                                    "key": "catechumen_id",
+                                    "value": 16,
+                                    "description": "The ID of the catechumen."
+                                },
+                                {
+                                    "id": "year_id",
+                                    "key": "year_id",
+                                    "value": 16,
+                                    "description": "The ID of the year."
+                                },
+                                {
+                                    "id": "catechumen",
+                                    "key": "catechumen",
+                                    "value": 1,
+                                    "description": "Identifiant du cat\u00e9chum\u00e8ne."
+                                },
+                                {
+                                    "id": "year",
+                                    "key": "year",
+                                    "value": 1,
+                                    "description": "Identifiant de l'ann\u00e9e."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Bulletin PDF d'un cat\u00e9chum\u00e8ne pour une ann\u00e9e",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/reports\/catechumens\/:catechumen_id\/years\/:year_id\/bulletin.pdf",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/reports\/catechumens\/:catechumen_id\/years\/:year_id\/bulletin.pdf",
+                            "variable": [
+                                {
+                                    "id": "catechumen_id",
+                                    "key": "catechumen_id",
+                                    "value": 16,
+                                    "description": "The ID of the catechumen."
+                                },
+                                {
+                                    "id": "year_id",
+                                    "key": "year_id",
+                                    "value": 16,
+                                    "description": "The ID of the year."
+                                },
+                                {
+                                    "id": "catechumen",
+                                    "key": "catechumen",
+                                    "value": 1,
+                                    "description": "Identifiant du cat\u00e9chum\u00e8ne."
+                                },
+                                {
+                                    "id": "year",
+                                    "key": "year",
+                                    "value": 1,
+                                    "description": "Identifiant de l'ann\u00e9e."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "<<binary>>",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Export Excel des inscriptions",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/reports\/enrollments.xlsx",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "level_id",
+                                    "value": "1",
+                                    "description": "Filtrer par niveau.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/reports\/enrollments.xlsx?catechesis_year_id=1&site_id=1&level_id=1&catechesis_class_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":16,\"site_id\":16,\"level_id\":16,\"catechesis_class_id\":16}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "<<binary>>",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Export PDF des inscriptions",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/reports\/enrollments.pdf",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "level_id",
+                                    "value": "1",
+                                    "description": "Filtrer par niveau.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/reports\/enrollments.pdf?catechesis_year_id=1&site_id=1&level_id=1&catechesis_class_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":16,\"site_id\":16,\"level_id\":16,\"catechesis_class_id\":16}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "<<binary>>",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Export Excel des pr\u00e9sences",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/reports\/attendances.xlsx",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "level_id",
+                                    "value": "1",
+                                    "description": "Filtrer par niveau.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/reports\/attendances.xlsx?catechesis_year_id=1&site_id=1&level_id=1&catechesis_class_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":16,\"site_id\":16,\"level_id\":16,\"catechesis_class_id\":16}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "<<binary>>",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Export PDF des pr\u00e9sences",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/reports\/attendances.pdf",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "level_id",
+                                    "value": "1",
+                                    "description": "Filtrer par niveau.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/reports\/attendances.pdf?catechesis_year_id=1&site_id=1&level_id=1&catechesis_class_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":16,\"site_id\":16,\"level_id\":16,\"catechesis_class_id\":16}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "<<binary>>",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Export Excel des r\u00e9sultats",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/reports\/results.xlsx",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "level_id",
+                                    "value": "1",
+                                    "description": "Filtrer par niveau.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/reports\/results.xlsx?catechesis_year_id=1&site_id=1&level_id=1&catechesis_class_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":16,\"site_id\":16,\"level_id\":16,\"catechesis_class_id\":16}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "<<binary>>",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Export PDF des r\u00e9sultats",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/reports\/results.pdf",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "level_id",
+                                    "value": "1",
+                                    "description": "Filtrer par niveau.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/reports\/results.pdf?catechesis_year_id=1&site_id=1&level_id=1&catechesis_class_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":16,\"site_id\":16,\"level_id\":16,\"catechesis_class_id\":16}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "<<binary>>",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Export Excel du tableau de bord",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/reports\/dashboards.xlsx",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "level_id",
+                                    "value": "1",
+                                    "description": "Filtrer par niveau.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/reports\/dashboards.xlsx?catechesis_year_id=1&site_id=1&level_id=1&catechesis_class_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":16,\"site_id\":16,\"level_id\":16,\"catechesis_class_id\":16}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "<<binary>>",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Export PDF du tableau de bord",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/reports\/dashboards.pdf",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Filtrer par ann\u00e9e.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "level_id",
+                                    "value": "1",
+                                    "description": "Filtrer par niveau.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/reports\/dashboards.pdf?catechesis_year_id=1&site_id=1&level_id=1&catechesis_class_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":16,\"site_id\":16,\"level_id\":16,\"catechesis_class_id\":16}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "<<binary>>",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Tableaux de bord",
+            "description": "\nIndicateurs de pilotage selon le r\u00f4le : cur\u00e9, responsable local, cat\u00e9chiste et directeur paroissial.",
+            "item": [
+                {
+                    "name": "Tableau de bord du r\u00f4le connect\u00e9",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/dashboards\/me",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Ann\u00e9e de cat\u00e9ch\u00e8se.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "level_id",
+                                    "value": "1",
+                                    "description": "Filtrer par niveau.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/dashboards\/me?catechesis_year_id=1&site_id=1&level_id=1&catechesis_class_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":16,\"site_id\":16,\"level_id\":16,\"catechesis_class_id\":16}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Tableau de bord du cur\u00e9",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/dashboards\/cure",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Ann\u00e9e de cat\u00e9ch\u00e8se.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "level_id",
+                                    "value": "1",
+                                    "description": "Filtrer par niveau.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/dashboards\/cure?catechesis_year_id=1&site_id=1&level_id=1&catechesis_class_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":16,\"site_id\":16,\"level_id\":16,\"catechesis_class_id\":16}"
+                        },
+                        "description": "Pr\u00e9sences par site et par classe, assiduit\u00e9, r\u00e9partition des r\u00e9sultats, saisies manquantes et avancement de la cl\u00f4ture."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Tableau de bord du responsable local",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/dashboards\/responsable-local",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Ann\u00e9e de cat\u00e9ch\u00e8se.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "level_id",
+                                    "value": "1",
+                                    "description": "Filtrer par niveau.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/dashboards\/responsable-local?catechesis_year_id=1&site_id=1&level_id=1&catechesis_class_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":16,\"site_id\":16,\"level_id\":16,\"catechesis_class_id\":16}"
+                        },
+                        "description": "M\u00eames indicateurs que le cur\u00e9, strictement limit\u00e9s au site ou \u00e0 la station du responsable."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Tableau de bord du cat\u00e9chiste",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/dashboards\/catechiste",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Ann\u00e9e de cat\u00e9ch\u00e8se.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/dashboards\/catechiste?catechesis_year_id=1&catechesis_class_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":16,\"site_id\":16,\"level_id\":16,\"catechesis_class_id\":16}"
+                        },
+                        "description": "Classes affect\u00e9es, s\u00e9ances \u00e0 saisir, \u00e9valuations \u00e0 noter et alertes d'absent\u00e9isme."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Tableau de bord du directeur paroissial",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/dashboards\/directeur",
+                            "query": [
+                                {
+                                    "key": "catechesis_year_id",
+                                    "value": "1",
+                                    "description": "Ann\u00e9e de cat\u00e9ch\u00e8se.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "site_id",
+                                    "value": "1",
+                                    "description": "Filtrer par site.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "level_id",
+                                    "value": "1",
+                                    "description": "Filtrer par niveau.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "catechesis_class_id",
+                                    "value": "1",
+                                    "description": "Filtrer par classe.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/dashboards\/directeur?catechesis_year_id=1&site_id=1&level_id=1&catechesis_class_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"catechesis_year_id\":16,\"site_id\":16,\"level_id\":16,\"catechesis_class_id\":16}"
+                        },
+                        "description": "Calendrier des \u00e9valuations, avancement de la saisie des notes et \u00e9tat des d\u00e9lib\u00e9rations."
                     },
                     "response": [
                         {
